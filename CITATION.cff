@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "If you use this paper or code, please cite it as below."
+type: software
+title: "Factorized Tokenization with Merge-Tree-Inherited Codebooks: Structure Matters, Semantic Classes Are Steerable, but Compositional Generalization Does Not Emerge at Small Scale"
+authors:
+  - name: "HaohanZZ"
+    alias: "HaohanZZ"
+version: "1.0"
+date-released: "2026-12-14"
+url: "https://github.com/HaohanZZ/llm_labs"
+repository-code: "https://github.com/HaohanZZ/llm_labs"
+license: MIT
+keywords:
+  - tokenization
+  - BPE
+  - merge tree
+  - factorized embeddings
+  - interpretability
+  - steerability
+  - WordNet
+abstract: >-
+  Byte-pair encoding (BPE) represents every token as an atomic vocabulary index,
+  even when tokens such as walk, walked, and Walk share obvious morphological and
+  orthographic structure. We study whether token identity can be factorized into
+  interpretable codebooks (root, morph, surface, and optionally a WordNet-grounded
+  semantic class) and whether the codebook structure can be inherited directly from
+  BPE's merge tree. Across seven 40.4M-parameter decoder variants trained on 500M
+  tokens under a strictly controlled protocol, we find that merge-tree structure
+  carries real value, semantic classes are causally used and steerable, but
+  factorized tokenization does not improve BPB over BPE nor yield compositional
+  generalization at this scale.
+preferred-citation:
+  type: article
+  title: "Factorized Tokenization with Merge-Tree-Inherited Codebooks: Structure Matters, Semantic Classes Are Steerable, but Compositional Generalization Does Not Emerge at Small Scale"
+  authors:
+    - name: "HaohanZZ"
+  year: 2026
+  url: "https://github.com/HaohanZZ/llm_labs"

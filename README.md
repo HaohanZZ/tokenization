@@ -1,8 +1,15 @@
 # Factorized Tokenization with Merge-Tree-Inherited Codebooks
 
-**Paper:** [paper/PAPER.md](paper/PAPER.md) · **Visual summary:** [docs/stage1-visualization.html](docs/stage1-visualization.html)
+[![Preprint PDF](https://img.shields.io/badge/preprint-PDF%20(18%20pp)-blue)](preprint/PAPER.pdf)
+[![Paper source](https://img.shields.io/badge/paper-Markdown-lightgrey)](paper/PAPER.md)
+[![Code](https://img.shields.io/badge/code-reproducible-green)](code/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-yellow)](LICENSE)
+
+**Preprint (PDF):** [preprint/PAPER.pdf](preprint/PAPER.pdf) · **Paper source:** [paper/PAPER.md](paper/PAPER.md) · **Visual summary:** [docs/stage1-visualization.html](docs/stage1-visualization.html)
 
 > A controlled empirical study of factorized token representations whose codebooks are inherited from BPE's merge tree, evaluated across seven variants (BPE / Tree / PQ / Random / semantic / semantic-random / mul) at 40.4M parameters and 500M tokens.
+>
+> This repository is the public preprint release (no arXiv mirror). Cite via [CITATION.cff](CITATION.cff).
 
 ## TL;DR
 
