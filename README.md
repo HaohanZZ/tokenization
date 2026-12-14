@@ -98,6 +98,6 @@ python code/probe_intervene.py --data data/fmf --ckpt runs/semantic_s0 --variant
   title={Factorized Tokenization with Merge-Tree-Inherited Codebooks: Structure Matters, Semantic Classes Are Steerable, but Compositional Generalization Does Not Emerge at Small Scale},
   author={HaohanZZ},
   year={2026},
-  url={https://github.com/HaohanZZ/factorized-tokenization}
+  url={https://github.com/HaohanZZ/llm_labs}
 }
 ```

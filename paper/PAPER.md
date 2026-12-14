@@ -288,4 +288,4 @@ Codebook sizes include a `NONE` slot where applicable (M, S, C; P/F in the unuse
 
 ---
 
-*A reproducible artifact of this study is available at [github.com/HaohanZZ/factorized-tokenization](https://github.com/HaohanZZ/factorized-tokenization).*
+*A reproducible artifact of this study is available at [github.com/HaohanZZ/llm_labs](https://github.com/HaohanZZ/llm_labs).*
