@@ -1,0 +1,10 @@
+# 变体：BPE（基线）
+tokenizer: bpe
+vocab_size: 8192
+model: { d_model: 768, n_layers: 12, n_heads: 12, d_ff: 3072, ctx: 2048 }
+train:
+  total_tokens: 待定-10B到50B
+  batch_tokens: 524288
+  lr: 3.0e-4
+  warmup_ratio: 0.05
+  seeds: [0, 1, 2]

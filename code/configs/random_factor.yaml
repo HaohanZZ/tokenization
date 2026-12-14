@@ -1,0 +1,11 @@
+# 变体：Random-Factor（下界对照：同形状随机打乱映射）
+tokenizer: random_factor
+codebooks: { R: 8192, M: 256, S: 16 }   # 与 Tree-Factor 完全一致
+shuffle_seed: 0
+model: { d_model: 768, n_layers: 12, n_heads: 12, d_ff: 3072, ctx: 2048 }
+train:
+  total_tokens: 待定-10B到50B
+  batch_tokens: 524288
+  lr: 3.0e-4
+  warmup_ratio: 0.05
+  seeds: [0, 1, 2]

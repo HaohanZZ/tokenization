@@ -1,0 +1,26 @@
+{
+  "variant": "bpe",
+  "seed": 0,
+  "params": 38019584,
+  "tokens_seen": 499998720,
+  "total_steps": 61035,
+  "val_loss_nats": 2.387512435913086,
+  "val_bpb": 1.4081341402979122,
+  "bytes_per_token": 2.4461109583095633,
+  "wall_sec": 5986.850742340088,
+  "config": {
+    "variant": "bpe",
+    "data": "data/fmf",
+    "tokens": 500000000,
+    "batch": 16,
+    "seq": 512,
+    "lr": 0.0003,
+    "seed": 0,
+    "d": 512,
+    "layers": 8,
+    "heads": 8,
+    "ff": 2048,
+    "eval_steps": 50,
+    "out": "runs/bpe_s0"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "variant": "pq",
+  "lines": 20000,
+  "morph_tokens": 13496,
+  "plain_tokens": 1522003,
+  "morph_loss": 5.180794094625703,
+  "plain_loss": 2.742204863062908,
+  "morph_ppl": 177.82396399565698,
+  "plain_ppl": 15.52116944979508
+}

@@ -1,0 +1,12 @@
+# 变体：Tree-Factor（我们的方法：合并树继承三码本）
+tokenizer: tree_factor
+codebooks: { R: 8192, M: 256, S: 16 }   # 词根/形态/表记 码本大小
+min_head_freq: 50
+max_morph_len: 5
+model: { d_model: 768, n_layers: 12, n_heads: 12, d_ff: 3072, ctx: 2048 }
+train:
+  total_tokens: 待定-10B到50B
+  batch_tokens: 524288
+  lr: 3.0e-4
+  warmup_ratio: 0.05
+  seeds: [0, 1, 2]

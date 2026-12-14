@@ -1,0 +1,10 @@
+{
+  "variant": "random",
+  "lines": 20000,
+  "morph_tokens": 13496,
+  "plain_tokens": 1522003,
+  "morph_loss": 5.062650019767798,
+  "plain_loss": 2.635015365957044,
+  "morph_ppl": 158.00868814391546,
+  "plain_ppl": 13.943526717149325
+}

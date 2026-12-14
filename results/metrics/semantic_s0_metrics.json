@@ -1,0 +1,26 @@
+{
+  "variant": "semantic",
+  "seed": 0,
+  "params": 40398336,
+  "tokens_seen": 499998720,
+  "total_steps": 61035,
+  "val_loss_nats": 2.4096813869476317,
+  "val_bpb": 1.421209195462765,
+  "bytes_per_token": 2.4461109583095633,
+  "wall_sec": 13629.796859264374,
+  "config": {
+    "variant": "semantic",
+    "data": "data/fmf",
+    "tokens": 500000000,
+    "batch": 16,
+    "seq": 512,
+    "lr": 0.0003,
+    "seed": 0,
+    "d": 512,
+    "layers": 8,
+    "heads": 8,
+    "ff": 2048,
+    "eval_steps": 50,
+    "out": "runs/semantic_s0"
+  }
+}

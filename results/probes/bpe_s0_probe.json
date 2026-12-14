@@ -1,0 +1,10 @@
+{
+  "variant": "bpe",
+  "lines": 20000,
+  "morph_tokens": 13496,
+  "plain_tokens": 1522003,
+  "morph_loss": 4.762206197871424,
+  "plain_loss": 2.4634711077247493,
+  "morph_ppl": 117.0037748405128,
+  "plain_ppl": 11.745510796622034
+}

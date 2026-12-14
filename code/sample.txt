@@ -1,0 +1,11 @@
+Tokenization is a fundamental part of language modeling. The tokenizer turns raw text into tokens. BPE merges frequent pairs of bytes. Merging frequent pairs produces larger tokens. The tokenized text is shorter than the raw text.
+
+We walked to the park and talked about language. She walks home every day. The children are walking quickly. Running and swimming are healthy activities. He jumped and clapped loudly. The cats chased the dogs. The boxes were filled with books. Buses arrived early.
+
+Word forms are interesting. The words walk, walks, walked, and walking share the root walk. Happy and unhappy share a root. Lucky and unlucky are related forms. We can rebuild the machine or redo the work.
+
+Case is another dimension. Tokenization, tokenization, and TOKENIZATION are one word in three cases. The Cafe and café serve coffee. Naive and naïve users typed resume and résumé incorrectly. Uber and über are the same name.
+
+Frequently, the tokenizer handles suffixes like -ing and -ed. Sadly, some forms are rare. Useful tools are helpful for daily work. Careful readers are mindful of detail.
+
+Chinese words are dense. English words are long. Byte-level methods cover all languages.

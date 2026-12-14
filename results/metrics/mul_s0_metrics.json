@@ -1,0 +1,26 @@
+{
+  "variant": "mul",
+  "seed": 0,
+  "params": 40353280,
+  "tokens_seen": 499998720,
+  "total_steps": 61035,
+  "val_loss_nats": 2.4280145025253295,
+  "val_bpb": 1.4320219081233008,
+  "bytes_per_token": 2.4461109583095633,
+  "wall_sec": 12144.515096187592,
+  "config": {
+    "variant": "mul",
+    "data": "data/fmf",
+    "tokens": 500000000,
+    "batch": 16,
+    "seq": 512,
+    "lr": 0.0003,
+    "seed": 0,
+    "d": 512,
+    "layers": 8,
+    "heads": 8,
+    "ff": 2048,
+    "eval_steps": 50,
+    "out": "runs/mul_s0"
+  }
+}

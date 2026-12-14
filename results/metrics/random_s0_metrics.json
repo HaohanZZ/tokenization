@@ -1,0 +1,26 @@
+{
+  "variant": "random",
+  "seed": 0,
+  "params": 40353280,
+  "tokens_seen": 499998720,
+  "total_steps": 61035,
+  "val_loss_nats": 2.5617240333557127,
+  "val_bpb": 1.5108826304438832,
+  "bytes_per_token": 2.4461109583095633,
+  "wall_sec": 12121.762526512146,
+  "config": {
+    "variant": "random",
+    "data": "data/fmf",
+    "tokens": 500000000,
+    "batch": 16,
+    "seq": 512,
+    "lr": 0.0003,
+    "seed": 0,
+    "d": 512,
+    "layers": 8,
+    "heads": 8,
+    "ff": 2048,
+    "eval_steps": 50,
+    "out": "runs/random_s0"
+  }
+}

@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>阶段 1 完成 · 7 变体结果 — 结构有用，语义类可干预，组合泛化未出现</title>
+<style>
+:root{
+  --good:#0aac23; --warning:#fbb315; --serious:#f18a59; --critical:#dc3c3d;
+}
+.viz-root{
+  color-scheme: light;
+  --surface-1:#ffffff; --page:#f9f9f9;
+  --text-1:#191919; --text-2:#666666;
+  --series-a:#257de0; --series-b:#f47230; --series-c:#00b894; --series-d:#8e6cd6;
+  --grid:#e7e7e7; --axis:#c2c2c2; --border:rgba(11,11,11,0.10);
+  --wash:#f4f4f4; --hl:#e9f1fc; --code-bg:#f6f8fa;
+}
+@media (prefers-color-scheme: dark){
+  .viz-root{
+    color-scheme: dark;
+    --surface-1:#191919; --page:#0b0b0b;
+    --text-1:#efefef; --text-2:#9c9c9c;
+    --series-a:#338ced; --series-b:#e76624; --series-c:#00a888; --series-d:#a98bea;
+    --grid:#303030; --axis:#474747; --border:rgba(255,255,255,0.10);
+    --wash:#1f1f1f; --hl:#24314d; --code-bg:#1f1f1f;
+  }
+}
+*{ box-sizing:border-box; }
+html{ scroll-behavior:smooth; }
+body{ margin:0; background:var(--page); color:var(--text-1);
+  font:16px/1.7 system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif; }
+.viz-root{ background:var(--page); color:var(--text-1); }
+.w{ max-width:1020px; margin:0 auto; padding:0 22px; }
+.mono{ font-family:Consolas,"Cascadia Mono",ui-monospace,monospace; font-size:.92em; }
+.tnum{ font-variant-numeric:tabular-nums; }
+h1,h2,h3{ line-height:1.3; margin:0 0 .35em; }
+h1{ font-size:32px; font-weight:800; }
+h2{ font-size:22px; font-weight:750; margin-top:0; }
+h3{ font-size:16px; font-weight:700; }
+section{ padding:34px 0; border-top:1px solid var(--border); }
+.hero{ padding:46px 0 30px; border-top:none; }
+.hero .sub{ color:var(--text-2); font-size:16px; margin-bottom:18px; }
+.kpis{ display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; margin:18px 0 6px; }
+.kpi{ background:var(--surface-1); border:1px solid var(--border); border-radius:12px; padding:14px 16px; }
+.kpi .num{ font-size:26px; font-weight:800; }
+.kpi .lab{ font-size:13px; color:var(--text-2); }
+.card{ background:var(--surface-1); border:1px solid var(--border); border-radius:12px; padding:14px 18px; margin:10px 0; }
+.muted{ color:var(--text-2); font-size:14px; }
+.tag{ display:inline-block; font-size:12px; border-radius:999px; padding:1px 9px; border:1px solid var(--border); margin-right:6px; }
+.ok{ color:var(--good); font-weight:700; } .warn{ color:var(--warning); font-weight:700; }
+.bad{ color:var(--critical); font-weight:700; }
+/* 条形图 */
+.chart{ margin:14px 0 4px; }
+.row{ display:grid; grid-template-columns:120px 1fr 110px; align-items:center; gap:10px; margin:6px 0; }
+.row .lab{ text-align:right; font-size:14px; }
+.track{ background:var(--wash); border-radius:6px; height:24px; position:relative; overflow:hidden; }
+.fill{ height:100%; border-radius:6px; background:var(--series-a); }
+.fill.b{ background:var(--series-b); } .fill.c{ background:var(--series-c); } .fill.d{ background:var(--series-d); }
+.row .val{ font-size:13px; color:var(--text-2); white-space:nowrap; }
+.axis-note{ font-size:12px; color:var(--text-2); margin-left:130px; }
+/* 流水线 */
+.pipeline{ display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:12px 0; }
+.step{ background:var(--surface-1); border:1px solid var(--border); border-radius:9px; padding:8px 11px; font-size:14px; }
+.arrow{ color:var(--text-2); animation:flow 1.3s ease-in-out infinite; }
+.arrow:nth-child(4n){ animation-delay:.35s; } .arrow:nth-child(4n+2){ animation-delay:.7s; }
+@keyframes flow{ 0%,100%{ opacity:.2; transform:translateX(-3px);} 50%{ opacity:1; transform:translateX(3px);} }
+.replay{ font-size:12px; color:var(--text-2); cursor:pointer; border:1px solid var(--border); border-radius:6px; padding:2px 9px; background:transparent; }
+/* 代码与讲解 */
+.code-demo{ display:grid; grid-template-columns:1.05fr .95fr; gap:14px; align-items:start; }
+@media(max-width:760px){ .code-demo{ grid-template-columns:1fr; } }
+pre{ margin:0; background:var(--code-bg); border:1px solid var(--border); border-radius:10px;
+  padding:12px 14px; overflow-x:auto; font-size:12.5px; line-height:1.55; }
+code{ font-family:Consolas,"Cascadia Mono",ui-monospace,monospace; }
+.code-steps{ display:flex; flex-direction:column; gap:8px; }
+.cstep{ background:var(--surface-1); border:1px solid var(--border); border-left:3px solid var(--series-a);
+  border-radius:7px; padding:8px 11px; font-size:14px; }
+.cstep.active{ background:var(--hl); border-left-color:var(--series-b); }
+/* 动画条 */
+.walk{ display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0; }
+.tok{ background:var(--surface-1); border:1px solid var(--border); border-radius:8px; padding:6px 10px; font-size:14px; }
+.tok.hide{ opacity:.25; }
+.walk .arrow{ animation:none; }
+/* 表格 */
+table{ width:100%; border-collapse:collapse; font-size:14px; margin:10px 0; }
+th,td{ border:1px solid var(--border); padding:6px 9px; text-align:left; }
+th{ background:var(--wash); }
+.tldr{ border:2px solid var(--series-a); border-radius:14px; padding:14px 18px; margin:22px 0 8px; background:var(--surface-1); }
+.tldr b{ color:var(--series-a); }
+footer{ color:var(--text-2); font-size:13px; text-align:center; padding:26px 0 40px; }
+</style>
+</head>
+<body>
+<div class="viz-root">
+
+<section class="hero"><div class="w">
+  <h1>阶段 1 完成 · 7 变体结果</h1>
+  <p class="sub">40M 模型 × 500M token × 7 变体：<b>语义结构有用、语义类可干预，但组合泛化没出现，BPB 略逊 BPE。</b></p>
+  <div class="kpis">
+    <div class="kpi"><div class="num">7</div><div class="lab">变体跑完（BPE/Tree/PQ/Random/semantic/semantic_random/mul）</div></div>
+    <div class="kpi"><div class="num">1.4081</div><div class="lab">BPE 基线 BPB</div></div>
+    <div class="kpi"><div class="num">+0.0264</div><div class="lab">Tree vs BPE（H1 弱通过，≤0.05）</div></div>
+    <div class="kpi"><div class="num">Δ0.0764</div><div class="lab">Random − Tree（H4 支持）</div></div>
+    <div class="kpi"><div class="num">9.4×</div><div class="lab">swap-C 破坏性（semantic vs random，H7 强支持）</div></div>
+  </div>
+  <div class="card"><b>一句话结论：</b>把 token 拆成「词根/形态/表记/语义类」码本后，模型确实依赖语义类码（换掉它性能崩 9 倍）；但 40M/500M 规模下<b>没有</b>出现「见过 walk+ed 就能推 jump+ed」的组合泛化红利，整体 BPB 比 BPE 差 0.9–1.9%。</div>
+</div></section>
+
+<section><div class="w">
+  <h2>十秒概念</h2>
+  <div class="card">
+    <p class="muted" style="margin:0 0 8px">唯一自变量 = token 的表示结构；其余（模型、数据、算力、seed）全部对齐。</p>
+    <table>
+      <tr><th>变体</th><th>表示</th><th>角色</th></tr>
+      <tr><td>BPE</td><td>单一 ID 查表</td><td>基线</td></tr>
+      <tr><td>Tree</td><td>R/M/S 三码本，加性：e=E_R+E_M+E_S</td><td>本方法</td></tr>
+      <tr><td>PQ / Random</td><td>同形状，无监督聚类 / 映射随机打乱</td><td>对照 / 下界</td></tr>
+      <tr><td>semantic / semantic_random</td><td>R/M/S + 语义类 C（WordNet 44 类）/ C 打乱</td><td>可解释性扩展</td></tr>
+      <tr><td>mul</td><td>三码本 Hadamard：e=E_R∘(1+E_M)∘(1+E_S)</td><td>组合方式对照</td></tr>
+    </table>
+    <p class="mono" style="margin:6px 0 0">H1 无损 · H3 组合泛化 · H4 结构价值 · H5 语义同质 · H6 语义泛化(探索) · H7 可干预</p>
+  </div>
+</div></section>
+
+<section><div class="w">
+  <h2>过程</h2>
+  <div class="pipeline">
+    <div class="step">FineWeb 英文 1.9GB</div><span class="arrow">→</span>
+    <div class="step">BPE 8192（7936 merges）</div><span class="arrow">→</span>
+    <div class="step">tokenize 807.8M train / 8.5M val</div><span class="arrow">→</span>
+    <div class="step">4 套 maps</div><span class="arrow">→</span>
+    <div class="step">7 变体 × 500M token</div><span class="arrow">→</span>
+    <div class="step">BPB + morph 探针 + swap-C</div>
+    <button class="replay" onclick="location.reload()">↻ 重播</button>
+  </div>
+  <p class="muted">BPE 84K tok/s；因子化变体 40K tok/s。A4000 16GB，总训练约 23 小时，实例 12-14 18:03 自动释放。</p>
+</div></section>
+
+<section><div class="w">
+  <h2>代码与创新点</h2>
+  <div class="code-demo">
+    <pre><code><span class="muted"># exp/tokenizers/tree_factor.py L115–132</span>
+def decompose(tid):
+    if tid in bpe.children:            # ① 合并树剥离
+        a, b = bpe.children[tid]
+        if b in morph_ids:             # ② 右孩子是词缀？
+            return a, b
+    if self.use_string_fallback:
+        t = tokens[tid]
+        for m in morphs_by_len:        # ③ 最长后缀匹配
+            sm = tokens[m]
+            if len(t)-len(sm) >= self.min_root_len \
+               and t.endswith(sm):
+                rem = t[:len(t)-len(sm)]
+                if rem in by_str:
+                    if self.whole_word_filter and \
+                       by_str[rem] not in whole_ids:
+                        continue           # v0.3(b) 剩余须是整词
+                    return by_str[rem], m
+    return tid, None                   # ④ 整词保留</code></pre>
+    <div class="code-steps">
+      <div class="cstep active"><b>① 树剥离</b>：查 BPE 合并树，最后合并的右孩子。</div>
+      <div class="cstep"><b>② 词缀判定</b>：右孩子如果在形态码本里，直接拆。</div>
+      <div class="cstep"><b>③ 字符串兜底</b>：最长后缀匹配，且剩余部分必须是整词（v0.3）。</div>
+      <div class="cstep"><b>④ 整词保留</b>：都不行就整词作为词根。</div>
+    </div>
+  </div>
+  <div class="walk" id="walk">
+    <span class="tok" data-s="0">walked</span><span class="arrow">→</span>
+    <span class="tok" data-s="1">children: (walk, ked)</span><span class="arrow">→</span>
+    <span class="tok" data-s="2">ked ∉ 词缀</span><span class="arrow">→</span>
+    <span class="tok" data-s="3">后缀匹配 ed ✓</span><span class="arrow">→</span>
+    <span class="tok" data-s="4">(walk, ed, NONE)</span>
+    <button class="replay" onclick="playWalk()">重播</button>
+  </div>
+  <div class="code-demo" style="margin-top:14px">
+    <pre><code><span class="muted"># exp/model/lm.py L74–95</span>
+def embed(self, map_list):
+    if self.compose == "add":
+        e = None
+        for emb, m in zip(self.embs, map_list):
+            v = emb(m); e = v if e is None else e + v
+        return e
+    e = self.embs[0](map_list[0])      # mul：Hadamard
+    for emb, m in zip(self.embs[1:], map_list[1:]):
+        e = e * (1.0 + emb(m))
+    return e
+
+def logits(self, h, map_list):         # 输出头始终加性
+    lg = None
+    for head, m in zip(self.heads, map_list):
+        v = head(h)[..., m]
+        lg = v if lg is None else lg + v
+    return lg</code></pre>
+    <div class="code-steps">
+      <div class="cstep active"><b>embed</b>：e(t) = Σ E_k[m_k]（add）或 E_R·(1+E_M)·(1+E_S)（mul）。</div>
+      <div class="cstep"><b>logits</b>：logits(v) = Σ W_k h[m_k]；输出头不加乘，避免梯度不稳。</div>
+      <div class="cstep"><b>创新点</b>：码本结构从 BPE 合并树继承；语义类直接接地 WordNet；H7 用 swap-C 检验因果使用。</div>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="w">
+  <h2>结果</h2>
+  <h3>① val BPB（越低越好，越靠左越接近 BPE）</h3>
+  <div class="chart">
+    <div class="row"><span class="lab">BPE</span><div class="track"><div class="fill" style="width:37%"></div></div><span class="val">1.4081</span></div>
+    <div class="row"><span class="lab">semantic_random</span><div class="track"><div class="fill d" style="width:43%"></div></div><span class="val">1.4202 <span class="muted">+0.0121</span></span></div>
+    <div class="row"><span class="lab">semantic</span><div class="track"><div class="fill d" style="width:44%"></div></div><span class="val">1.4212 <span class="muted">+0.0131</span></span></div>
+    <div class="row"><span class="lab">mul</span><div class="track"><div class="fill b" style="width:54%"></div></div><span class="val">1.4320 <span class="muted">+0.0239</span></span></div>
+    <div class="row"><span class="lab">tree</span><div class="track"><div class="fill b" style="width:56%"></div></div><span class="val">1.4345 <span class="muted">+0.0264</span></span></div>
+    <div class="row"><span class="lab">random</span><div class="track"><div class="fill c" style="width:87%"></div></div><span class="val">1.5109 <span class="muted">+0.1027</span></span></div>
+    <div class="row"><span class="lab">pq</span><div class="track"><div class="fill c" style="width:100%"></div></div><span class="val">1.5754 <span class="muted">+0.1672</span></span></div>
+  </div>
+  <p class="axis-note">条形宽度按 1.35–1.58 线性映射；右侧为绝对 BPB 与相对 BPE 的 Δ。</p>
+
+  <h3 style="margin-top:22px">② H3 形态探针：稀有形态词 token loss（越低越好）</h3>
+  <div class="chart">
+    <div class="row"><span class="lab">BPE</span><div class="track"><div class="fill" style="width:50%"></div></div><span class="val">4.7622</span></div>
+    <div class="row"><span class="lab">tree</span><div class="track"><div class="fill b" style="width:54%"></div></div><span class="val">4.8150 ✗</span></div>
+    <div class="row"><span class="lab">random</span><div class="track"><div class="fill c" style="width:84%"></div></div><span class="val">5.0627</span></div>
+    <div class="row"><span class="lab">pq</span><div class="track"><div class="fill c" style="width:100%"></div></div><span class="val">5.1808</span></div>
+  </div>
+  <p class="axis-note">Tree 略差于 BPE（4.815 vs 4.762）→ <span class="bad">H3 不支持</span>；13,496 个 morph token。</p>
+
+  <h3 style="margin-top:22px">③ H7 swap-C 干预：把语义类码全局打乱后的 ΔBPB</h3>
+  <div class="chart">
+    <div class="row"><span class="lab">semantic</span><div class="track"><div class="fill b" style="width:100%"></div></div><span class="val">+1.5514</span></div>
+    <div class="row"><span class="lab">semantic_random</span><div class="track"><div class="fill" style="width:11%"></div></div><span class="val">+0.1651</span></div>
+  </div>
+  <p class="axis-note">semantic 的破坏性是 random 的 <b>9.4 倍</b> → C 码被模型真实依赖（<span class="ok">H7 强支持</span>）。</p>
+
+  <h3 style="margin-top:22px">④ 逐码本消融（semantic 模型，ΔBPB）</h3>
+  <div class="chart">
+    <div class="row"><span class="lab">R 词根</span><div class="track"><div class="fill b" style="width:100%"></div></div><span class="val">+5.404</span></div>
+    <div class="row"><span class="lab">C 语义类</span><div class="track"><div class="fill d" style="width:10%"></div></div><span class="val">+0.537</span></div>
+    <div class="row"><span class="lab">M 形态</span><div class="track"><div class="fill d" style="width:8%"></div></div><span class="val">+0.414</span></div>
+    <div class="row"><span class="lab">S 表记</span><div class="track"><div class="fill d" style="width:7%"></div></div><span class="val">+0.363</span></div>
+  </div>
+  <p class="axis-note">消融某码本 = 清零其 embedding 与输出头权重；C 的信息量与 M/S 同级。</p>
+</div></section>
+
+<section><div class="w">
+  <h2>关键发现与缺陷</h2>
+  <div class="card"><b class="warn">发现 1 · 结构确实有用（H4）</b>：Tree 1.4345 显著优于 Random 1.5109（Δ0.0764）与 PQ 1.5754 —— 收益来自「语义结构」而非「因子化本身」。</div>
+  <div class="card"><b class="bad">发现 2 · 组合泛化没出现（H3 不支持）</b>：Tree 的稀有形态词 loss 4.8150 反而略高于 BPE 4.7622。40M/500M 规模下模型没有利用词根共享来外推形态。</div>
+  <div class="card"><b class="warn">发现 3 · 语义接地在 BPB 上看不出（H6 未测出）</b>：semantic 1.4212 ≈ semantic_random 1.4202；第四根码本有用，但「WordNet 语义」的额外 BPB 收益为零。</div>
+  <div class="card"><b class="ok">发现 4 · 语义类是可干预的（H7 强支持）</b>：swap-C ΔBPB +1.5514 vs 随机 +0.1651（9.4×）；消融 C +0.537。可解释/可干预是 semantic 变体最实的价值。</div>
+  <div class="card"><b class="muted">工程坑</b>：lm.py 设备缓存 bug 导致 pq/random 首次崩溃；旧 checkpoint 命名不兼容；持久化同名覆盖（已由 snapshot 修复）。详见 EX06。</div>
+</div></section>
+
+<section><div class="w">
+  <h2>结论与下一步</h2>
+  <table>
+    <tr><th>假设</th><th>判定</th><th>依据</th></tr>
+    <tr><td>H1 无损</td><td class="warn">弱通过</td><td>tree +0.0264 BPB ≤ 0.05 阈值，但非无损</td></tr>
+    <tr><td>H2 语义性</td><td class="ok">通过（阶段 0）</td><td>M 码本 {ed,ing,er,ly}，R top 真实词根</td></tr>
+    <tr><td>H3 组合泛化</td><td class="bad">不支持</td><td>tree morph loss 4.815 &gt; bpe 4.762</td></tr>
+    <tr><td>H4 结构价值</td><td class="ok">支持</td><td>tree − random = 0.0764 &gt; 0.05</td></tr>
+    <tr><td>H5 语义同质</td><td class="ok">通过</td><td>44 个 WordNet lexname 可读</td></tr>
+    <tr><td>H6 语义泛化</td><td class="muted">未测出</td><td>semantic ≈ semantic_random</td></tr>
+    <tr><td>H7 可干预</td><td class="ok">强支持</td><td>swap-C 9.4×；C 消融 +0.537</td></tr>
+  </table>
+  <p class="muted">下一步：① 补 seed 1/2（H1 显著性）；② 更强的 H3 探针（合成未见 root+affix 组合）；③ 阶段 2（1B + 多语言）；④ 前缀/派生词缀需词典或 Morfessor 路线（v0.5）。</p>
+</div></section>
+
+<section><div class="w">
+  <div class="tldr"><b>人话总结：</b>把词拆成「词根+形态+表记+语义类」的零件组合后，模型真的会用语义类（换掉它性能崩 9 倍）；但在小模型上没换来「举一反三」，整体还略逊 BPE。</div>
+</div></section>
+
+<footer>
+  数据来源：<a href="../记录/EX04-阶段1-四变体训练.md">EX04</a> · <a href="../记录/EX07-阶段1-v1.0可解释性结果.md">EX07</a> · <a href="../结果汇总.md">结果汇总</a> · 生成于 2026-12-14
+</footer>
+
+<script>
+function playWalk(){
+  const els=[...document.querySelectorAll('#walk .tok')];
+  els.forEach(e=>e.classList.remove('hide'));
+  els.forEach((e,i)=>{ setTimeout(()=>{ els.forEach(x=>x.classList.add('hide')); e.classList.remove('hide'); }, i*900); });
+  setTimeout(()=>els.forEach(e=>e.classList.remove('hide')), els.length*900+400);
+}
+playWalk();
+const steps=[...document.querySelectorAll('.cstep')];
+let si=0;
+setInterval(()=>{
+  steps.forEach(s=>s.classList.remove('active'));
+  steps[si%steps.length].classList.add('active');
+  si++;
+}, 1800);
+</script>
+</div>
+</body>
+</html>

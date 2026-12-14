@@ -1,0 +1,6 @@
+vocab=8192, whole_words=6305
+maps_multi.pt  sizes=[1, 6453, 5, 4]
+  P 前缀: ['NONE']
+  F 后缀: ['NONE', 'ing', 'ed', 'er', 'ly']
+maps_semantic.pt / maps_semantic_random.pt  sizes=[6366, 5, 4, 44]  语义类数=44
+  词表覆盖整词有 lexname 的类示例: [(1, 'noun.quantity'), (2, 'noun.animal'), (3, 'noun.substance'), (4, 'noun.communication'), (5, 'noun.time'), (6, 'noun.event'), (7, 'adj.all'), (8, 'noun.location'), (9, 'verb.stative'), (10, 'noun.state')]

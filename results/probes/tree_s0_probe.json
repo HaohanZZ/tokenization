@@ -1,0 +1,10 @@
+{
+  "variant": "tree",
+  "lines": 20000,
+  "morph_tokens": 13496,
+  "plain_tokens": 1522003,
+  "morph_loss": 4.815046249786707,
+  "plain_loss": 2.511393639452172,
+  "morph_ppl": 123.35251720586288,
+  "plain_ppl": 12.322090651559826
+}
