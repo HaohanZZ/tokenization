@@ -1,0 +1,67 @@
+{
+  "n": 61,
+  "alphas": [
+    50.0,
+    200.0,
+    1000.0
+  ],
+  "summary": {
+    "class_a50.0": {
+      "n": 61,
+      "mean_dlogit": -0.010245901639344262,
+      "mean_dprob": 0.005737251800591829,
+      "flip_rate": 0.06557377049180328
+    },
+    "random_a50.0": {
+      "n": 61,
+      "mean_dlogit": 0.028688524590163935,
+      "mean_dprob": -0.059348735042282795,
+      "flip_rate": 0.03278688524590164
+    },
+    "other_a50.0": {
+      "n": 20,
+      "mean_dlogit": 0.1375,
+      "mean_dprob": 0.0021068260073661806,
+      "flip_rate": 0.05
+    },
+    "class_a200.0": {
+      "n": 61,
+      "mean_dlogit": 3.889344262295082,
+      "mean_dprob": 0.2592057025090593,
+      "flip_rate": 1.0
+    },
+    "random_a200.0": {
+      "n": 61,
+      "mean_dlogit": 0.6618852459016393,
+      "mean_dprob": -0.02818979872543304,
+      "flip_rate": 0.2786885245901639
+    },
+    "other_a200.0": {
+      "n": 20,
+      "mean_dlogit": 3.51875,
+      "mean_dprob": 0.2335658736526966,
+      "flip_rate": 0.8
+    },
+    "class_a1000.0": {
+      "n": 61,
+      "mean_dlogit": 13.868852459016393,
+      "mean_dprob": 0.27982808869393144,
+      "flip_rate": 1.0
+    },
+    "random_a1000.0": {
+      "n": 61,
+      "mean_dlogit": 14.011270491803279,
+      "mean_dprob": 0.279801253656872,
+      "flip_rate": 1.0
+    },
+    "other_a1000.0": {
+      "n": 20,
+      "mean_dlogit": 11.7359375,
+      "mean_dprob": 0.29445053413510325,
+      "flip_rate": 1.0
+    }
+  },
+  "paired_class_gt_random_a50.0": 0.4918032786885246,
+  "paired_class_gt_random_a200.0": 0.9836065573770492,
+  "paired_class_gt_random_a1000.0": 0.47540983606557374
+}

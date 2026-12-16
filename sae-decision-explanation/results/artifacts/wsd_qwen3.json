@@ -1,0 +1,23 @@
+{
+  "multi_sense": {
+    "wordnet_tokens": 39121,
+    "multi": 26578,
+    "majority_diff": 10405
+  },
+  "wsd_clf": {
+    "heldout_top1": 0.5228009223937988,
+    "heldout_top5": 0.7936027646064758,
+    "filled_clf": 88
+  },
+  "llm": {
+    "validation_parsed": 20,
+    "validation_agreement": 0.05,
+    "filled_llm": 69
+  },
+  "v4_source_counts": {
+    "func": 677,
+    "wordnet": 39121,
+    "ctx_clf": 88
+  },
+  "v4_covered": 39886
+}

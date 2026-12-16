@@ -1,0 +1,40 @@
+cff-version: 1.2.0
+message: "If you use this paper or code, please cite it as below."
+type: software
+title: "Grounded but Not Causal: WordNet Semantic Classes for SAE Feature Grounding and Decision Attribution in Qwen3-1.7B"
+authors:
+  - name: "HaohanZZ"
+    alias: "HaohanZZ"
+version: "1.0"
+date-released: "2026-12-16"
+url: "https://github.com/HaohanZZ/llm_labs"
+repository-code: "https://github.com/HaohanZZ/llm_labs"
+license: MIT
+keywords:
+  - sparse autoencoder
+  - interpretability
+  - semantic grounding
+  - attribution
+  - causal intervention
+  - activation patching
+  - WordNet
+  - Qwen3
+abstract: >-
+  We test whether a human-readable WordNet semantic class table can ground SAE
+  features, explain attribution of correct vs. wrong factual decisions, and act
+  as a causal variable in Qwen3-1.7B-Base and Pythia-70M-deduped. Grounding is
+  strongly above shuffled controls (7.8x on Pythia-70M, 2.65-2.84x on Qwen3),
+  and class-level gradient attribution separates correct from wrong answers
+  (AUC 0.7925 vs. attention 0.588). However, four families of causal
+  interventions show that semantic-class-aligned SAE features are not the
+  causal carrier of the answer (class-subset patching 0/50; donor-class 0/18),
+  while residual states and the full active-feature union transfer answers.
+  Semantic classes are useful readable coordinates, but not the causal unit of
+  the decision.
+preferred-citation:
+  type: article
+  title: "Grounded but Not Causal: WordNet Semantic Classes for SAE Feature Grounding and Decision Attribution in Qwen3-1.7B"
+  authors:
+    - name: "HaohanZZ"
+  year: 2026
+  url: "https://github.com/HaohanZZ/llm_labs"

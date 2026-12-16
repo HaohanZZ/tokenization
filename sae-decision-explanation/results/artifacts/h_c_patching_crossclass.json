@@ -1,0 +1,52 @@
+{
+  "n_pairs": 35,
+  "flip_rates": {
+    "residual": {
+      "flip": 14,
+      "total": 35,
+      "rate": 0.4
+    },
+    "all_union": {
+      "flip": 12,
+      "total": 35,
+      "rate": 0.34285714285714286
+    },
+    "donor_cls": {
+      "flip": 0,
+      "total": 18,
+      "rate": 0.0
+    },
+    "rec_cls": {
+      "flip": 2,
+      "total": 35,
+      "rate": 0.05714285714285714
+    },
+    "random": {
+      "flip": 0,
+      "total": 35,
+      "rate": 0.0
+    },
+    "top_diff": {
+      "flip": 10,
+      "total": 35,
+      "rate": 0.2857142857142857
+    }
+  },
+  "topdiff_class_distribution": {
+    "FUNC": 284,
+    "noun.location": 224,
+    "noun.person": 68,
+    "noun.communication": 40,
+    "noun.artifact": 16,
+    "noun.time": 14,
+    "noun.group": 13,
+    "noun.substance": 9,
+    "noun.quantity": 8,
+    "noun.act": 5,
+    "adj.all": 5,
+    "NONE": 4,
+    "noun.body": 3,
+    "noun.animal": 2,
+    "noun.event": 2
+  }
+}

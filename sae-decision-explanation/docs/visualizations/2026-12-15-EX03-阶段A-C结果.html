@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>实验二 · SAE 决策解释（阶段 A–C）— 接地成立、梯度归因可区分、类消融无因果特异</title>
+<style>
+:root{ --good:#0aac23; --warning:#fbb315; --serious:#f18a59; --critical:#dc3c3d; }
+.viz-root{ color-scheme: light;
+  --surface-1:#ffffff; --page:#f9f9f9; --text-1:#191919; --text-2:#666666;
+  --series-a:#257de0; --series-b:#f47230; --series-c:#00b894; --series-d:#8e6cd6;
+  --grid:#e7e7e7; --axis:#c2c2c2; --border:rgba(11,11,11,0.10);
+  --wash:#f4f4f4; --hl:#e9f1fc; --code-bg:#f6f8fa;
+}
+@media (prefers-color-scheme: dark){
+  .viz-root{ color-scheme: dark;
+    --surface-1:#191919; --page:#0b0b0b; --text-1:#efefef; --text-2:#9c9c9c;
+    --series-a:#338ced; --series-b:#e76624; --series-c:#00a888; --series-d:#a98bea;
+    --grid:#303030; --axis:#474747; --border:rgba(255,255,255,0.10);
+    --wash:#1f1f1f; --hl:#24314d; --code-bg:#1f1f1f; }
+}
+*{ box-sizing:border-box; }
+html{ scroll-behavior:smooth; }
+body{ margin:0; background:var(--page); color:var(--text-1);
+  font:16px/1.7 system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif; }
+.viz-root{ background:var(--page); color:var(--text-1); }
+.w{ max-width:1020px; margin:0 auto; padding:0 22px; }
+.mono{ font-family:Consolas,"Cascadia Mono",ui-monospace,monospace; font-size:.92em; }
+.tnum{ font-variant-numeric:tabular-nums; }
+h1,h2,h3{ line-height:1.3; margin:0 0 .35em; }
+h1{ font-size:30px; font-weight:800; }
+h2{ font-size:22px; font-weight:750; margin-top:0; }
+h3{ font-size:16px; font-weight:700; }
+section{ padding:32px 0; border-top:1px solid var(--border); }
+.hero{ padding:44px 0 28px; border-top:none; }
+.hero .sub{ color:var(--text-2); font-size:16px; margin-bottom:16px; }
+.kpis{ display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; margin:16px 0 6px; }
+.kpi{ background:var(--surface-1); border:1px solid var(--border); border-radius:12px; padding:14px 16px; }
+.kpi .num{ font-size:24px; font-weight:800; }
+.kpi .lab{ font-size:13px; color:var(--text-2); }
+.card{ background:var(--surface-1); border:1px solid var(--border); border-radius:12px; padding:14px 18px; margin:10px 0; }
+.muted{ color:var(--text-2); font-size:14px; }
+.ok{ color:var(--good); font-weight:700; } .warn{ color:var(--warning); font-weight:700; }
+.bad{ color:var(--critical); font-weight:700; }
+/* charts */
+.chart{ margin:12px 0 4px; }
+.row{ display:grid; grid-template-columns:150px 1fr 130px; align-items:center; gap:10px; margin:6px 0; }
+.row .lab{ text-align:right; font-size:14px; }
+.track{ background:var(--wash); border-radius:6px; height:24px; overflow:hidden; }
+.fill{ height:100%; border-radius:6px; background:var(--series-a); }
+.fill.b{ background:var(--series-b); } .fill.c{ background:var(--series-c); } .fill.d{ background:var(--series-d); }
+.row .val{ font-size:13px; color:var(--text-2); white-space:nowrap; }
+.axis-note{ font-size:12px; color:var(--text-2); margin-left:160px; }
+/* pipeline */
+.pipeline{ display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:12px 0; }
+.step{ background:var(--surface-1); border:1px solid var(--border); border-radius:9px; padding:8px 11px; font-size:14px; }
+.arrow{ color:var(--text-2); animation:flow 1.3s ease-in-out infinite; }
+.arrow:nth-child(4n){ animation-delay:.35s; } .arrow:nth-child(4n+2){ animation-delay:.7s; }
+@keyframes flow{ 0%,100%{ opacity:.2; transform:translateX(-3px);} 50%{ opacity:1; transform:translateX(3px);} }
+.replay{ font-size:12px; color:var(--text-2); cursor:pointer; border:1px solid var(--border); border-radius:6px; padding:2px 9px; background:transparent; }
+/* code */
+.code-demo{ display:grid; grid-template-columns:1.05fr .95fr; gap:14px; align-items:start; }
+@media(max-width:760px){ .code-demo{ grid-template-columns:1fr; } }
+pre{ margin:0; background:var(--code-bg); border:1px solid var(--border); border-radius:10px;
+  padding:12px 14px; overflow-x:auto; font-size:12px; line-height:1.55; }
+code{ font-family:Consolas,"Cascadia Mono",ui-monospace,monospace; }
+.code-steps{ display:flex; flex-direction:column; gap:8px; }
+.cstep{ background:var(--surface-1); border:1px solid var(--border); border-left:3px solid var(--series-a);
+  border-radius:7px; padding:8px 11px; font-size:14px; }
+.cstep.active{ background:var(--hl); border-left-color:var(--series-b); }
+.walk{ display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0; }
+.tok{ background:var(--surface-1); border:1px solid var(--border); border-radius:8px; padding:6px 10px; font-size:13.5px; }
+.tok.hide{ opacity:.22; }
+.walk .arrow{ animation:none; }
+table{ width:100%; border-collapse:collapse; font-size:14px; margin:10px 0; }
+th,td{ border:1px solid var(--border); padding:6px 9px; text-align:left; }
+th{ background:var(--wash); }
+.tldr{ border:2px solid var(--series-a); border-radius:14px; padding:14px 18px; margin:22px 0 8px; background:var(--surface-1); }
+.tldr b{ color:var(--series-a); }
+footer{ color:var(--text-2); font-size:13px; text-align:center; padding:24px 0 38px; }
+</style>
+</head>
+<body>
+<div class="viz-root">
+
+<section class="hero"><div class="w">
+  <h1>实验二 · SAE 决策解释（阶段 A–C）</h1>
+  <p class="sub">把 WordNet 语义标签接到 SAE / 归因上：<b>接地成立（H-A）、梯度归因能区分正确/错误（H-B）、但语义类特征不是决策的因果变量（H-C 不支持）。</b></p>
+  <div class="kpis">
+    <div class="kpi"><div class="num">2.71 vs 1.02</div><div class="lab">H-A 接地 enrichment（Qwen3 L14，2.65× 随机）</div></div>
+    <div class="kpi"><div class="num">0.79</div><div class="lab">H-B 梯度归因 AUC（正确 vs 错误事实题）</div></div>
+    <div class="kpi"><div class="num">0.30 vs 0.28</div><div class="lab">H-C 类特征消融 flip（vs 随机对照）→ 不支持</div></div>
+    <div class="kpi"><div class="num">91</div><div class="lab">事实 QA 题（62 对 / 29 错）</div></div>
+  </div>
+  <div class="card"><b>一句话结论：</b>语义标签能把 SAE 特征“命名”（<b>接地成立</b>）；用梯度归因看，答对题更依赖 noun.location 类词、答错题更依赖别的类（<b>AUC 0.79</b>）；但把这类语义特征消融掉，对决策的破坏和随机消融差不多（<b>H-C 不支持</b>）。</div>
+</div></section>
+
+<section><div class="w">
+  <h2>十秒概念</h2>
+  <div class="card">
+    <p class="muted" style="margin:0 0 8px">实验一：语义码本是可读可干预的（swap-C 9.4×）。实验二：把它接到 SAE/归因上，问它能否解释决策。</p>
+    <table>
+      <tr><th>假设</th><th>问题</th><th>判定</th></tr>
+      <tr><td>H-A 接地有效性</td><td>语义标签能命名 SAE 特征吗？</td><td class="ok">✅ 支持</td></tr>
+      <tr><td>H-B 归因可读性</td><td>语义类级归因能区分正确 vs 错误决策吗？</td><td class="ok">✅ 支持（梯度归因）</td></tr>
+      <tr><td>H-C 决策因果性</td><td>消融/操纵语义类特征能显著改变决策吗？</td><td class="bad">❌ 不支持</td></tr>
+    </table>
+    <p class="mono" style="margin:6px 0 0">模型：Qwen3-1.7B-Base（原 Pythia-70M 知识太弱）｜SAE：Qwen SAE layer14，TopK k=50，d_in=2048，d_sae=32768｜语义类：47 类（WordNet lexname+FUNC）</p>
+  </div>
+</div></section>
+
+<section><div class="w">
+  <h2>过程</h2>
+  <div class="pipeline">
+    <div class="step">FineWeb 50MB 文本</div><span class="arrow">→</span>
+    <div class="step">Qwen3-1.7B 第14层残差 2048d</div><span class="arrow">→</span>
+    <div class="step">SAE：W_enc 2048×32768 → TopK(50) → W_dec 32768×2048</div><span class="arrow">→</span>
+    <div class="step">~50 个稀疏 feature / token</div><span class="arrow">→</span>
+    <div class="step">语义对齐表（整词 47 类）</div><span class="arrow">→</span>
+    <div class="step">H-A 接地 → H-B 归因 → H-C 消融</div>
+    <button class="replay" onclick="location.reload()">↻ 重播</button>
+  </div>
+  <p class="muted">本地 RTX 4060 8GB 跑 Qwen3-1.7B（bf16 3.44GB）+ SAE layer14（513MB）。</p>
+</div></section>
+
+<section><div class="w">
+  <h2>代码与创新点</h2>
+  <div class="code-demo">
+    <pre><code><span class="muted"># exp ground_qwen.py L127–143</span>
+# 每个 feature：取激活 top-50 位置 → 统计语义类
+valid_top = top_cls != 0
+eligible = (n_valid >= min_valid) & (top_vals.max(0) > 0)
+for f in np.where(eligible)[0]:
+    cc = top_cls[valid_top[:, f], f]     # 各类计数
+    d = bc.argmax()                       # 主导类
+    dom_share[f] = bc[d] / len(cc)
+enr = dom_share / prior[dom_cls]         # 富集度
+# 随机对照：全局打乱类标签后重算
+sh_mat = top_cls.copy()
+fv = sh_mat[valid_top]
+sh_mat[valid_top] = fv[rng.permutation(len(fv))]
+sh_share, _, sh_enr = metrics(sh_mat)</code></pre>
+    <div class="code-steps">
+      <div class="cstep active"><b>① 选位置</b>：每个 feature 取激活最强的 50 个 token 位置（只计整词）。</div>
+      <div class="cstep"><b>② 主导类</b>：这些位置里出现最多的语义类 = 候选名；dom_share = 占比。</div>
+      <div class="cstep"><b>③ 富集度</b>：dom_share / 该类语料先验。随机对照 = 打乱类标签后重算。</div>
+      <div class="cstep"><b>④ 判定</b>：真实富集度显著大于随机 → H-A 成立。</div>
+    </div>
+  </div>
+  <div class="walk" id="walk">
+    <span class="tok" data-s="0">token ' France' → layer14 残差 2048d</span><span class="arrow">→</span>
+    <span class="tok" data-s="1">SAE encode → TopK 50 个活跃 feature</span><span class="arrow">→</span>
+    <span class="tok" data-s="2">按语义表归组：11 个 noun.location / 24 FUNC…</span><span class="arrow">→</span>
+    <span class="tok" data-s="3">feature f? → noun.location（富集 154×）</span>
+    <button class="replay" onclick="playWalk()">重播</button>
+  </div>
+  <div class="code-demo" style="margin-top:14px">
+    <pre><code><span class="muted"># exp h_b_factual_grad_qwen.py L55–56</span>
+# 梯度归因：对输入 embedding 求 top-1 logit 的梯度
+emb = emb_layer(inp).detach().requires_grad_(True)
+out = model(inputs_embeds=emb)
+logit = out.logits[0, -1, pred]
+grad = torch.autograd.grad(logit, emb)[0][0].float()
+score = grad.norm(dim=-1)          # 每 token 一个标量
+# → 按语义类聚合 → 比较 correct vs wrong
+
+<span class="muted"># exp h_c_ablate_active_qwen.py L80–91</span>
+cls_f = [f for f in active if dom[f] == target_cls]
+delta = (acts[ft].unsqueeze(1) * W_dec[ft]).sum(0)
+h_new = h[pos] - delta             # 消融类对齐活跃特征
+</code></pre>
+    <div class="code-steps">
+      <div class="cstep active"><b>H-B 梯度归因</b>：得分=‖∂logit/∂emb_i‖；正确题更依赖 noun.location（0.224 vs 0.139）。</div>
+      <div class="cstep"><b>H-C 消融</b>：在实体 token 位置（France）消融活跃且属于 noun.location 的特征：x' = x − Σ act·W_dec。</div>
+      <div class="cstep"><b>对照</b>：同位置同数量随机活跃特征 / FUNC 特征 → 看 flip 是否不同。</div>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="w">
+  <h2>结果</h2>
+  <h3>① H-A 接地：enrichment 实际 vs 随机对照</h3>
+  <div class="chart">
+    <div class="row"><span class="lab">Pythia L3</span><div class="track"><div class="fill" style="width:100%"></div></div><span class="val">8.95 <span class="muted">vs 1.15 (7.8×)</span></span></div>
+    <div class="row"><span class="lab">Pythia L4</span><div class="track"><div class="fill" style="width:82%"></div></div><span class="val">7.29 <span class="muted">vs 1.15 (6.3×)</span></span></div>
+    <div class="row"><span class="lab">Qwen3 L14</span><div class="track"><div class="fill b" style="width:30%"></div></div><span class="val">2.71 <span class="muted">vs 1.02 (2.65×)</span></span></div>
+  </div>
+  <p class="axis-note">条形长度 = enrichment 均值（真实）；随机对照见右侧。三层都支持 H-A。</p>
+
+  <h3 style="margin-top:20px">② H-B 归因：正确 vs 错误事实题的区分力（AUC，0.5=随机）</h3>
+  <div class="chart">
+    <div class="row"><span class="lab">注意力（平均）</span><div class="track"><div class="fill c" style="width:74%"></div></div><span class="val">AUC 0.588</span></div>
+    <div class="row"><span class="lab">attention rollout</span><div class="track"><div class="fill c" style="width:60%"></div></div><span class="val">AUC 0.480</span></div>
+    <div class="row"><span class="lab">梯度归因（grad×emb）</span><div class="track"><div class="fill" style="width:100%"></div></div><span class="val">AUC <b>0.7925</b></span></div>
+  </div>
+  <p class="axis-note">91 题（62 对 / 29 错）；梯度归因下正确题更依赖 noun.location（0.224 vs 0.139）。</p>
+
+  <h3 style="margin-top:20px">③ H-C 消融：实体位置活跃类特征 vs 对照（Δlogit，越高=越伤）</h3>
+  <div class="chart">
+    <div class="row"><span class="lab">类对齐活跃特征</span><div class="track"><div class="fill" style="width:51%"></div></div><span class="val">0.295 (flip 30%)</span></div>
+    <div class="row"><span class="lab">随机活跃特征</span><div class="track"><div class="fill c" style="width:59%"></div></div><span class="val">0.337 (flip 28%)</span></div>
+    <div class="row"><span class="lab">FUNC 活跃特征</span><div class="track"><div class="fill b" style="width:100%"></div></div><span class="val">0.573 (flip 40%)</span></div>
+  </div>
+  <p class="axis-note">n=53；paired class&gt;random=0.453 → <span class="bad">H-C 不支持</span>（类特征消融不比随机更伤）。</p>
+
+  <h3 style="margin-top:20px">top 特征（Qwen3 L14，top-token 验证）</h3>
+  <table>
+    <tr><th>feature</th><th>语义类</th><th>top tokens</th></tr>
+    <tr><td>f17921</td><td>adj.pert</td><td>Commercial, panoramic, municipal, financial, Federal</td></tr>
+    <tr><td>f17843</td><td>noun.animal</td><td>ant, deer, Dog</td></tr>
+    <tr><td>f3930</td><td>noun.feeling</td><td>love, Love</td></tr>
+    <tr><td>f14279</td><td>verb.emotion</td><td>interested, Serious, stuck, prepared, intoxicated</td></tr>
+  </table>
+</div></section>
+
+<section><div class="w">
+  <h2>关键发现与缺陷</h2>
+  <div class="card"><b class="ok">发现 1 · 语义标签能接地 SAE 特征（H-A）</b>：enrichment 2.7–9× 于随机；top tokens 可读（Commercial/municipal → adj.pert；ant/deer → noun.animal）。</div>
+  <div class="card"><b class="ok">发现 2 · 归因方法决定结论（H-B）</b>：注意力归因弱（AUC 0.588 / rollout 退化到 FUNC），梯度归因强（AUC 0.7925）——注意力≠因果。</div>
+  <div class="card"><b class="bad">发现 3 · 类特征不是决策因果变量（H-C 不支持）</b>：实体位置消融类对齐活跃特征 ≈ 随机；steering 大 α 下塌成 `'is'` 非类特异。</div>
+  <div class="card"><b class="muted">工程坑</b>：Pythia-70M 知识弱（事实题 top1 全是 " the"）；Pythia 要用 deduped 版本；Qwen3 SAE 是 TopK k=50（cfg 顶层 k，默认 100）；attention 需 eager；WordNet 自动补全分类器仅 29–30% top1（未用）。</div>
+</div></section>
+
+<section><div class="w">
+  <h2>结论与下一步</h2>
+  <table>
+    <tr><th>假设</th><th>判定</th><th>依据</th></tr>
+    <tr><td>H-A 接地</td><td class="ok">✅ 支持</td><td>Qwen3 L14 2.71 vs 1.02（2.65×）；Pythia L3/L4 8.95/7.29 vs 1.15</td></tr>
+    <tr><td>H-B 归因</td><td class="ok">✅ 支持（梯度）</td><td>事实 QA AUC 0.7925；正确更依赖 noun.location</td></tr>
+    <tr><td>H-C 因果</td><td class="bad">❌ 不支持</td><td>类特征消融≈随机（flip 30% vs 28%）；steering 非类特异</td></tr>
+  </table>
+  <p class="muted">下一步：跨 prompt activation patching 做真实因果检验；MoE（per-expert SAE + router 分析）；更强 WSD/LLM 标注补全语义表；更多层/更大模型。</p>
+</div></section>
+
+<section><div class="w">
+  <div class="tldr"><b>人话总结：</b>给模型内部的“概念特征”贴上可读语义标签能做到（接地成立）；看梯度归因能区分答对/答错（AUC 0.79）；但把这些语义特征消融掉，决策受损程度和随机消融差不多——语义类还不是决策的因果原因。</div>
+</div></section>
+
+<footer>
+  数据来源：<a href="../记录/EX01-阶段A-HA接地.md">EX01</a> · <a href="../记录/EX02-多层接地与HB初测-换Qwen3.md">EX02</a> · <a href="../记录/EX03-Qwen3-HA-HB-HC结果.md">EX03</a> · <a href="../04-实验发现.md">04-实验发现</a> · 生成于 2026-12-15
+</footer>
+
+<script>
+function playWalk(){
+  const els=[...document.querySelectorAll('#walk .tok')];
+  els.forEach(e=>e.classList.remove('hide'));
+  els.forEach((e,i)=>{ setTimeout(()=>{ els.forEach(x=>x.classList.add('hide')); e.classList.remove('hide'); }, i*950); });
+  setTimeout(()=>els.forEach(e=>e.classList.remove('hide')), els.length*950+400);
+}
+playWalk();
+const steps=[...document.querySelectorAll('.cstep')];
+let si=0;
+setInterval(()=>{
+  steps.forEach(s=>s.classList.remove('active'));
+  steps[si%steps.length].classList.add('active');
+  si++;
+}, 1800);
+</script>
+</div>
+</body>
+</html>

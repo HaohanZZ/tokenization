@@ -1,0 +1,229 @@
+{
+  "layer": 3,
+  "hook": "blocks.3.hook_resid_post",
+  "n_classes": 47,
+  "n_features": 32768,
+  "n_tokens_seen": 100352,
+  "n_semantic_tokens": 68269,
+  "mean_l0": 83.89338528380102,
+  "n_eligible_features": 7276,
+  "dom_share_mean": 0.48869983507421655,
+  "dom_share_shuffled_mean": 0.4825865860362837,
+  "enrichment_mean": 8.953375042419117,
+  "enrichment_shuffled_mean": 1.1490549540356814,
+  "enrichment_p50": 1.8572063337053573,
+  "enrichment_p90": 20.53215904522613,
+  "enrichment_shuffled_p90": 1.380999581473214,
+  "top_examples": [
+    {
+      "feature": 9127,
+      "class": "noun.motive",
+      "dom_share": 0.44,
+      "prior": 0.00045408604198098697,
+      "enrichment": 968.9793548387097,
+      "top_tokens": [
+        " forecast",
+        " why",
+        " rational",
+        " explaining",
+        " culprit"
+      ]
+    },
+    {
+      "feature": 7477,
+      "class": "verb.consumption",
+      "dom_share": 0.68,
+      "prior": 0.0011864828838858046,
+      "enrichment": 573.1224691358026,
+      "top_tokens": [
+        " undertaken",
+        " used",
+        " them",
+        " consumed",
+        " uses"
+      ]
+    },
+    {
+      "feature": 575,
+      "class": "noun.process",
+      "dom_share": 0.54,
+      "prior": 0.00156732924167631,
+      "enrichment": 344.5351401869159,
+      "top_tokens": [
+        " gardening",
+        " Gap",
+        " economy",
+        " investment",
+        " investment"
+      ]
+    },
+    {
+      "feature": 5292,
+      "class": "verb.emotion",
+      "dom_share": 0.88,
+      "prior": 0.002578036883504958,
+      "enrichment": 341.345,
+      "top_tokens": [
+        " short",
+        " shorter",
+        "er",
+        " prolonged",
+        "long"
+      ]
+    },
+    {
+      "feature": 23945,
+      "class": "adj.pert",
+      "dom_share": 0.88,
+      "prior": 0.002929587367619271,
+      "enrichment": 300.3836,
+      "top_tokens": [
+        " accounting",
+        " academic",
+        " academic",
+        " monetary",
+        " economic"
+      ]
+    },
+    {
+      "feature": 13761,
+      "class": "noun.feeling",
+      "dom_share": 0.82,
+      "prior": 0.003017474988647849,
+      "enrichment": 271.75038834951454,
+      "top_tokens": [
+        " hatred",
+        " beloved",
+        " beautiful",
+        " hug",
+        " affection"
+      ]
+    },
+    {
+      "feature": 21250,
+      "class": "noun.Tops",
+      "dom_share": 1.0,
+      "prior": 0.0038377594515812447,
+      "enrichment": 260.5687022900763,
+      "top_tokens": [
+        " Food",
+        " Food",
+        " Food",
+        " food",
+        " food"
+      ]
+    },
+    {
+      "feature": 18457,
+      "class": "adj.pert",
+      "dom_share": 0.76,
+      "prior": 0.002929587367619271,
+      "enrichment": 259.4222,
+      "top_tokens": [
+        " technical",
+        " chemical",
+        " sensory",
+        " economic",
+        " Dental"
+      ]
+    },
+    {
+      "feature": 29826,
+      "class": "verb.creation",
+      "dom_share": 0.84,
+      "prior": 0.0033250816622478726,
+      "enrichment": 252.62537444933918,
+      "top_tokens": [
+        " an",
+        " of",
+        " building",
+        " the",
+        "ors"
+      ]
+    },
+    {
+      "feature": 11105,
+      "class": "noun.shape",
+      "dom_share": 0.48,
+      "prior": 0.002036063220495393,
+      "enrichment": 235.74906474820145,
+      "top_tokens": [
+        " tilted",
+        " off",
+        " that",
+        " rolls",
+        " around"
+      ]
+    },
+    {
+      "feature": 18492,
+      "class": "noun.plant",
+      "dom_share": 0.54,
+      "prior": 0.002372965767771609,
+      "enrichment": 227.56333333333336,
+      "top_tokens": [
+        " grape",
+        " seeds",
+        " tomato",
+        " tree",
+        " landscape"
+      ]
+    },
+    {
+      "feature": 19325,
+      "class": "verb.perception",
+      "dom_share": 0.64,
+      "prior": 0.0028124038729145,
+      "enrichment": 227.56333333333333,
+      "top_tokens": [
+        " prove",
+        " looks",
+        " like",
+        "nt",
+        " like"
+      ]
+    },
+    {
+      "feature": 23640,
+      "class": "noun.phenomenon",
+      "dom_share": 0.94,
+      "prior": 0.004438324861943195,
+      "enrichment": 211.79161716171618,
+      "top_tokens": [
+        " thunder",
+        " hurricane",
+        " snow",
+        " Rain",
+        " snow"
+      ]
+    },
+    {
+      "feature": 23843,
+      "class": "adj.pert",
+      "dom_share": 0.6,
+      "prior": 0.002929587367619271,
+      "enrichment": 204.807,
+      "top_tokens": [
+        " Structural",
+        " cultural",
+        " systematic",
+        " economic",
+        " educational"
+      ]
+    },
+    {
+      "feature": 31760,
+      "class": "noun.Tops",
+      "dom_share": 0.74,
+      "prior": 0.0038377594515812447,
+      "enrichment": 192.82083969465648,
+      "top_tokens": [
+        " profession",
+        " people",
+        "people",
+        " someone",
+        " someone"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,229 @@
+{
+  "layer": 4,
+  "hook": "blocks.4.hook_resid_post",
+  "n_classes": 47,
+  "n_features": 32768,
+  "n_tokens_seen": 100352,
+  "n_semantic_tokens": 68269,
+  "mean_l0": 67.59877232142857,
+  "n_eligible_features": 8770,
+  "dom_share_mean": 0.48972177879133405,
+  "dom_share_shuffled_mean": 0.4836100342075257,
+  "enrichment_mean": 7.292509268824967,
+  "enrichment_shuffled_mean": 1.1514918186842065,
+  "enrichment_p50": 1.5714822823660715,
+  "enrichment_p90": 17.1951904047976,
+  "enrichment_shuffled_p90": 1.380999581473214,
+  "top_examples": [
+    {
+      "feature": 31265,
+      "class": "noun.motive",
+      "dom_share": 0.44,
+      "prior": 0.00045408604198098697,
+      "enrichment": 968.9793548387097,
+      "top_tokens": [
+        " driving",
+        " permission",
+        " cause",
+        "Pic",
+        " Why"
+      ]
+    },
+    {
+      "feature": 2681,
+      "class": "verb.consumption",
+      "dom_share": 0.52,
+      "prior": 0.0011864828838858046,
+      "enrichment": 438.27012345679015,
+      "top_tokens": [
+        " intended",
+        " lit",
+        " use",
+        " occur",
+        " used"
+      ]
+    },
+    {
+      "feature": 26790,
+      "class": "noun.process",
+      "dom_share": 0.58,
+      "prior": 0.00156732924167631,
+      "enrichment": 370.05626168224296,
+      "top_tokens": [
+        " discovery",
+        " Evolution",
+        " movement",
+        " earnings",
+        " hair"
+      ]
+    },
+    {
+      "feature": 21776,
+      "class": "verb.emotion",
+      "dom_share": 0.88,
+      "prior": 0.002578036883504958,
+      "enrichment": 341.345,
+      "top_tokens": [
+        " shorter",
+        " extended",
+        "long",
+        " prolonged",
+        " Long"
+      ]
+    },
+    {
+      "feature": 22450,
+      "class": "verb.creation",
+      "dom_share": 0.86,
+      "prior": 0.0033250816622478726,
+      "enrichment": 258.6402643171806,
+      "top_tokens": [
+        " the",
+        " an",
+        " make",
+        " own",
+        " generated"
+      ]
+    },
+    {
+      "feature": 2450,
+      "class": "noun.Tops",
+      "dom_share": 0.98,
+      "prior": 0.0038377594515812447,
+      "enrichment": 255.3573282442748,
+      "top_tokens": [
+        " bread",
+        " food",
+        " Food",
+        " food",
+        " food"
+      ]
+    },
+    {
+      "feature": 9368,
+      "class": "adj.pert",
+      "dom_share": 0.7,
+      "prior": 0.002929587367619271,
+      "enrichment": 238.94149999999996,
+      "top_tokens": [
+        " European",
+        " competitive",
+        " geographical",
+        " economy",
+        " competitive"
+      ]
+    },
+    {
+      "feature": 27517,
+      "class": "verb.perception",
+      "dom_share": 0.64,
+      "prior": 0.0028124038729145,
+      "enrichment": 227.56333333333333,
+      "top_tokens": [
+        " appear",
+        " looks",
+        " feel",
+        " Looks",
+        " appeared"
+      ]
+    },
+    {
+      "feature": 863,
+      "class": "noun.phenomenon",
+      "dom_share": 0.98,
+      "prior": 0.004438324861943195,
+      "enrichment": 220.80402640264026,
+      "top_tokens": [
+        " snow",
+        " weather",
+        " Rain",
+        " Rain",
+        " winds"
+      ]
+    },
+    {
+      "feature": 4465,
+      "class": "noun.feeling",
+      "dom_share": 0.66,
+      "prior": 0.003017474988647849,
+      "enrichment": 218.7259223300971,
+      "top_tokens": [
+        " mercy",
+        " shock",
+        " insecurity",
+        "th",
+        " honor"
+      ]
+    },
+    {
+      "feature": 26974,
+      "class": "noun.feeling",
+      "dom_share": 0.62,
+      "prior": 0.003017474988647849,
+      "enrichment": 205.46980582524273,
+      "top_tokens": [
+        " beloved",
+        " family",
+        " love",
+        " Happy",
+        " love"
+      ]
+    },
+    {
+      "feature": 16906,
+      "class": "adj.pert",
+      "dom_share": 0.6,
+      "prior": 0.002929587367619271,
+      "enrichment": 204.807,
+      "top_tokens": [
+        "visual",
+        " educational",
+        " intellectual",
+        " musical",
+        " fiscal"
+      ]
+    },
+    {
+      "feature": 16899,
+      "class": "adj.pert",
+      "dom_share": 0.6,
+      "prior": 0.002929587367619271,
+      "enrichment": 204.807,
+      "top_tokens": [
+        " funding",
+        " banking",
+        " economic",
+        " budget",
+        " academic"
+      ]
+    },
+    {
+      "feature": 31015,
+      "class": "noun.shape",
+      "dom_share": 0.38,
+      "prior": 0.002036063220495393,
+      "enrichment": 186.6346762589928,
+      "top_tokens": [
+        " switch",
+        " tossed",
+        " bend",
+        " roll",
+        " port"
+      ]
+    },
+    {
+      "feature": 13752,
+      "class": "noun.feeling",
+      "dom_share": 0.56,
+      "prior": 0.003017474988647849,
+      "enrichment": 185.58563106796117,
+      "top_tokens": [
+        "fully",
+        " hopes",
+        " rather",
+        " hopefully",
+        " hope"
+      ]
+    }
+  ]
+}

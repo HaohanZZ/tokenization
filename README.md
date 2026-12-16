@@ -11,6 +11,13 @@
 >
 > This repository is the public preprint release (no arXiv mirror). Cite via [CITATION.cff](CITATION.cff).
 
+## Papers in this repository
+
+| Paper | PDF | Source |
+|---|---|---|
+| Factorized Tokenization with Merge-Tree-Inherited Codebooks (this folder) | [preprint/PAPER.pdf](preprint/PAPER.pdf) | [paper/PAPER.md](paper/PAPER.md) |
+| Grounded but Not Causal: WordNet Semantic Classes for SAE Feature Grounding and Decision Attribution in Qwen3-1.7B | [sae-decision-explanation/preprint/PAPER.pdf](sae-decision-explanation/preprint/PAPER.pdf) | [sae-decision-explanation/README.md](sae-decision-explanation/README.md) |
+
 ## TL;DR
 
 - **Structure matters (H4)**: Tree-Factor beats Random-Factor by **0.0764 BPB** and PQ-Factor by **0.1409 BPB**.

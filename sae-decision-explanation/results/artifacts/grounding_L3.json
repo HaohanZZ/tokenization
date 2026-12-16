@@ -1,0 +1,122 @@
+{
+  "release": "pythia-70m-deduped-res-sm",
+  "sae": "blocks.3.hook_resid_post",
+  "layer": 3,
+  "n_classes": 46,
+  "n_features": 32768,
+  "n_tokens_seen": 51200,
+  "class_counts": {
+    "NONE": 22504,
+    "noun.quantity": 2772,
+    "noun.animal": 272,
+    "noun.substance": 2392,
+    "noun.communication": 2341,
+    "noun.time": 1841,
+    "noun.event": 508,
+    "adj.all": 1894,
+    "verb.stative": 672,
+    "noun.cognition": 1427,
+    "noun.location": 1596,
+    "noun.state": 667,
+    "noun.object": 421,
+    "noun.group": 1269,
+    "noun.relation": 231,
+    "noun.person": 1797,
+    "noun.body": 264,
+    "adv.all": 975,
+    "noun.artifact": 1336,
+    "noun.shape": 179,
+    "noun.attribute": 684,
+    "noun.act": 1819,
+    "verb.change": 288,
+    "verb.possession": 274,
+    "noun.feeling": 93,
+    "noun.possession": 506,
+    "noun.food": 171,
+    "verb.social": 313,
+    "verb.communication": 315,
+    "noun.phenomenon": 186,
+    "verb.consumption": 41,
+    "verb.motion": 122,
+    "verb.cognition": 198,
+    "verb.emotion": 76,
+    "adj.pert": 92,
+    "verb.contact": 123,
+    "verb.creation": 112,
+    "noun.Tops": 153,
+    "verb.perception": 82,
+    "noun.motive": 47,
+    "noun.plant": 60,
+    "noun.process": 56,
+    "verb.competition": 21,
+    "verb.body": 10,
+    "verb.weather": 0,
+    "adj.ppl": 0
+  },
+  "enrichment_mean": 2.3175315835418644,
+  "enrichment_shuffled_mean": 0.6756088158080732,
+  "enrichment_p90": 3.368857108306258,
+  "enrichment_shuffled_p90": 1.1879130425105628,
+  "top_features": [
+    {
+      "feature": 8856,
+      "class": "noun.phenomenon",
+      "class_id": 29,
+      "enrichment": 275.26881720430106
+    },
+    {
+      "feature": 25867,
+      "class": "verb.body",
+      "class_id": 43,
+      "enrichment": 225.46475688041025
+    },
+    {
+      "feature": 31085,
+      "class": "noun.animal",
+      "class_id": 2,
+      "enrichment": 62.913972681479706
+    },
+    {
+      "feature": 24853,
+      "class": "verb.body",
+      "class_id": 43,
+      "enrichment": 52.36555829556532
+    },
+    {
+      "feature": 19956,
+      "class": "verb.competition",
+      "class_id": 42,
+      "enrichment": 46.88988579070676
+    },
+    {
+      "feature": 5721,
+      "class": "verb.body",
+      "class_id": 43,
+      "enrichment": 46.84021662401499
+    },
+    {
+      "feature": 30239,
+      "class": "noun.process",
+      "class_id": 41,
+      "enrichment": 43.8279762071078
+    },
+    {
+      "feature": 28331,
+      "class": "verb.contact",
+      "class_id": 35,
+      "enrichment": 40.97996061437781
+    },
+    {
+      "feature": 31525,
+      "class": "noun.animal",
+      "class_id": 2,
+      "enrichment": 40.65146084696536
+    },
+    {
+      "feature": 9244,
+      "class": "adj.pert",
+      "class_id": 34,
+      "enrichment": 40.28411144926487
+    }
+  ]
+}

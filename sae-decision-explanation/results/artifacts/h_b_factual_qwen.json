@@ -1,0 +1,201 @@
+{
+  "n": 91,
+  "n_correct": 65,
+  "n_wrong": 26,
+  "methods": {
+    "attn": {
+      "js": 0.0036453294206282984,
+      "auc": 0.5883711060181648,
+      "top_class_diff": [
+        {
+          "class": "noun.location",
+          "correct": 0.06778797037941622,
+          "wrong": 0.056417700645166755,
+          "diff": 0.011370269734249469
+        },
+        {
+          "class": "noun.object",
+          "correct": 0.0,
+          "wrong": 0.0063491969500297125,
+          "diff": -0.0063491969500297125
+        },
+        {
+          "class": "FUNC",
+          "correct": 0.8630792298165738,
+          "wrong": 0.8682054326666121,
+          "diff": -0.005126202850038286
+        },
+        {
+          "class": "noun.substance",
+          "correct": 0.020610269535833763,
+          "wrong": 0.023682060115808742,
+          "diff": -0.003071790579974979
+        },
+        {
+          "class": "noun.possession",
+          "correct": 0.031889960489471465,
+          "wrong": 0.029778151311185212,
+          "diff": 0.002111809178286253
+        },
+        {
+          "class": "noun.attribute",
+          "correct": 0.0014011206251917745,
+          "wrong": 0.0,
+          "diff": 0.0014011206251917745
+        },
+        {
+          "class": "noun.animal",
+          "correct": 0.0013746988494726133,
+          "wrong": 0.0,
+          "diff": 0.0013746988494726133
+        },
+        {
+          "class": "noun.communication",
+          "correct": 0.012079578894865262,
+          "wrong": 0.013271985796238884,
+          "diff": -0.0011924069013736216
+        },
+        {
+          "class": "noun.person",
+          "correct": 0.001510799854980259,
+          "wrong": 0.0022954725149586562,
+          "diff": -0.0007846726599783972
+        },
+        {
+          "class": "adj.all",
+          "correct": 0.00026637155419486383,
+          "wrong": 0.0,
+          "diff": 0.00026637155419486383
+        }
+      ]
+    },
+    "rollout": {
+      "js": 9.375795458774579e-09,
+      "auc": 0.4795115015703251,
+      "top_class_diff": [
+        {
+          "class": "FUNC",
+          "correct": 0.9999990086660957,
+          "wrong": 0.9999990346623642,
+          "diff": -2.599626847121783e-08
+        },
+        {
+          "class": "noun.location",
+          "correct": 1.9993340315269693e-07,
+          "wrong": 1.755986985097891e-07,
+          "diff": 2.4334704642907825e-08
+        },
+        {
+          "class": "noun.possession",
+          "correct": 4.895864069622787e-07,
+          "wrong": 4.687301092358116e-07,
+          "diff": 2.0856297726467128e-08
+        },
+        {
+          "class": "noun.object",
+          "correct": 0.0,
+          "wrong": 1.5756067793669333e-08,
+          "diff": -1.5756067793669333e-08
+        },
+        {
+          "class": "noun.substance",
+          "correct": 1.877279745663525e-07,
+          "wrong": 1.9505644676646767e-07,
+          "diff": -7.328472200115176e-09
+        },
+        {
+          "class": "noun.animal",
+          "correct": 3.908239832481353e-09,
+          "wrong": 0.0,
+          "diff": 3.908239832481353e-09
+        },
+        {
+          "class": "noun.person",
+          "correct": 8.45009199778713e-09,
+          "wrong": 1.1853660109840293e-08,
+          "diff": -3.403568112053163e-09
+        },
+        {
+          "class": "noun.attribute",
+          "correct": 3.0966885627437136e-09,
+          "wrong": 0.0,
+          "diff": 3.0966885627437136e-09
+        },
+        {
+          "class": "adj.all",
+          "correct": 2.3021037417499972e-09,
+          "wrong": 0.0,
+          "diff": 2.3021037417499972e-09
+        },
+        {
+          "class": "noun.communication",
+          "correct": 9.632899541221923e-08,
+          "wrong": 9.83426534480848e-08,
+          "diff": -2.0136580358655695e-09
+        }
+      ]
+    }
+  },
+  "examples": [
+    {
+      "prompt": "The capital of France is",
+      "expected": "Paris",
+      "pred": " Paris",
+      "correct": true
+    },
+    {
+      "prompt": "The capital of Italy is",
+      "expected": "Rome",
+      "pred": " Rome",
+      "correct": true
+    },
+    {
+      "prompt": "The capital of Japan is",
+      "expected": "Tokyo",
+      "pred": " Tokyo",
+      "correct": true
+    },
+    {
+      "prompt": "The capital of Germany is",
+      "expected": "Berlin",
+      "pred": " Berlin",
+      "correct": true
+    },
+    {
+      "prompt": "The capital of Spain is",
+      "expected": "Madrid",
+      "pred": " Madrid",
+      "correct": true
+    },
+    {
+      "prompt": "The capital of Canada is",
+      "expected": "Ottawa",
+      "pred": " Ottawa",
+      "correct": true
+    },
+    {
+      "prompt": "The capital of Australia is",
+      "expected": "Canberra",
+      "pred": " __",
+      "correct": false
+    },
+    {
+      "prompt": "The capital of Brazil is",
+      "expected": "Brasilia",
+      "pred": " ____",
+      "correct": false
+    },
+    {
+      "prompt": "The capital of Egypt is",
+      "expected": "Cairo",
+      "pred": " ______",
+      "correct": false
+    },
+    {
+      "prompt": "The capital of Argentina is",
+      "expected": "Buenos Aires",
+      "pred": " __",
+      "correct": false
+    }
+  ]
+}

@@ -1,0 +1,229 @@
+{
+  "model": "Qwen/Qwen3-1.7B-Base",
+  "sae": "layer14.sae.pt (topk k=50)",
+  "layer": 14,
+  "n_classes": 47,
+  "n_features": 32768,
+  "n_tokens_seen": 50176,
+  "n_semantic_tokens": 31290,
+  "mean_l0": 50.0,
+  "n_eligible_features": 21974,
+  "dom_share_mean": 0.40944661873122784,
+  "dom_share_shuffled_mean": 0.38310639847092015,
+  "enrichment_mean": 2.781174686491013,
+  "enrichment_shuffled_mean": 0.9879907488618156,
+  "enrichment_p90": 5.023623853211009,
+  "enrichment_shuffled_p90": 1.2377781440580187,
+  "top_examples": [
+    {
+      "feature": 9184,
+      "class": "noun.process",
+      "dom_share": 0.38,
+      "prior": 0.0016618728028124001,
+      "enrichment": 228.65769230769232,
+      "top_tokens": [
+        " service",
+        " and",
+        " then",
+        " return",
+        " to"
+      ]
+    },
+    {
+      "feature": 29224,
+      "class": "noun.process",
+      "dom_share": 0.36,
+      "prior": 0.0016618728028124001,
+      "enrichment": 216.62307692307692,
+      "top_tokens": [
+        " service",
+        " and",
+        " then",
+        " return",
+        " the"
+      ]
+    },
+    {
+      "feature": 17921,
+      "class": "adj.pert",
+      "dom_share": 0.6,
+      "prior": 0.003004154682007031,
+      "enrichment": 199.72340425531914,
+      "top_tokens": [
+        " Commercial",
+        " panoramic",
+        " municipal",
+        " financial",
+        " Federal"
+      ]
+    },
+    {
+      "feature": 27216,
+      "class": "noun.Tops",
+      "dom_share": 0.8,
+      "prior": 0.004506232023010546,
+      "enrichment": 177.53191489361703,
+      "top_tokens": [
+        " to",
+        " build",
+        "unting",
+        " and",
+        " Wood"
+      ]
+    },
+    {
+      "feature": 29844,
+      "class": "noun.Tops",
+      "dom_share": 0.8,
+      "prior": 0.004506232023010546,
+      "enrichment": 177.53191489361703,
+      "top_tokens": [
+        "at",
+        " food",
+        " hungry",
+        " Foods",
+        " dish"
+      ]
+    },
+    {
+      "feature": 14279,
+      "class": "verb.emotion",
+      "dom_share": 0.38,
+      "prior": 0.0022371364653243847,
+      "enrichment": 169.86,
+      "top_tokens": [
+        " interested",
+        " Serious",
+        " stuck",
+        " prepared",
+        " intoxicated"
+      ]
+    },
+    {
+      "feature": 11753,
+      "class": "noun.process",
+      "dom_share": 0.28,
+      "prior": 0.0016618728028124001,
+      "enrichment": 168.4846153846154,
+      "top_tokens": [
+        " service",
+        " and",
+        " then",
+        " return",
+        " the"
+      ]
+    },
+    {
+      "feature": 17843,
+      "class": "noun.animal",
+      "dom_share": 0.64,
+      "prior": 0.00405880472994567,
+      "enrichment": 157.6818897637795,
+      "top_tokens": [
+        " Dog",
+        "bs",
+        " employees",
+        " deer",
+        "iza"
+      ]
+    },
+    {
+      "feature": 7276,
+      "class": "noun.process",
+      "dom_share": 0.26,
+      "prior": 0.0016618728028124001,
+      "enrichment": 156.45000000000002,
+      "top_tokens": [
+        " while",
+        " over",
+        " the",
+        " Reach",
+        " ground"
+      ]
+    },
+    {
+      "feature": 28412,
+      "class": "verb.emotion",
+      "dom_share": 0.32,
+      "prior": 0.0022371364653243847,
+      "enrichment": 143.04,
+      "top_tokens": [
+        " service",
+        " and",
+        " then",
+        " return",
+        " the"
+      ]
+    },
+    {
+      "feature": 3930,
+      "class": "noun.feeling",
+      "dom_share": 0.36,
+      "prior": 0.002588686481303931,
+      "enrichment": 139.06666666666666,
+      "top_tokens": [
+        " with",
+        " love",
+        " Of",
+        " about",
+        "Love"
+      ]
+    },
+    {
+      "feature": 5904,
+      "class": "noun.shape",
+      "dom_share": 0.3,
+      "prior": 0.0023330137424097154,
+      "enrichment": 128.58904109589042,
+      "top_tokens": [
+        " service",
+        " and",
+        " then",
+        " return",
+        " the"
+      ]
+    },
+    {
+      "feature": 11475,
+      "class": "noun.phenomenon",
+      "dom_share": 0.64,
+      "prior": 0.0049856184084372005,
+      "enrichment": 128.36923076923077,
+      "top_tokens": [
+        " service",
+        " and",
+        " then",
+        " return",
+        " the"
+      ]
+    },
+    {
+      "feature": 4478,
+      "class": "verb.creation",
+      "dom_share": 0.42,
+      "prior": 0.0034515819750719078,
+      "enrichment": 121.68333333333334,
+      "top_tokens": [
+        " about",
+        " its",
+        " restoration",
+        " ecological",
+        " in"
+      ]
+    },
+    {
+      "feature": 15466,
+      "class": "adj.pert",
+      "dom_share": 0.36,
+      "prior": 0.003004154682007031,
+      "enrichment": 119.8340425531915,
+      "top_tokens": [
+        " legal",
+        " economics",
+        " political",
+        " partisan",
+        " purchasing"
+      ]
+    }
+  ]
+}

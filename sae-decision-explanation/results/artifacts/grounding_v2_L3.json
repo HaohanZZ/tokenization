@@ -1,0 +1,229 @@
+{
+  "layer": 3,
+  "hook": "blocks.3.hook_resid_post",
+  "n_classes": 46,
+  "n_features": 32768,
+  "n_tokens_seen": 100352,
+  "n_semantic_tokens": 52627,
+  "mean_l0": 83.89338528380102,
+  "n_eligible_features": 7241,
+  "dom_share_mean": 0.2995801684850159,
+  "dom_share_shuffled_mean": 0.17253970446070988,
+  "enrichment_mean": 8.3554495018768,
+  "enrichment_shuffled_mean": 2.850094608318879,
+  "enrichment_p50": 3.4977790085848794,
+  "enrichment_p90": 16.157412280701756,
+  "enrichment_shuffled_p90": 3.7324113475177305,
+  "top_examples": [
+    {
+      "feature": 16870,
+      "class": "noun.motive",
+      "dom_share": 1.0,
+      "prior": 0.001634142170368822,
+      "enrichment": 611.9418604651163,
+      "top_tokens": [
+        " why",
+        " why",
+        " why",
+        " why",
+        " why"
+      ]
+    },
+    {
+      "feature": 30610,
+      "class": "noun.motive",
+      "dom_share": 0.78,
+      "prior": 0.001634142170368822,
+      "enrichment": 477.3146511627907,
+      "top_tokens": [
+        "Who",
+        " why",
+        " rings",
+        " Who",
+        " why"
+      ]
+    },
+    {
+      "feature": 7477,
+      "class": "verb.consumption",
+      "dom_share": 0.68,
+      "prior": 0.0015391339046497046,
+      "enrichment": 441.80691358024694,
+      "top_tokens": [
+        " worn",
+        " undertaken",
+        " used",
+        " consumed",
+        " uses"
+      ]
+    },
+    {
+      "feature": 9127,
+      "class": "noun.motive",
+      "dom_share": 0.6,
+      "prior": 0.001634142170368822,
+      "enrichment": 367.16511627906976,
+      "top_tokens": [
+        " why",
+        " forecast",
+        " why",
+        " rational",
+        " explaining"
+      ]
+    },
+    {
+      "feature": 22587,
+      "class": "noun.motive",
+      "dom_share": 0.44,
+      "prior": 0.001634142170368822,
+      "enrichment": 269.25441860465116,
+      "top_tokens": [
+        " very",
+        " usual",
+        " way",
+        " way",
+        " Seriously"
+      ]
+    },
+    {
+      "feature": 575,
+      "class": "noun.process",
+      "dom_share": 0.54,
+      "prior": 0.002033176886389116,
+      "enrichment": 265.5942056074766,
+      "top_tokens": [
+        " gardening",
+        " Gap",
+        " economy",
+        " investment",
+        " investment"
+      ]
+    },
+    {
+      "feature": 5292,
+      "class": "verb.emotion",
+      "dom_share": 0.88,
+      "prior": 0.0033442909533129383,
+      "enrichment": 263.135,
+      "top_tokens": [
+        " short",
+        " shorter",
+        "er",
+        " prolonged",
+        "long"
+      ]
+    },
+    {
+      "feature": 30763,
+      "class": "noun.motive",
+      "dom_share": 0.42,
+      "prior": 0.001634142170368822,
+      "enrichment": 257.0155813953488,
+      "top_tokens": [
+        " sometimes",
+        " as",
+        " why",
+        " as",
+        " think"
+      ]
+    },
+    {
+      "feature": 23945,
+      "class": "adj.pert",
+      "dom_share": 0.88,
+      "prior": 0.0038003306287647024,
+      "enrichment": 231.55880000000002,
+      "top_tokens": [
+        " accounting",
+        " academic",
+        " academic",
+        " monetary",
+        " economic"
+      ]
+    },
+    {
+      "feature": 13761,
+      "class": "noun.feeling",
+      "dom_share": 0.82,
+      "prior": 0.003914340547627643,
+      "enrichment": 209.48611650485438,
+      "top_tokens": [
+        " hatred",
+        " beloved",
+        " beautiful",
+        " hug",
+        " affection"
+      ]
+    },
+    {
+      "feature": 21250,
+      "class": "noun.Tops",
+      "dom_share": 1.0,
+      "prior": 0.00497843312368176,
+      "enrichment": 200.86641221374046,
+      "top_tokens": [
+        " Food",
+        " Food",
+        " Food",
+        " food",
+        " food"
+      ]
+    },
+    {
+      "feature": 18457,
+      "class": "adj.pert",
+      "dom_share": 0.76,
+      "prior": 0.0038003306287647024,
+      "enrichment": 199.98260000000002,
+      "top_tokens": [
+        " technical",
+        " chemical",
+        " sensory",
+        " economic",
+        " Dental"
+      ]
+    },
+    {
+      "feature": 29826,
+      "class": "verb.creation",
+      "dom_share": 0.86,
+      "prior": 0.004313375263647937,
+      "enrichment": 199.37982378854625,
+      "top_tokens": [
+        " constructed",
+        " in",
+        " an",
+        " building",
+        "ors"
+      ]
+    },
+    {
+      "feature": 19325,
+      "class": "verb.perception",
+      "dom_share": 0.64,
+      "prior": 0.0036483174036141142,
+      "enrichment": 175.42333333333335,
+      "top_tokens": [
+        " prove",
+        " looks",
+        " like",
+        "nt",
+        " like"
+      ]
+    },
+    {
+      "feature": 18492,
+      "class": "noun.plant",
+      "dom_share": 0.54,
+      "prior": 0.003078267809299409,
+      "enrichment": 175.42333333333335,
+      "top_tokens": [
+        " grape",
+        " seeds",
+        " tomato",
+        " tree",
+        " landscape"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "n_correct_used": 61,
+  "class_ablation": {
+    "n": 61,
+    "mean_dlogit": 0.0,
+    "mean_dprob": 6.875395774841309e-05,
+    "flip_rate": 0.0
+  },
+  "random": {
+    "n": 61,
+    "mean_dlogit": 0.0,
+    "mean_dprob": -0.0006999388092853983,
+    "flip_rate": 0.0
+  },
+  "other_class": {
+    "n": 20,
+    "mean_dlogit": 0.0,
+    "mean_dprob": 0.0,
+    "flip_rate": 0.0
+  },
+  "paired_class_gt_random_frac": 0.01639344262295082
+}
