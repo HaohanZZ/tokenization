@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "model": "allenai/OLMoE-1B-7B-0924",
+    "sae": "global_sae.pt (L8,d_sae=16384,k=50)",
+    "layer": 8,
+    "position": "prelast",
+    "n_pairs": 14,
+    "source": "code/moe_decomp_check.py",
+    "note": "从实例日志整理；full residual 14/14 复现"
+  },
+  "norms": {
+    "h": 1.5,
+    "dh": 0.9,
+    "dh_sae": 0.4,
+    "de": 0.9,
+    "eA": 1.0,
+    "cos_sae": 0.36,
+    "cos_err": 0.88
+  },
+  "methods": {
+    "full": {
+      "flip": 14,
+      "total": 14,
+      "rate": 1.0
+    },
+    "donor_recon": {
+      "flip": 7,
+      "total": 14,
+      "rate": 0.5
+    },
+    "sae_part": {
+      "flip": 1,
+      "total": 14,
+      "rate": 0.0714
+    },
+    "err_part": {
+      "flip": 13,
+      "total": 14,
+      "rate": 0.9286
+    },
+    "rec_recon": {
+      "flip": 0,
+      "total": 14,
+      "rate": 0.0
+    }
+  }
+}

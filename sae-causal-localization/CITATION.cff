@@ -1,0 +1,45 @@
+cff-version: 1.2.0
+message: "If you use this paper or code, please cite it as below."
+type: software
+title: "Where Semantic Classes Fail: SAE Reconstruction Error, Data-Driven Causal Subsets, and a Mixture-of-Experts Test in Qwen3-1.7B and OLMoE-1B-7B"
+authors:
+  - name: "HaohanZZ"
+    alias: "HaohanZZ"
+version: "1.0"
+date-released: "2026-12-17"
+url: "https://github.com/HaohanZZ/tokenization"
+repository-code: "https://github.com/HaohanZZ/tokenization"
+license: MIT
+keywords:
+  - sparse autoencoder
+  - causal localization
+  - activation patching
+  - feature attribution
+  - mixture-of-experts
+  - OLMoE
+  - DeepSeekMoE
+  - Qwen3
+abstract: >-
+  Following the finding that WordNet semantic-class-aligned SAE features
+  ground and attribute but do not causally transfer answers, we localize the
+  causal signal in Qwen3-1.7B and OLMoE-1B-7B. SAE reconstruction error alone
+  is not a carrier (0/50) but interacts with the SAE-reconstructed part (66%
+  -> 78% -> 92%); the SAE part explains about 72% of full residual flips.
+  Data-driven gradient/activation rankings reach 46/62/72% flip at top-10/20/50
+  features (vs. all-union 66%, random 0/6/36%, class 2.5%), with greedy 56% at
+  10 features and cross-class selections. Conclusions are robust across SAE
+  layers 7/14/21 and a WSD-completed v4 semantic table. In OLMoE, router
+  assignments show coarse semantic/functional specialization (NMI up to 0.228,
+  99.8% pure FUNC expert), global residual SAE grounding is 5.78x, per-expert
+  input grounding (1.85-4.02x) exceeds output grounding (1.03-1.96x), and
+  residual patching localizes answers to entity positions early (L4 94%,
+  L8 90%) but the compact L8 SAE fails a reconstruction-fidelity gate (error
+  part 93%, all-union 1.5%). We also analyze the DeepSeek-V2-Lite DeepSeekMoE
+  architecture from its public config.
+preferred-citation:
+  type: article
+  title: "Where Semantic Classes Fail: SAE Reconstruction Error, Data-Driven Causal Subsets, and a Mixture-of-Experts Test in Qwen3-1.7B and OLMoE-1B-7B"
+  authors:
+    - name: "HaohanZZ"
+  year: 2026
+  url: "https://github.com/HaohanZZ/tokenization"

@@ -1,0 +1,104 @@
+{
+  "meta": {
+    "model": "Qwen/Qwen3-1.7B-Base",
+    "sae_family": "Qwen/SAE-Res-Qwen3-1.7B-Base-W32K-L0_50",
+    "sae_k": 50,
+    "layers": [
+      14
+    ],
+    "positions": [
+      "prelast",
+      "last"
+    ],
+    "n_items": 50,
+    "n_pairs": 50,
+    "lex_table": "token_to_lex_qwen3_v4.json",
+    "note": "class_donor 使用各层 grounding map 的 dom_class 与 donor 答案语义类；random 与 class_donor 同数量；FUNC 为功能词类。"
+  },
+  "results": {
+    "L14_prelast": {
+      "residual": {
+        "n": 50,
+        "flip": 46,
+        "flip_rate": 0.92,
+        "mean_donor_logit": 30.175,
+        "mean_donor_prob": 0.2411463575810194,
+        "mean_n_feats": 1.0
+      },
+      "all_union": {
+        "n": 50,
+        "flip": 33,
+        "flip_rate": 0.66,
+        "mean_donor_logit": 29.835,
+        "mean_donor_prob": 0.18511989759281278,
+        "mean_n_feats": 74.52
+      },
+      "class_donor": {
+        "n": 44,
+        "flip": 1,
+        "flip_rate": 0.022727272727272728,
+        "mean_donor_logit": 24.105113636363637,
+        "mean_donor_prob": 0.008970090625165416,
+        "mean_n_feats": 16.318181818181817
+      },
+      "random": {
+        "n": 50,
+        "flip": 0,
+        "flip_rate": 0.0,
+        "mean_donor_logit": 22.74,
+        "mean_donor_prob": 0.0013607515773037448,
+        "mean_n_feats": 15.56
+      },
+      "func": {
+        "n": 50,
+        "flip": 3,
+        "flip_rate": 0.06,
+        "mean_donor_logit": 25.7375,
+        "mean_donor_prob": 0.021243742413475958,
+        "mean_n_feats": 27.88
+      }
+    },
+    "L14_last": {
+      "residual": {
+        "n": 50,
+        "flip": 0,
+        "flip_rate": 0.0,
+        "mean_donor_logit": 21.8825,
+        "mean_donor_prob": 0.0008256244134315693,
+        "mean_n_feats": 1.0
+      },
+      "all_union": {
+        "n": 50,
+        "flip": 0,
+        "flip_rate": 0.0,
+        "mean_donor_logit": 21.7425,
+        "mean_donor_prob": 0.0005975087111858102,
+        "mean_n_feats": 56.56
+      },
+      "class_donor": {
+        "n": 45,
+        "flip": 0,
+        "flip_rate": 0.0,
+        "mean_donor_logit": 21.420833333333334,
+        "mean_donor_prob": 0.000315152985454069,
+        "mean_n_feats": 2.1555555555555554
+      },
+      "random": {
+        "n": 50,
+        "flip": 0,
+        "flip_rate": 0.0,
+        "mean_donor_logit": 21.5525,
+        "mean_donor_prob": 0.0002963672987891641,
+        "mean_n_feats": 2.94
+      },
+      "func": {
+        "n": 50,
+        "flip": 0,
+        "flip_rate": 0.0,
+        "mean_donor_logit": 21.725,
+        "mean_donor_prob": 0.0005677634204960213,
+        "mean_n_feats": 44.82
+      }
+    }
+  }
+}

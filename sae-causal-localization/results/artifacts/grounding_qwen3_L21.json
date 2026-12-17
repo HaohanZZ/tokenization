@@ -1,0 +1,230 @@
+{
+  "model": "Qwen/Qwen3-1.7B-Base",
+  "sae": "layer21.sae.pt (topk k=50)",
+  "layer": 21,
+  "lex_table": "token_to_lex_qwen3.json",
+  "n_classes": 47,
+  "n_features": 32768,
+  "n_tokens_seen": 50176,
+  "n_semantic_tokens": 30796,
+  "mean_l0": 50.0,
+  "n_eligible_features": 22452,
+  "dom_share_mean": 0.4487484411188313,
+  "dom_share_shuffled_mean": 0.41887137003385,
+  "enrichment_mean": 2.7340251731530754,
+  "enrichment_shuffled_mean": 1.0630923612627694,
+  "enrichment_p90": 3.8495000000000004,
+  "enrichment_shuffled_p90": 1.2689962089995055,
+  "top_examples": [
+    {
+      "feature": 14173,
+      "class": "noun.process",
+      "dom_share": 0.36,
+      "prior": 0.0016885309780490974,
+      "enrichment": 213.2030769230769,
+      "top_tokens": [
+        " and",
+        " then",
+        " return",
+        " the",
+        " next"
+      ]
+    },
+    {
+      "feature": 2272,
+      "class": "noun.feeling",
+      "dom_share": 0.5,
+      "prior": 0.0026302117158072476,
+      "enrichment": 190.09876543209876,
+      "top_tokens": [
+        " on",
+        " scientific",
+        " to",
+        " Care",
+        " like"
+      ]
+    },
+    {
+      "feature": 21494,
+      "class": "noun.animal",
+      "dom_share": 0.74,
+      "prior": 0.00402649694765554,
+      "enrichment": 183.78258064516126,
+      "top_tokens": [
+        " Chicken",
+        " Wildlife",
+        " dog",
+        " deer",
+        " chicken"
+      ]
+    },
+    {
+      "feature": 16699,
+      "class": "noun.process",
+      "dom_share": 0.3,
+      "prior": 0.0016885309780490974,
+      "enrichment": 177.66923076923075,
+      "top_tokens": [
+        " recovering",
+        " is",
+        " trends",
+        " growth",
+        " economy"
+      ]
+    },
+    {
+      "feature": 14755,
+      "class": "noun.Tops",
+      "dom_share": 0.8,
+      "prior": 0.004578516690479283,
+      "enrichment": 174.7290780141844,
+      "top_tokens": [
+        " on",
+        " scientific",
+        " to",
+        " Films",
+        " bread"
+      ]
+    },
+    {
+      "feature": 4139,
+      "class": "noun.animal",
+      "dom_share": 0.68,
+      "prior": 0.00402649694765554,
+      "enrichment": 168.88129032258064,
+      "top_tokens": [
+        "ab",
+        " cub",
+        " Fox",
+        " beef",
+        " chicken"
+      ]
+    },
+    {
+      "feature": 8400,
+      "class": "verb.emotion",
+      "dom_share": 0.38,
+      "prior": 0.002273022470450708,
+      "enrichment": 167.17828571428572,
+      "top_tokens": [
+        " concerned",
+        "ed",
+        " free",
+        " ready",
+        " intent"
+      ]
+    },
+    {
+      "feature": 22635,
+      "class": "noun.Tops",
+      "dom_share": 0.7,
+      "prior": 0.004578516690479283,
+      "enrichment": 152.88794326241134,
+      "top_tokens": [
+        " on",
+        " It",
+        " Work",
+        " Word",
+        " eat"
+      ]
+    },
+    {
+      "feature": 10545,
+      "class": "verb.emotion",
+      "dom_share": 0.32,
+      "prior": 0.002273022470450708,
+      "enrichment": 140.7817142857143,
+      "top_tokens": [
+        " thing",
+        " the",
+        " involved",
+        " and",
+        " Insider"
+      ]
+    },
+    {
+      "feature": 16237,
+      "class": "noun.plant",
+      "dom_share": 0.24,
+      "prior": 0.0017210027276269644,
+      "enrichment": 139.4535849056604,
+      "top_tokens": [
+        " restoration",
+        " ecological",
+        " in",
+        "in",
+        " poll"
+      ]
+    },
+    {
+      "feature": 3583,
+      "class": "noun.feeling",
+      "dom_share": 0.36,
+      "prior": 0.0026302117158072476,
+      "enrichment": 136.8711111111111,
+      "top_tokens": [
+        " recall",
+        " of",
+        "in",
+        " the",
+        " support"
+      ]
+    },
+    {
+      "feature": 8650,
+      "class": "noun.Tops",
+      "dom_share": 0.62,
+      "prior": 0.004578516690479283,
+      "enrichment": 135.41503546099293,
+      "top_tokens": [
+        " baked",
+        " Menu",
+        " Food",
+        " cooking",
+        " meals"
+      ]
+    },
+    {
+      "feature": 29815,
+      "class": "noun.phenomenon",
+      "dom_share": 0.64,
+      "prior": 0.0050655929341472915,
+      "enrichment": 126.34256410256411,
+      "top_tokens": [
+        " and",
+        " then",
+        " return",
+        " the",
+        " next"
+      ]
+    },
+    {
+      "feature": 21052,
+      "class": "adj.pert",
+      "dom_share": 0.38,
+      "prior": 0.003052344460319522,
+      "enrichment": 124.49446808510639,
+      "top_tokens": [
+        " organizational",
+        " technical",
+        " facial",
+        "al",
+        " military"
+      ]
+    },
+    {
+      "feature": 9966,
+      "class": "verb.creation",
+      "dom_share": 0.4,
+      "prior": 0.0035069489544096635,
+      "enrichment": 114.05925925925926,
+      "top_tokens": [
+        " erect",
+        " develop",
+        " forge",
+        " producing",
+        " into"
+      ]
+    }
+  ]
+}

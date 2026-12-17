@@ -1,0 +1,274 @@
+{
+  "meta": {
+    "model": "Qwen/Qwen3-1.7B-Base",
+    "sae_family": "Qwen/SAE-Res-Qwen3-1.7B-Base-W32K-L0_50",
+    "sae_k": 50,
+    "layers": [
+      7,
+      14,
+      21
+    ],
+    "positions": [
+      "prelast",
+      "last"
+    ],
+    "n_items": 50,
+    "n_pairs": 50,
+    "lex_table": "token_to_lex_qwen3.json",
+    "note": "class_donor 使用各层 grounding map 的 dom_class 与 donor 答案语义类；random 与 class_donor 同数量；FUNC 为功能词类。"
+  },
+  "results": {
+    "L7_prelast": {
+      "residual": {
+        "n": 50,
+        "flip": 49,
+        "flip_rate": 0.98,
+        "mean_donor_logit": 30.1575,
+        "mean_donor_prob": 0.24762181863188742,
+        "mean_n_feats": 1.0
+      },
+      "all_union": {
+        "n": 50,
+        "flip": 44,
+        "flip_rate": 0.88,
+        "mean_donor_logit": 29.98,
+        "mean_donor_prob": 0.22235456988215446,
+        "mean_n_feats": 77.76
+      },
+      "class_donor": {
+        "n": 43,
+        "flip": 1,
+        "flip_rate": 0.023255813953488372,
+        "mean_donor_logit": 22.0203488372093,
+        "mean_donor_prob": 0.005861655071808051,
+        "mean_n_feats": 15.186046511627907
+      },
+      "random": {
+        "n": 50,
+        "flip": 1,
+        "flip_rate": 0.02,
+        "mean_donor_logit": 23.2675,
+        "mean_donor_prob": 0.005349836476397627,
+        "mean_n_feats": 14.46
+      },
+      "func": {
+        "n": 50,
+        "flip": 21,
+        "flip_rate": 0.42,
+        "mean_donor_logit": 28.5775,
+        "mean_donor_prob": 0.1082559986715205,
+        "mean_n_feats": 36.12
+      }
+    },
+    "L7_last": {
+      "residual": {
+        "n": 50,
+        "flip": 0,
+        "flip_rate": 0.0,
+        "mean_donor_logit": 21.7075,
+        "mean_donor_prob": 0.000343401021578984,
+        "mean_n_feats": 1.0
+      },
+      "all_union": {
+        "n": 50,
+        "flip": 0,
+        "flip_rate": 0.0,
+        "mean_donor_logit": 21.63,
+        "mean_donor_prob": 0.0004021801630959487,
+        "mean_n_feats": 56.04
+      },
+      "class_donor": {
+        "n": 38,
+        "flip": 0,
+        "flip_rate": 0.0,
+        "mean_donor_logit": 21.50328947368421,
+        "mean_donor_prob": 0.0003437843412365731,
+        "mean_n_feats": 3.3421052631578947
+      },
+      "random": {
+        "n": 50,
+        "flip": 0,
+        "flip_rate": 0.0,
+        "mean_donor_logit": 21.54625,
+        "mean_donor_prob": 0.00029989549542563053,
+        "mean_n_feats": 4.94
+      },
+      "func": {
+        "n": 50,
+        "flip": 0,
+        "flip_rate": 0.0,
+        "mean_donor_logit": 21.60125,
+        "mean_donor_prob": 0.0003297217120589835,
+        "mean_n_feats": 45.86
+      }
+    },
+    "L14_prelast": {
+      "residual": {
+        "n": 50,
+        "flip": 46,
+        "flip_rate": 0.92,
+        "mean_donor_logit": 30.175,
+        "mean_donor_prob": 0.2411463575810194,
+        "mean_n_feats": 1.0
+      },
+      "all_union": {
+        "n": 50,
+        "flip": 33,
+        "flip_rate": 0.66,
+        "mean_donor_logit": 29.835,
+        "mean_donor_prob": 0.18511989759281278,
+        "mean_n_feats": 74.52
+      },
+      "class_donor": {
+        "n": 44,
+        "flip": 0,
+        "flip_rate": 0.0,
+        "mean_donor_logit": 23.522727272727273,
+        "mean_donor_prob": 0.004412694985952406,
+        "mean_n_feats": 16.386363636363637
+      },
+      "random": {
+        "n": 50,
+        "flip": 0,
+        "flip_rate": 0.0,
+        "mean_donor_logit": 23.71625,
+        "mean_donor_prob": 0.002580721653334308,
+        "mean_n_feats": 15.62
+      },
+      "func": {
+        "n": 50,
+        "flip": 6,
+        "flip_rate": 0.12,
+        "mean_donor_logit": 26.45,
+        "mean_donor_prob": 0.04033326958274756,
+        "mean_n_feats": 29.92
+      }
+    },
+    "L14_last": {
+      "residual": {
+        "n": 50,
+        "flip": 0,
+        "flip_rate": 0.0,
+        "mean_donor_logit": 21.8825,
+        "mean_donor_prob": 0.0008256244134315693,
+        "mean_n_feats": 1.0
+      },
+      "all_union": {
+        "n": 50,
+        "flip": 0,
+        "flip_rate": 0.0,
+        "mean_donor_logit": 21.7425,
+        "mean_donor_prob": 0.0005975087111858102,
+        "mean_n_feats": 56.56
+      },
+      "class_donor": {
+        "n": 45,
+        "flip": 0,
+        "flip_rate": 0.0,
+        "mean_donor_logit": 21.420833333333334,
+        "mean_donor_prob": 0.0003151963788610601,
+        "mean_n_feats": 2.1777777777777776
+      },
+      "random": {
+        "n": 50,
+        "flip": 0,
+        "flip_rate": 0.0,
+        "mean_donor_logit": 21.56,
+        "mean_donor_prob": 0.00028613393529553833,
+        "mean_n_feats": 2.96
+      },
+      "func": {
+        "n": 50,
+        "flip": 0,
+        "flip_rate": 0.0,
+        "mean_donor_logit": 21.725,
+        "mean_donor_prob": 0.0005677634204960213,
+        "mean_n_feats": 44.82
+      }
+    },
+    "L21_prelast": {
+      "residual": {
+        "n": 50,
+        "flip": 0,
+        "flip_rate": 0.0,
+        "mean_donor_logit": 23.94,
+        "mean_donor_prob": 0.002022241230133659,
+        "mean_n_feats": 1.0
+      },
+      "all_union": {
+        "n": 50,
+        "flip": 0,
+        "flip_rate": 0.0,
+        "mean_donor_logit": 23.2575,
+        "mean_donor_prob": 0.001187201070251831,
+        "mean_n_feats": 70.32
+      },
+      "class_donor": {
+        "n": 40,
+        "flip": 0,
+        "flip_rate": 0.0,
+        "mean_donor_logit": 21.8328125,
+        "mean_donor_prob": 0.0003887139593331312,
+        "mean_n_feats": 10.125
+      },
+      "random": {
+        "n": 50,
+        "flip": 0,
+        "flip_rate": 0.0,
+        "mean_donor_logit": 21.6575,
+        "mean_donor_prob": 0.0003116437020040053,
+        "mean_n_feats": 10.1
+      },
+      "func": {
+        "n": 50,
+        "flip": 0,
+        "flip_rate": 0.0,
+        "mean_donor_logit": 22.14,
+        "mean_donor_prob": 0.0004054014841290154,
+        "mean_n_feats": 30.1
+      }
+    },
+    "L21_last": {
+      "residual": {
+        "n": 50,
+        "flip": 42,
+        "flip_rate": 0.84,
+        "mean_donor_logit": 29.965,
+        "mean_donor_prob": 0.20819438479840754,
+        "mean_n_feats": 1.0
+      },
+      "all_union": {
+        "n": 50,
+        "flip": 23,
+        "flip_rate": 0.46,
+        "mean_donor_logit": 29.1225,
+        "mean_donor_prob": 0.11579674497246742,
+        "mean_n_feats": 65.64
+      },
+      "class_donor": {
+        "n": 43,
+        "flip": 0,
+        "flip_rate": 0.0,
+        "mean_donor_logit": 21.59011627906977,
+        "mean_donor_prob": 0.00036130384236170897,
+        "mean_n_feats": 1.3255813953488371
+      },
+      "random": {
+        "n": 50,
+        "flip": 0,
+        "flip_rate": 0.0,
+        "mean_donor_logit": 21.74125,
+        "mean_donor_prob": 0.0003293523910770091,
+        "mean_n_feats": 2.54
+      },
+      "func": {
+        "n": 50,
+        "flip": 23,
+        "flip_rate": 0.46,
+        "mean_donor_logit": 29.0675,
+        "mean_donor_prob": 0.11680565337650478,
+        "mean_n_feats": 58.18
+      }
+    }
+  }
+}

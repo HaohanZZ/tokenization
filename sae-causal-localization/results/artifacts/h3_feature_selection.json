@@ -1,0 +1,6469 @@
+{
+  "meta": {
+    "model": "Qwen/Qwen3-1.7B-Base",
+    "sae": "Qwen/SAE-Res-Qwen3-1.7B-Base-W32K-L0_50",
+    "sae_layer": 14,
+    "sae_k": 50,
+    "position": "prelast (-2)",
+    "layer_hidden": "after block 14 (hook_resid_post)",
+    "n_items": 50,
+    "n_pairs": 50,
+    "greedy_m": 6,
+    "greedy_k": 10,
+    "seed": 0,
+    "score_definition": "score_f = (act_B[f]-act_A[f]) * (W_dec[f] dot g), g = d logit_donor/dh_A",
+    "source": "code/h3_feature_selection.py"
+  },
+  "conditions": {
+    "grad_signed@k=1": {
+      "n": 50,
+      "flip": 0,
+      "flip_rate": 0.0,
+      "mean_donor_logit": 23.7425,
+      "mean_donor_prob": 0.0011855063483790218,
+      "mean_donor_gain": 2.2125,
+      "mean_n_feats": 1.0
+    },
+    "grad_signed@k=2": {
+      "n": 50,
+      "flip": 2,
+      "flip_rate": 0.04,
+      "mean_donor_logit": 25.8225,
+      "mean_donor_prob": 0.01634722211427288,
+      "mean_donor_gain": 4.2925,
+      "mean_n_feats": 2.0
+    },
+    "grad_signed@k=3": {
+      "n": 50,
+      "flip": 8,
+      "flip_rate": 0.16,
+      "mean_donor_logit": 27.3375,
+      "mean_donor_prob": 0.047187916438124373,
+      "mean_donor_gain": 5.8075,
+      "mean_n_feats": 3.0
+    },
+    "grad_signed@k=5": {
+      "n": 50,
+      "flip": 16,
+      "flip_rate": 0.32,
+      "mean_donor_logit": 28.32,
+      "mean_donor_prob": 0.08797336928138975,
+      "mean_donor_gain": 6.79,
+      "mean_n_feats": 5.0
+    },
+    "grad_signed@k=10": {
+      "n": 50,
+      "flip": 20,
+      "flip_rate": 0.4,
+      "mean_donor_logit": 29.14,
+      "mean_donor_prob": 0.12568524626549332,
+      "mean_donor_gain": 7.61,
+      "mean_n_feats": 10.0
+    },
+    "grad_signed@k=20": {
+      "n": 50,
+      "flip": 31,
+      "flip_rate": 0.62,
+      "mean_donor_logit": 29.6125,
+      "mean_donor_prob": 0.14721224829700078,
+      "mean_donor_gain": 8.0825,
+      "mean_n_feats": 20.0
+    },
+    "grad_signed@k=50": {
+      "n": 50,
+      "flip": 32,
+      "flip_rate": 0.64,
+      "mean_donor_logit": 29.7875,
+      "mean_donor_prob": 0.1582577310150373,
+      "mean_donor_gain": 8.2575,
+      "mean_n_feats": 50.0
+    },
+    "grad_abs@k=1": {
+      "n": 50,
+      "flip": 0,
+      "flip_rate": 0.0,
+      "mean_donor_logit": 23.7425,
+      "mean_donor_prob": 0.0011855063483790218,
+      "mean_donor_gain": 2.2125,
+      "mean_n_feats": 1.0
+    },
+    "grad_abs@k=2": {
+      "n": 50,
+      "flip": 2,
+      "flip_rate": 0.04,
+      "mean_donor_logit": 25.8175,
+      "mean_donor_prob": 0.016347098927508342,
+      "mean_donor_gain": 4.2875,
+      "mean_n_feats": 2.0
+    },
+    "grad_abs@k=3": {
+      "n": 50,
+      "flip": 8,
+      "flip_rate": 0.16,
+      "mean_donor_logit": 27.2675,
+      "mean_donor_prob": 0.04702016126087983,
+      "mean_donor_gain": 5.7375,
+      "mean_n_feats": 3.0
+    },
+    "grad_abs@k=5": {
+      "n": 50,
+      "flip": 16,
+      "flip_rate": 0.32,
+      "mean_donor_logit": 28.265,
+      "mean_donor_prob": 0.08653264730703086,
+      "mean_donor_gain": 6.735,
+      "mean_n_feats": 5.0
+    },
+    "grad_abs@k=10": {
+      "n": 50,
+      "flip": 23,
+      "flip_rate": 0.46,
+      "mean_donor_logit": 29.05,
+      "mean_donor_prob": 0.12508435542345978,
+      "mean_donor_gain": 7.52,
+      "mean_n_feats": 10.0
+    },
+    "grad_abs@k=20": {
+      "n": 50,
+      "flip": 31,
+      "flip_rate": 0.62,
+      "mean_donor_logit": 29.5675,
+      "mean_donor_prob": 0.15438292820006608,
+      "mean_donor_gain": 8.0375,
+      "mean_n_feats": 20.0
+    },
+    "grad_abs@k=50": {
+      "n": 50,
+      "flip": 36,
+      "flip_rate": 0.72,
+      "mean_donor_logit": 29.8275,
+      "mean_donor_prob": 0.18312940571457148,
+      "mean_donor_gain": 8.2975,
+      "mean_n_feats": 50.0
+    },
+    "delta_abs@k=1": {
+      "n": 50,
+      "flip": 0,
+      "flip_rate": 0.0,
+      "mean_donor_logit": 23.2625,
+      "mean_donor_prob": 0.0009828636357951837,
+      "mean_donor_gain": 1.7325,
+      "mean_n_feats": 1.0
+    },
+    "delta_abs@k=2": {
+      "n": 50,
+      "flip": 1,
+      "flip_rate": 0.02,
+      "mean_donor_logit": 24.7975,
+      "mean_donor_prob": 0.008482288900286222,
+      "mean_donor_gain": 3.2675,
+      "mean_n_feats": 2.0
+    },
+    "delta_abs@k=3": {
+      "n": 50,
+      "flip": 6,
+      "flip_rate": 0.12,
+      "mean_donor_logit": 26.5575,
+      "mean_donor_prob": 0.0357042922276014,
+      "mean_donor_gain": 5.0275,
+      "mean_n_feats": 3.0
+    },
+    "delta_abs@k=5": {
+      "n": 50,
+      "flip": 13,
+      "flip_rate": 0.26,
+      "mean_donor_logit": 27.965,
+      "mean_donor_prob": 0.07391866383724846,
+      "mean_donor_gain": 6.435,
+      "mean_n_feats": 5.0
+    },
+    "delta_abs@k=10": {
+      "n": 50,
+      "flip": 23,
+      "flip_rate": 0.46,
+      "mean_donor_logit": 29.0275,
+      "mean_donor_prob": 0.12173210545850452,
+      "mean_donor_gain": 7.4975,
+      "mean_n_feats": 10.0
+    },
+    "delta_abs@k=20": {
+      "n": 50,
+      "flip": 31,
+      "flip_rate": 0.62,
+      "mean_donor_logit": 29.4725,
+      "mean_donor_prob": 0.15757693364663283,
+      "mean_donor_gain": 7.9425,
+      "mean_n_feats": 20.0
+    },
+    "delta_abs@k=50": {
+      "n": 50,
+      "flip": 36,
+      "flip_rate": 0.72,
+      "mean_donor_logit": 29.805,
+      "mean_donor_prob": 0.18261555449105799,
+      "mean_donor_gain": 8.275,
+      "mean_n_feats": 50.0
+    },
+    "delta_norm@k=1": {
+      "n": 50,
+      "flip": 0,
+      "flip_rate": 0.0,
+      "mean_donor_logit": 23.2625,
+      "mean_donor_prob": 0.0009828636357951837,
+      "mean_donor_gain": 1.7325,
+      "mean_n_feats": 1.0
+    },
+    "delta_norm@k=2": {
+      "n": 50,
+      "flip": 1,
+      "flip_rate": 0.02,
+      "mean_donor_logit": 24.7975,
+      "mean_donor_prob": 0.008482288900286222,
+      "mean_donor_gain": 3.2675,
+      "mean_n_feats": 2.0
+    },
+    "delta_norm@k=3": {
+      "n": 50,
+      "flip": 6,
+      "flip_rate": 0.12,
+      "mean_donor_logit": 26.5575,
+      "mean_donor_prob": 0.0357042922276014,
+      "mean_donor_gain": 5.0275,
+      "mean_n_feats": 3.0
+    },
+    "delta_norm@k=5": {
+      "n": 50,
+      "flip": 13,
+      "flip_rate": 0.26,
+      "mean_donor_logit": 27.965,
+      "mean_donor_prob": 0.07391866383724846,
+      "mean_donor_gain": 6.435,
+      "mean_n_feats": 5.0
+    },
+    "delta_norm@k=10": {
+      "n": 50,
+      "flip": 23,
+      "flip_rate": 0.46,
+      "mean_donor_logit": 29.0275,
+      "mean_donor_prob": 0.12173210545850452,
+      "mean_donor_gain": 7.4975,
+      "mean_n_feats": 10.0
+    },
+    "delta_norm@k=20": {
+      "n": 50,
+      "flip": 31,
+      "flip_rate": 0.62,
+      "mean_donor_logit": 29.4725,
+      "mean_donor_prob": 0.15757693364663283,
+      "mean_donor_gain": 7.9425,
+      "mean_n_feats": 20.0
+    },
+    "delta_norm@k=50": {
+      "n": 50,
+      "flip": 36,
+      "flip_rate": 0.72,
+      "mean_donor_logit": 29.805,
+      "mean_donor_prob": 0.18261555449105799,
+      "mean_donor_gain": 8.275,
+      "mean_n_feats": 50.0
+    },
+    "random@k=1": {
+      "n": 50,
+      "flip": 0,
+      "flip_rate": 0.0,
+      "mean_donor_logit": 21.68125,
+      "mean_donor_prob": 0.00035829318763319406,
+      "mean_donor_gain": 0.15125,
+      "mean_n_feats": 1.0
+    },
+    "random@k=2": {
+      "n": 50,
+      "flip": 0,
+      "flip_rate": 0.0,
+      "mean_donor_logit": 21.8,
+      "mean_donor_prob": 0.00039819386442360385,
+      "mean_donor_gain": 0.27,
+      "mean_n_feats": 2.0
+    },
+    "random@k=3": {
+      "n": 50,
+      "flip": 0,
+      "flip_rate": 0.0,
+      "mean_donor_logit": 21.90625,
+      "mean_donor_prob": 0.0004984865274070672,
+      "mean_donor_gain": 0.37625,
+      "mean_n_feats": 3.0
+    },
+    "random@k=5": {
+      "n": 50,
+      "flip": 0,
+      "flip_rate": 0.0,
+      "mean_donor_logit": 22.25,
+      "mean_donor_prob": 0.0007036530451043177,
+      "mean_donor_gain": 0.72,
+      "mean_n_feats": 5.0
+    },
+    "random@k=10": {
+      "n": 50,
+      "flip": 0,
+      "flip_rate": 0.0,
+      "mean_donor_logit": 22.89125,
+      "mean_donor_prob": 0.001550096459212682,
+      "mean_donor_gain": 1.36125,
+      "mean_n_feats": 10.0
+    },
+    "random@k=20": {
+      "n": 50,
+      "flip": 3,
+      "flip_rate": 0.06,
+      "mean_donor_logit": 24.34,
+      "mean_donor_prob": 0.02052005189188776,
+      "mean_donor_gain": 2.81,
+      "mean_n_feats": 20.0
+    },
+    "random@k=50": {
+      "n": 50,
+      "flip": 18,
+      "flip_rate": 0.36,
+      "mean_donor_logit": 28.2625,
+      "mean_donor_prob": 0.10058043400305905,
+      "mean_donor_gain": 6.7325,
+      "mean_n_feats": 50.0
+    },
+    "all_union": {
+      "n": 50,
+      "flip": 33,
+      "flip_rate": 0.66,
+      "mean_donor_logit": 29.835,
+      "mean_donor_prob": 0.18511989759281278,
+      "mean_donor_gain": 8.305,
+      "mean_n_feats": 74.52
+    },
+    "class_donor": {
+      "n": 40,
+      "flip": 1,
+      "flip_rate": 0.025,
+      "mean_donor_logit": 24.55,
+      "mean_donor_prob": 0.009852606422333566,
+      "mean_donor_gain": 2.946875,
+      "mean_n_feats": 17.85
+    }
+  },
+  "greedy_steps": [
+    {
+      "n": 50,
+      "flip": 0,
+      "flip_rate": 0.0,
+      "mean_donor_logit": 23.9575,
+      "mean_donor_prob": 0.001962196257013602,
+      "mean_donor_gain": 2.4275,
+      "mean_n_feats": 1.0
+    },
+    {
+      "n": 50,
+      "flip": 4,
+      "flip_rate": 0.08,
+      "mean_donor_logit": 26.32,
+      "mean_donor_prob": 0.0247695685877261,
+      "mean_donor_gain": 4.79,
+      "mean_n_feats": 2.0
+    },
+    {
+      "n": 50,
+      "flip": 10,
+      "flip_rate": 0.2,
+      "mean_donor_logit": 27.565,
+      "mean_donor_prob": 0.05709804511527181,
+      "mean_donor_gain": 6.035,
+      "mean_n_feats": 3.0
+    },
+    {
+      "n": 50,
+      "flip": 15,
+      "flip_rate": 0.3,
+      "mean_donor_logit": 28.18,
+      "mean_donor_prob": 0.08133905675495043,
+      "mean_donor_gain": 6.65,
+      "mean_n_feats": 4.0
+    },
+    {
+      "n": 50,
+      "flip": 16,
+      "flip_rate": 0.32,
+      "mean_donor_logit": 28.5875,
+      "mean_donor_prob": 0.09880301352299284,
+      "mean_donor_gain": 7.0575,
+      "mean_n_feats": 5.0
+    },
+    {
+      "n": 50,
+      "flip": 18,
+      "flip_rate": 0.36,
+      "mean_donor_logit": 28.8625,
+      "mean_donor_prob": 0.11100034262228292,
+      "mean_donor_gain": 7.3325,
+      "mean_n_feats": 6.0
+    },
+    {
+      "n": 50,
+      "flip": 22,
+      "flip_rate": 0.44,
+      "mean_donor_logit": 29.0725,
+      "mean_donor_prob": 0.1235686141217593,
+      "mean_donor_gain": 7.5425,
+      "mean_n_feats": 7.0
+    },
+    {
+      "n": 50,
+      "flip": 23,
+      "flip_rate": 0.46,
+      "mean_donor_logit": 29.23,
+      "mean_donor_prob": 0.13234034016204532,
+      "mean_donor_gain": 7.7,
+      "mean_n_feats": 8.0
+    },
+    {
+      "n": 50,
+      "flip": 27,
+      "flip_rate": 0.54,
+      "mean_donor_logit": 29.3275,
+      "mean_donor_prob": 0.13985802730865543,
+      "mean_donor_gain": 7.7975,
+      "mean_n_feats": 9.0
+    },
+    {
+      "n": 50,
+      "flip": 28,
+      "flip_rate": 0.56,
+      "mean_donor_logit": 29.4075,
+      "mean_donor_prob": 0.1431379882377223,
+      "mean_donor_gain": 7.8775,
+      "mean_n_feats": 10.0
+    }
+  ],
+  "greedy_selected_class_distribution": {
+    "noun.location": 203,
+    "FUNC": 185,
+    "noun.person": 64,
+    "noun.group": 15,
+    "noun.communication": 7,
+    "noun.artifact": 6,
+    "noun.quantity": 4,
+    "noun.substance": 4,
+    "NONE": 3,
+    "noun.time": 3,
+    "noun.cognition": 1,
+    "noun.animal": 1,
+    "noun.object": 1,
+    "noun.food": 1,
+    "noun.state": 1,
+    "noun.act": 1
+  },
+  "union_size": {
+    "mean": 74.52,
+    "min": 66,
+    "max": 83
+  },
+  "greedy_pairs": [
+    {
+      "pair": 0,
+      "recipient": "The capital of France is",
+      "donor": "The capital of Italy is",
+      "donor_token": " Rome",
+      "union_size": 69,
+      "base_donor_logit": 26.0,
+      "path": [
+        {
+          "step": 1,
+          "feature": 24734,
+          "class": "noun.person",
+          "enrich": 4.244019728729962,
+          "delta_act": 34.85205078125,
+          "grad_score": 0.9411907196044922,
+          "flip": false,
+          "donor_logit": 28.625,
+          "donor_prob": 0.017780786380171776
+        },
+        {
+          "step": 2,
+          "feature": 9505,
+          "class": "noun.location",
+          "enrich": 6.0,
+          "delta_act": -47.252445220947266,
+          "grad_score": 0.7134280800819397,
+          "flip": true,
+          "donor_logit": 30.25,
+          "donor_prob": 0.11344458162784576
+        },
+        {
+          "step": 3,
+          "feature": 12503,
+          "class": "FUNC",
+          "enrich": 0.4125927146860063,
+          "delta_act": -22.237707138061523,
+          "grad_score": 0.6525754332542419,
+          "flip": true,
+          "donor_logit": 31.125,
+          "donor_prob": 0.29358479380607605
+        },
+        {
+          "step": 4,
+          "feature": 17820,
+          "class": "FUNC",
+          "enrich": 0.8251854293720126,
+          "delta_act": 50.37044143676758,
+          "grad_score": 1.033055305480957,
+          "flip": true,
+          "donor_logit": 31.25,
+          "donor_prob": 0.3618325889110565
+        },
+        {
+          "step": 5,
+          "feature": 19841,
+          "class": "FUNC",
+          "enrich": 1.2893522333937697,
+          "delta_act": 6.417672157287598,
+          "grad_score": 0.05633799731731415,
+          "flip": true,
+          "donor_logit": 31.375,
+          "donor_prob": 0.3773527145385742
+        },
+        {
+          "step": 6,
+          "feature": 5102,
+          "class": "noun.location",
+          "enrich": 24.0,
+          "delta_act": 5.946239948272705,
+          "grad_score": 0.036511894315481186,
+          "flip": true,
+          "donor_logit": 31.375,
+          "donor_prob": 0.3840138614177704
+        },
+        {
+          "step": 7,
+          "feature": 7703,
+          "class": "noun.communication",
+          "enrich": 4.190625,
+          "delta_act": -8.74988079071045,
+          "grad_score": 0.03467227891087532,
+          "flip": true,
+          "donor_logit": 31.375,
+          "donor_prob": 0.3700355291366577
+        },
+        {
+          "step": 8,
+          "feature": 9225,
+          "class": "FUNC",
+          "enrich": 1.0830558760507665,
+          "delta_act": 3.862147808074951,
+          "grad_score": 0.03270629048347473,
+          "flip": true,
+          "donor_logit": 31.375,
+          "donor_prob": 0.3684192895889282
+        },
+        {
+          "step": 9,
+          "feature": 15085,
+          "class": "noun.location",
+          "enrich": 18.6,
+          "delta_act": 4.547245979309082,
+          "grad_score": 0.029510168358683586,
+          "flip": true,
+          "donor_logit": 31.375,
+          "donor_prob": 0.3677338659763336
+        },
+        {
+          "step": 10,
+          "feature": 1558,
+          "class": "FUNC",
+          "enrich": 0.7220372507005111,
+          "delta_act": 3.666290760040283,
+          "grad_score": 0.028477562591433525,
+          "flip": true,
+          "donor_logit": 31.5,
+          "donor_prob": 0.39552661776542664
+        }
+      ]
+    },
+    {
+      "pair": 1,
+      "recipient": "The capital of Italy is",
+      "donor": "The capital of Japan is",
+      "donor_token": " Tokyo",
+      "union_size": 67,
+      "base_donor_logit": 23.375,
+      "path": [
+        {
+          "step": 1,
+          "feature": 16040,
+          "class": "noun.person",
+          "enrich": 4.62983970406905,
+          "delta_act": 35.8487663269043,
+          "grad_score": 0.5313867926597595,
+          "flip": false,
+          "donor_logit": 28.625,
+          "donor_prob": 0.017916657030582428
+        },
+        {
+          "step": 2,
+          "feature": 24734,
+          "class": "noun.person",
+          "enrich": 4.244019728729962,
+          "delta_act": -34.85205078125,
+          "grad_score": 1.180219292640686,
+          "flip": true,
+          "donor_logit": 31.625,
+          "donor_prob": 0.28602421283721924
+        },
+        {
+          "step": 3,
+          "feature": 5735,
+          "class": "FUNC",
+          "enrich": 0.9283336080435141,
+          "delta_act": 41.824806213378906,
+          "grad_score": 1.0626991987228394,
+          "flip": true,
+          "donor_logit": 31.875,
+          "donor_prob": 0.3510993719100952
+        },
+        {
+          "step": 4,
+          "feature": 29772,
+          "class": "noun.person",
+          "enrich": 3.4723797780517875,
+          "delta_act": -5.924485683441162,
+          "grad_score": 0.0986303836107254,
+          "flip": true,
+          "donor_logit": 31.875,
+          "donor_prob": 0.3507468104362488
+        },
+        {
+          "step": 5,
+          "feature": 19210,
+          "class": "FUNC",
+          "enrich": 0.4125927146860063,
+          "delta_act": -7.980537414550781,
+          "grad_score": 0.11281703412532806,
+          "flip": true,
+          "donor_logit": 31.875,
+          "donor_prob": 0.34511134028434753
+        },
+        {
+          "step": 6,
+          "feature": 9225,
+          "class": "FUNC",
+          "enrich": 1.0830558760507665,
+          "delta_act": -3.862147808074951,
+          "grad_score": 0.0668608769774437,
+          "flip": true,
+          "donor_logit": 31.875,
+          "donor_prob": 0.35258346796035767
+        },
+        {
+          "step": 7,
+          "feature": 11893,
+          "class": "noun.location",
+          "enrich": 6.6000000000000005,
+          "delta_act": -3.7612829208374023,
+          "grad_score": 0.05348370969295502,
+          "flip": true,
+          "donor_logit": 31.875,
+          "donor_prob": 0.3482014834880829
+        },
+        {
+          "step": 8,
+          "feature": 14484,
+          "class": "noun.location",
+          "enrich": 10.200000000000001,
+          "delta_act": -7.429141998291016,
+          "grad_score": 0.06583323329687119,
+          "flip": true,
+          "donor_logit": 31.875,
+          "donor_prob": 0.35432523488998413
+        },
+        {
+          "step": 9,
+          "feature": 1095,
+          "class": "NONE",
+          "enrich": 0.0,
+          "delta_act": 3.9271621704101562,
+          "grad_score": 0.02898366190493107,
+          "flip": true,
+          "donor_logit": 31.875,
+          "donor_prob": 0.3538765013217926
+        },
+        {
+          "step": 10,
+          "feature": 25563,
+          "class": "noun.location",
+          "enrich": 23.400000000000002,
+          "delta_act": -2.544462203979492,
+          "grad_score": 0.025516584515571594,
+          "flip": true,
+          "donor_logit": 31.875,
+          "donor_prob": 0.3556171655654907
+        }
+      ]
+    },
+    {
+      "pair": 2,
+      "recipient": "The capital of Japan is",
+      "donor": "The capital of Germany is",
+      "donor_token": " Berlin",
+      "union_size": 66,
+      "base_donor_logit": 22.625,
+      "path": [
+        {
+          "step": 1,
+          "feature": 406,
+          "class": "noun.person",
+          "enrich": 8.873859432799014,
+          "delta_act": 35.55270004272461,
+          "grad_score": 1.2409050464630127,
+          "flip": false,
+          "donor_logit": 27.25,
+          "donor_prob": 0.0041772546246647835
+        },
+        {
+          "step": 2,
+          "feature": 16040,
+          "class": "noun.person",
+          "enrich": 4.62983970406905,
+          "delta_act": -35.8487663269043,
+          "grad_score": 1.2562906742095947,
+          "flip": true,
+          "donor_logit": 31.25,
+          "donor_prob": 0.19421552121639252
+        },
+        {
+          "step": 3,
+          "feature": 16206,
+          "class": "FUNC",
+          "enrich": 0.8767595187077634,
+          "delta_act": 49.49409484863281,
+          "grad_score": 0.7080962657928467,
+          "flip": true,
+          "donor_logit": 31.625,
+          "donor_prob": 0.26472920179367065
+        },
+        {
+          "step": 4,
+          "feature": 5735,
+          "class": "FUNC",
+          "enrich": 0.9283336080435141,
+          "delta_act": -41.824806213378906,
+          "grad_score": 0.17815126478672028,
+          "flip": true,
+          "donor_logit": 31.75,
+          "donor_prob": 0.29581356048583984
+        },
+        {
+          "step": 5,
+          "feature": 9272,
+          "class": "noun.communication",
+          "enrich": 6.14625,
+          "delta_act": -18.060348510742188,
+          "grad_score": 0.1248372420668602,
+          "flip": true,
+          "donor_logit": 31.875,
+          "donor_prob": 0.31939753890037537
+        },
+        {
+          "step": 6,
+          "feature": 21609,
+          "class": "noun.location",
+          "enrich": 16.200000000000003,
+          "delta_act": 4.936487197875977,
+          "grad_score": 0.07306201010942459,
+          "flip": true,
+          "donor_logit": 31.875,
+          "donor_prob": 0.31631219387054443
+        },
+        {
+          "step": 7,
+          "feature": 9513,
+          "class": "FUNC",
+          "enrich": 0.9283336080435141,
+          "delta_act": -5.214139938354492,
+          "grad_score": 0.0793493464589119,
+          "flip": true,
+          "donor_logit": 31.875,
+          "donor_prob": 0.3226264715194702
+        },
+        {
+          "step": 8,
+          "feature": 17242,
+          "class": "FUNC",
+          "enrich": 0.8767595187077634,
+          "delta_act": -3.9689245223999023,
+          "grad_score": 0.07263009250164032,
+          "flip": true,
+          "donor_logit": 31.875,
+          "donor_prob": 0.3243148922920227
+        },
+        {
+          "step": 9,
+          "feature": 25563,
+          "class": "noun.location",
+          "enrich": 23.400000000000002,
+          "delta_act": -4.981592178344727,
+          "grad_score": 0.053647853434085846,
+          "flip": true,
+          "donor_logit": 31.875,
+          "donor_prob": 0.3213582932949066
+        },
+        {
+          "step": 10,
+          "feature": 14294,
+          "class": "noun.quantity",
+          "enrich": 23.467499999999998,
+          "delta_act": 5.210311412811279,
+          "grad_score": 0.032951824367046356,
+          "flip": true,
+          "donor_logit": 32.0,
+          "donor_prob": 0.3473154604434967
+        }
+      ]
+    },
+    {
+      "pair": 3,
+      "recipient": "The capital of Germany is",
+      "donor": "The capital of Spain is",
+      "donor_token": " Madrid",
+      "union_size": 67,
+      "base_donor_logit": 22.25,
+      "path": [
+        {
+          "step": 1,
+          "feature": 406,
+          "class": "noun.person",
+          "enrich": 8.873859432799014,
+          "delta_act": -35.55270004272461,
+          "grad_score": 2.0697901248931885,
+          "flip": false,
+          "donor_logit": 25.625,
+          "donor_prob": 0.0006856513791717589
+        },
+        {
+          "step": 2,
+          "feature": 2766,
+          "class": "noun.location",
+          "enrich": 6.6000000000000005,
+          "delta_act": 22.43364715576172,
+          "grad_score": 0.8504475951194763,
+          "flip": false,
+          "donor_logit": 29.375,
+          "donor_prob": 0.033710796386003494
+        },
+        {
+          "step": 3,
+          "feature": 2385,
+          "class": "FUNC",
+          "enrich": 0.8767595187077634,
+          "delta_act": 34.85547637939453,
+          "grad_score": 1.1689835786819458,
+          "flip": true,
+          "donor_logit": 30.75,
+          "donor_prob": 0.14407126605510712
+        },
+        {
+          "step": 4,
+          "feature": 24648,
+          "class": "FUNC",
+          "enrich": 0.7736113400362618,
+          "delta_act": 19.866943359375,
+          "grad_score": 0.7082056999206543,
+          "flip": true,
+          "donor_logit": 31.0,
+          "donor_prob": 0.2019391506910324
+        },
+        {
+          "step": 5,
+          "feature": 22351,
+          "class": "noun.location",
+          "enrich": 12.0,
+          "delta_act": 6.984443187713623,
+          "grad_score": 0.32545676827430725,
+          "flip": true,
+          "donor_logit": 31.125,
+          "donor_prob": 0.2237817943096161
+        },
+        {
+          "step": 6,
+          "feature": 16514,
+          "class": "FUNC",
+          "enrich": 0.9283336080435141,
+          "delta_act": 26.70210075378418,
+          "grad_score": 0.3400808572769165,
+          "flip": true,
+          "donor_logit": 31.125,
+          "donor_prob": 0.23463238775730133
+        },
+        {
+          "step": 7,
+          "feature": 15523,
+          "class": "noun.person",
+          "enrich": 3.4723797780517875,
+          "delta_act": -6.867915153503418,
+          "grad_score": 0.09826058149337769,
+          "flip": true,
+          "donor_logit": 31.125,
+          "donor_prob": 0.23624563217163086
+        },
+        {
+          "step": 8,
+          "feature": 29772,
+          "class": "noun.person",
+          "enrich": 3.4723797780517875,
+          "delta_act": -4.583252429962158,
+          "grad_score": 0.0877414122223854,
+          "flip": true,
+          "donor_logit": 31.125,
+          "donor_prob": 0.23584739863872528
+        },
+        {
+          "step": 9,
+          "feature": 25704,
+          "class": "noun.communication",
+          "enrich": 1.9556250000000002,
+          "delta_act": 5.6725969314575195,
+          "grad_score": 0.045010317116975784,
+          "flip": true,
+          "donor_logit": 31.25,
+          "donor_prob": 0.2566051185131073
+        },
+        {
+          "step": 10,
+          "feature": 9505,
+          "class": "noun.location",
+          "enrich": 6.0,
+          "delta_act": 4.273902893066406,
+          "grad_score": 0.07358722388744354,
+          "flip": true,
+          "donor_logit": 31.125,
+          "donor_prob": 0.23411740362644196
+        }
+      ]
+    },
+    {
+      "pair": 4,
+      "recipient": "The capital of Spain is",
+      "donor": "The capital of Canada is",
+      "donor_token": " Ottawa",
+      "union_size": 75,
+      "base_donor_logit": 18.875,
+      "path": [
+        {
+          "step": 1,
+          "feature": 19082,
+          "class": "noun.location",
+          "enrich": 12.0,
+          "delta_act": 34.3516845703125,
+          "grad_score": 2.049596071243286,
+          "flip": false,
+          "donor_logit": 22.0,
+          "donor_prob": 2.423312071186956e-05
+        },
+        {
+          "step": 2,
+          "feature": 2385,
+          "class": "FUNC",
+          "enrich": 0.8767595187077634,
+          "delta_act": -34.85547637939453,
+          "grad_score": 0.8598338961601257,
+          "flip": false,
+          "donor_logit": 26.625,
+          "donor_prob": 0.002724102232605219
+        },
+        {
+          "step": 3,
+          "feature": 16076,
+          "class": "noun.location",
+          "enrich": 7.800000000000001,
+          "delta_act": 52.45431137084961,
+          "grad_score": 1.3495229482650757,
+          "flip": false,
+          "donor_logit": 29.375,
+          "donor_prob": 0.048102978616952896
+        },
+        {
+          "step": 4,
+          "feature": 2766,
+          "class": "noun.location",
+          "enrich": 6.6000000000000005,
+          "delta_act": -22.43364715576172,
+          "grad_score": 0.4572795331478119,
+          "flip": true,
+          "donor_logit": 30.375,
+          "donor_prob": 0.12069156020879745
+        },
+        {
+          "step": 5,
+          "feature": 24648,
+          "class": "FUNC",
+          "enrich": 0.7736113400362618,
+          "delta_act": -19.866943359375,
+          "grad_score": 0.7879817485809326,
+          "flip": true,
+          "donor_logit": 30.5,
+          "donor_prob": 0.14673058688640594
+        },
+        {
+          "step": 6,
+          "feature": 31511,
+          "class": "noun.location",
+          "enrich": 16.200000000000003,
+          "delta_act": 8.085624694824219,
+          "grad_score": 0.1824266016483307,
+          "flip": true,
+          "donor_logit": 30.625,
+          "donor_prob": 0.16150349378585815
+        },
+        {
+          "step": 7,
+          "feature": 22351,
+          "class": "noun.location",
+          "enrich": 12.0,
+          "delta_act": -6.984443187713623,
+          "grad_score": 0.10296919196844101,
+          "flip": true,
+          "donor_logit": 30.625,
+          "donor_prob": 0.17076171934604645
+        },
+        {
+          "step": 8,
+          "feature": 19210,
+          "class": "FUNC",
+          "enrich": 0.4125927146860063,
+          "delta_act": -10.127622604370117,
+          "grad_score": 0.08697012066841125,
+          "flip": true,
+          "donor_logit": 30.625,
+          "donor_prob": 0.17012451589107513
+        },
+        {
+          "step": 9,
+          "feature": 1301,
+          "class": "FUNC",
+          "enrich": 1.2893522333937697,
+          "delta_act": 4.805110931396484,
+          "grad_score": 0.07348056137561798,
+          "flip": true,
+          "donor_logit": 30.75,
+          "donor_prob": 0.18326260149478912
+        },
+        {
+          "step": 10,
+          "feature": 28742,
+          "class": "noun.time",
+          "enrich": 3.747305389221557,
+          "delta_act": 5.829922199249268,
+          "grad_score": 0.06776038557291031,
+          "flip": true,
+          "donor_logit": 30.75,
+          "donor_prob": 0.1839219182729721
+        }
+      ]
+    },
+    {
+      "pair": 5,
+      "recipient": "The capital of Canada is",
+      "donor": "The capital of Argentina is",
+      "donor_token": " Buenos",
+      "union_size": 76,
+      "base_donor_logit": 19.25,
+      "path": [
+        {
+          "step": 1,
+          "feature": 19082,
+          "class": "noun.location",
+          "enrich": 12.0,
+          "delta_act": -34.3516845703125,
+          "grad_score": 0.7940514087677002,
+          "flip": false,
+          "donor_logit": 21.0,
+          "donor_prob": 1.1685820027196314e-05
+        },
+        {
+          "step": 2,
+          "feature": 14484,
+          "class": "noun.location",
+          "enrich": 10.200000000000001,
+          "delta_act": 28.965564727783203,
+          "grad_score": 0.9057069420814514,
+          "flip": false,
+          "donor_logit": 24.25,
+          "donor_prob": 0.0003969860263168812
+        },
+        {
+          "step": 3,
+          "feature": 5087,
+          "class": "noun.location",
+          "enrich": 7.800000000000001,
+          "delta_act": 31.46898651123047,
+          "grad_score": 0.8962691426277161,
+          "flip": false,
+          "donor_logit": 26.25,
+          "donor_prob": 0.003320568474009633
+        },
+        {
+          "step": 4,
+          "feature": 16076,
+          "class": "noun.location",
+          "enrich": 7.800000000000001,
+          "delta_act": -52.45431137084961,
+          "grad_score": 0.48090624809265137,
+          "flip": false,
+          "donor_logit": 28.625,
+          "donor_prob": 0.034217897802591324
+        },
+        {
+          "step": 5,
+          "feature": 29008,
+          "class": "FUNC",
+          "enrich": 0.9283336080435141,
+          "delta_act": 22.003482818603516,
+          "grad_score": 0.14130327105522156,
+          "flip": false,
+          "donor_logit": 29.25,
+          "donor_prob": 0.06416662782430649
+        },
+        {
+          "step": 6,
+          "feature": 1049,
+          "class": "noun.location",
+          "enrich": 16.200000000000003,
+          "delta_act": 14.03227424621582,
+          "grad_score": 0.21877820789813995,
+          "flip": false,
+          "donor_logit": 29.5,
+          "donor_prob": 0.08313954621553421
+        },
+        {
+          "step": 7,
+          "feature": 2640,
+          "class": "noun.substance",
+          "enrich": 17.354975530179445,
+          "delta_act": 6.647060394287109,
+          "grad_score": 0.07278405874967575,
+          "flip": false,
+          "donor_logit": 29.625,
+          "donor_prob": 0.08629395067691803
+        },
+        {
+          "step": 8,
+          "feature": 2766,
+          "class": "noun.location",
+          "enrich": 6.6000000000000005,
+          "delta_act": 17.573530197143555,
+          "grad_score": 0.5715909600257874,
+          "flip": true,
+          "donor_logit": 29.625,
+          "donor_prob": 0.1003647968173027
+        },
+        {
+          "step": 9,
+          "feature": 21609,
+          "class": "noun.location",
+          "enrich": 16.200000000000003,
+          "delta_act": 4.146167755126953,
+          "grad_score": 0.055426500737667084,
+          "flip": true,
+          "donor_logit": 29.625,
+          "donor_prob": 0.09521318972110748
+        },
+        {
+          "step": 10,
+          "feature": 8421,
+          "class": "noun.person",
+          "enrich": 4.62983970406905,
+          "delta_act": -8.735932350158691,
+          "grad_score": 0.04408853501081467,
+          "flip": false,
+          "donor_logit": 29.625,
+          "donor_prob": 0.09408366680145264
+        }
+      ]
+    },
+    {
+      "pair": 6,
+      "recipient": "The capital of Argentina is",
+      "donor": "The capital of Norway is",
+      "donor_token": " Oslo",
+      "union_size": 71,
+      "base_donor_logit": 20.375,
+      "path": [
+        {
+          "step": 1,
+          "feature": 14484,
+          "class": "noun.location",
+          "enrich": 10.200000000000001,
+          "delta_act": -33.526329040527344,
+          "grad_score": 1.3298821449279785,
+          "flip": false,
+          "donor_logit": 23.0,
+          "donor_prob": 8.113776129903272e-05
+        },
+        {
+          "step": 2,
+          "feature": 1231,
+          "class": "noun.person",
+          "enrich": 5.4014796547472255,
+          "delta_act": 29.544404983520508,
+          "grad_score": 1.334730863571167,
+          "flip": false,
+          "donor_logit": 27.625,
+          "donor_prob": 0.008451862260699272
+        },
+        {
+          "step": 3,
+          "feature": 2766,
+          "class": "noun.location",
+          "enrich": 6.6000000000000005,
+          "delta_act": -17.573530197143555,
+          "grad_score": 0.6908162832260132,
+          "flip": true,
+          "donor_logit": 30.5,
+          "donor_prob": 0.1503276526927948
+        },
+        {
+          "step": 4,
+          "feature": 1700,
+          "class": "noun.location",
+          "enrich": 13.200000000000001,
+          "delta_act": 25.062576293945312,
+          "grad_score": 0.48912158608436584,
+          "flip": true,
+          "donor_logit": 31.5,
+          "donor_prob": 0.3615889251232147
+        },
+        {
+          "step": 5,
+          "feature": 1049,
+          "class": "noun.location",
+          "enrich": 16.200000000000003,
+          "delta_act": -14.03227424621582,
+          "grad_score": 0.11212293803691864,
+          "flip": true,
+          "donor_logit": 31.875,
+          "donor_prob": 0.44532540440559387
+        },
+        {
+          "step": 6,
+          "feature": 711,
+          "class": "noun.person",
+          "enrich": 4.244019728729962,
+          "delta_act": -6.760024070739746,
+          "grad_score": 0.10116159170866013,
+          "flip": true,
+          "donor_logit": 31.75,
+          "donor_prob": 0.4148944914340973
+        },
+        {
+          "step": 7,
+          "feature": 20562,
+          "class": "FUNC",
+          "enrich": 0.9283336080435141,
+          "delta_act": 7.342742919921875,
+          "grad_score": 0.088555708527565,
+          "flip": true,
+          "donor_logit": 31.875,
+          "donor_prob": 0.45678484439849854
+        },
+        {
+          "step": 8,
+          "feature": 14296,
+          "class": "FUNC",
+          "enrich": 0.8251854293720126,
+          "delta_act": 9.92896842956543,
+          "grad_score": 0.05231236666440964,
+          "flip": true,
+          "donor_logit": 31.875,
+          "donor_prob": 0.45597487688064575
+        },
+        {
+          "step": 9,
+          "feature": 24424,
+          "class": "FUNC",
+          "enrich": 1.0314817867150157,
+          "delta_act": 9.502857208251953,
+          "grad_score": 0.09450393915176392,
+          "flip": true,
+          "donor_logit": 31.875,
+          "donor_prob": 0.44695234298706055
+        },
+        {
+          "step": 10,
+          "feature": 21609,
+          "class": "noun.location",
+          "enrich": 16.200000000000003,
+          "delta_act": 2.775115966796875,
+          "grad_score": 0.06090126186609268,
+          "flip": true,
+          "donor_logit": 31.875,
+          "donor_prob": 0.44242799282073975
+        }
+      ]
+    },
+    {
+      "pair": 7,
+      "recipient": "The capital of Norway is",
+      "donor": "The capital of Sweden is",
+      "donor_token": " Stockholm",
+      "union_size": 68,
+      "base_donor_logit": 25.25,
+      "path": [
+        {
+          "step": 1,
+          "feature": 1700,
+          "class": "noun.location",
+          "enrich": 13.200000000000001,
+          "delta_act": -25.062576293945312,
+          "grad_score": 1.1917495727539062,
+          "flip": false,
+          "donor_logit": 27.25,
+          "donor_prob": 0.0074992552399635315
+        },
+        {
+          "step": 2,
+          "feature": 29332,
+          "class": "FUNC",
+          "enrich": 1.0830558760507665,
+          "delta_act": -14.257444381713867,
+          "grad_score": 0.46565333008766174,
+          "flip": false,
+          "donor_logit": 29.0,
+          "donor_prob": 0.04920841380953789
+        },
+        {
+          "step": 3,
+          "feature": 1231,
+          "class": "noun.person",
+          "enrich": 5.4014796547472255,
+          "delta_act": 21.065595626831055,
+          "grad_score": 0.528932511806488,
+          "flip": false,
+          "donor_logit": 29.75,
+          "donor_prob": 0.12956203520298004
+        },
+        {
+          "step": 4,
+          "feature": 17865,
+          "class": "noun.person",
+          "enrich": 3.8581997533908754,
+          "delta_act": -9.540733337402344,
+          "grad_score": 0.2706974148750305,
+          "flip": true,
+          "donor_logit": 30.125,
+          "donor_prob": 0.1681203842163086
+        },
+        {
+          "step": 5,
+          "feature": 25563,
+          "class": "noun.location",
+          "enrich": 23.400000000000002,
+          "delta_act": -16.129417419433594,
+          "grad_score": 0.4076905846595764,
+          "flip": true,
+          "donor_logit": 30.375,
+          "donor_prob": 0.20648260414600372
+        },
+        {
+          "step": 6,
+          "feature": 22451,
+          "class": "noun.group",
+          "enrich": 8.134818941504179,
+          "delta_act": 5.349298477172852,
+          "grad_score": 0.18543018400669098,
+          "flip": true,
+          "donor_logit": 30.5,
+          "donor_prob": 0.2103113979101181
+        },
+        {
+          "step": 7,
+          "feature": 9776,
+          "class": "FUNC",
+          "enrich": 0.7736113400362618,
+          "delta_act": 11.112174987792969,
+          "grad_score": 0.14116999506950378,
+          "flip": true,
+          "donor_logit": 30.625,
+          "donor_prob": 0.2341548055410385
+        },
+        {
+          "step": 8,
+          "feature": 1500,
+          "class": "noun.location",
+          "enrich": 13.200000000000001,
+          "delta_act": -5.000372409820557,
+          "grad_score": 0.20372280478477478,
+          "flip": true,
+          "donor_logit": 30.625,
+          "donor_prob": 0.23064255714416504
+        },
+        {
+          "step": 9,
+          "feature": 32531,
+          "class": "noun.location",
+          "enrich": 9.0,
+          "delta_act": 10.409879684448242,
+          "grad_score": 0.11019596457481384,
+          "flip": true,
+          "donor_logit": 30.625,
+          "donor_prob": 0.24397452175617218
+        },
+        {
+          "step": 10,
+          "feature": 25508,
+          "class": "NONE",
+          "enrich": 0.0,
+          "delta_act": 5.057956695556641,
+          "grad_score": 0.07793089002370834,
+          "flip": true,
+          "donor_logit": 30.75,
+          "donor_prob": 0.2632712423801422
+        }
+      ]
+    },
+    {
+      "pair": 8,
+      "recipient": "The capital of Sweden is",
+      "donor": "The capital of Poland is",
+      "donor_token": " Warsaw",
+      "union_size": 72,
+      "base_donor_logit": 22.0,
+      "path": [
+        {
+          "step": 1,
+          "feature": 9525,
+          "class": "FUNC",
+          "enrich": 0.46416680402175703,
+          "delta_act": 40.094093322753906,
+          "grad_score": 1.1550633907318115,
+          "flip": false,
+          "donor_logit": 26.25,
+          "donor_prob": 0.003702883142977953
+        },
+        {
+          "step": 2,
+          "feature": 1231,
+          "class": "noun.person",
+          "enrich": 5.4014796547472255,
+          "delta_act": -50.61000061035156,
+          "grad_score": 1.9569817781448364,
+          "flip": true,
+          "donor_logit": 29.875,
+          "donor_prob": 0.1427679806947708
+        },
+        {
+          "step": 3,
+          "feature": 14623,
+          "class": "noun.location",
+          "enrich": 7.800000000000001,
+          "delta_act": 15.266195297241211,
+          "grad_score": 0.44556480646133423,
+          "flip": true,
+          "donor_logit": 30.0,
+          "donor_prob": 0.15744081139564514
+        },
+        {
+          "step": 4,
+          "feature": 2833,
+          "class": "noun.group",
+          "enrich": 6.391643454038997,
+          "delta_act": 5.959062576293945,
+          "grad_score": 0.0948646143078804,
+          "flip": true,
+          "donor_logit": 30.125,
+          "donor_prob": 0.19469578564167023
+        },
+        {
+          "step": 5,
+          "feature": 27744,
+          "class": "FUNC",
+          "enrich": 0.8251854293720126,
+          "delta_act": -9.351223945617676,
+          "grad_score": 0.09218025952577591,
+          "flip": true,
+          "donor_logit": 30.125,
+          "donor_prob": 0.20281454920768738
+        },
+        {
+          "step": 6,
+          "feature": 13566,
+          "class": "NONE",
+          "enrich": 0.0,
+          "delta_act": 8.379318237304688,
+          "grad_score": 0.0553671158850193,
+          "flip": true,
+          "donor_logit": 30.125,
+          "donor_prob": 0.20667904615402222
+        },
+        {
+          "step": 7,
+          "feature": 14952,
+          "class": "FUNC",
+          "enrich": 1.3409263227295205,
+          "delta_act": -7.024534702301025,
+          "grad_score": 0.048542674630880356,
+          "flip": true,
+          "donor_logit": 30.125,
+          "donor_prob": 0.1984226554632187
+        },
+        {
+          "step": 8,
+          "feature": 15085,
+          "class": "noun.location",
+          "enrich": 18.6,
+          "delta_act": 5.630019187927246,
+          "grad_score": 0.05162878334522247,
+          "flip": true,
+          "donor_logit": 30.125,
+          "donor_prob": 0.19742977619171143
+        },
+        {
+          "step": 9,
+          "feature": 23313,
+          "class": "noun.location",
+          "enrich": 13.200000000000001,
+          "delta_act": -3.0616931915283203,
+          "grad_score": 0.029284153133630753,
+          "flip": true,
+          "donor_logit": 30.25,
+          "donor_prob": 0.21307942271232605
+        },
+        {
+          "step": 10,
+          "feature": 15523,
+          "class": "noun.person",
+          "enrich": 3.4723797780517875,
+          "delta_act": -4.521770477294922,
+          "grad_score": 0.029752438887953758,
+          "flip": true,
+          "donor_logit": 30.25,
+          "donor_prob": 0.2075469195842743
+        }
+      ]
+    },
+    {
+      "pair": 9,
+      "recipient": "The capital of Poland is",
+      "donor": "The capital of Greece is",
+      "donor_token": " Athens",
+      "union_size": 69,
+      "base_donor_logit": 18.875,
+      "path": [
+        {
+          "step": 1,
+          "feature": 8180,
+          "class": "FUNC",
+          "enrich": 0.6704631613647603,
+          "delta_act": 38.68421173095703,
+          "grad_score": 1.8085426092147827,
+          "flip": false,
+          "donor_logit": 22.375,
+          "donor_prob": 7.030773849692196e-05
+        },
+        {
+          "step": 2,
+          "feature": 9525,
+          "class": "FUNC",
+          "enrich": 0.46416680402175703,
+          "delta_act": -40.094093322753906,
+          "grad_score": 1.8708733320236206,
+          "flip": false,
+          "donor_logit": 29.25,
+          "donor_prob": 0.054402582347393036
+        },
+        {
+          "step": 3,
+          "feature": 25783,
+          "class": "FUNC",
+          "enrich": 0.9799076973792649,
+          "delta_act": 47.89132308959961,
+          "grad_score": 1.415535807609558,
+          "flip": true,
+          "donor_logit": 30.25,
+          "donor_prob": 0.13286828994750977
+        },
+        {
+          "step": 4,
+          "feature": 23759,
+          "class": "FUNC",
+          "enrich": 0.7220372507005111,
+          "delta_act": 7.980984687805176,
+          "grad_score": 0.344102144241333,
+          "flip": true,
+          "donor_logit": 30.5,
+          "donor_prob": 0.17248481512069702
+        },
+        {
+          "step": 5,
+          "feature": 2833,
+          "class": "noun.group",
+          "enrich": 6.391643454038997,
+          "delta_act": -5.959062576293945,
+          "grad_score": 0.3327871263027191,
+          "flip": true,
+          "donor_logit": 30.625,
+          "donor_prob": 0.1867540180683136
+        },
+        {
+          "step": 6,
+          "feature": 14623,
+          "class": "noun.location",
+          "enrich": 7.800000000000001,
+          "delta_act": -15.266195297241211,
+          "grad_score": 0.2203036993741989,
+          "flip": true,
+          "donor_logit": 30.75,
+          "donor_prob": 0.2016628086566925
+        },
+        {
+          "step": 7,
+          "feature": 19001,
+          "class": "noun.cognition",
+          "enrich": 19.362623762376238,
+          "delta_act": -28.17608642578125,
+          "grad_score": 0.1878388524055481,
+          "flip": true,
+          "donor_logit": 30.875,
+          "donor_prob": 0.22048093378543854
+        },
+        {
+          "step": 8,
+          "feature": 9646,
+          "class": "noun.person",
+          "enrich": 6.1731196054254,
+          "delta_act": -10.739834785461426,
+          "grad_score": 0.5978653430938721,
+          "flip": true,
+          "donor_logit": 30.875,
+          "donor_prob": 0.22542618215084076
+        },
+        {
+          "step": 9,
+          "feature": 17162,
+          "class": "noun.quantity",
+          "enrich": 20.534062499999997,
+          "delta_act": 14.794157028198242,
+          "grad_score": 0.09536711871623993,
+          "flip": true,
+          "donor_logit": 31.0,
+          "donor_prob": 0.24451994895935059
+        },
+        {
+          "step": 10,
+          "feature": 29772,
+          "class": "noun.person",
+          "enrich": 3.4723797780517875,
+          "delta_act": -6.367612361907959,
+          "grad_score": 0.11864710599184036,
+          "flip": true,
+          "donor_logit": 31.0,
+          "donor_prob": 0.2382405549287796
+        }
+      ]
+    },
+    {
+      "pair": 10,
+      "recipient": "The capital of Greece is",
+      "donor": "The capital of Turkey is",
+      "donor_token": " Ankara",
+      "union_size": 68,
+      "base_donor_logit": 23.25,
+      "path": [
+        {
+          "step": 1,
+          "feature": 566,
+          "class": "FUNC",
+          "enrich": 0.9283336080435141,
+          "delta_act": 48.17890548706055,
+          "grad_score": 1.9201195240020752,
+          "flip": false,
+          "donor_logit": 26.625,
+          "donor_prob": 0.004485560581088066
+        },
+        {
+          "step": 2,
+          "feature": 8180,
+          "class": "FUNC",
+          "enrich": 0.6704631613647603,
+          "delta_act": -38.68421173095703,
+          "grad_score": 1.0626448392868042,
+          "flip": false,
+          "donor_logit": 29.25,
+          "donor_prob": 0.05636508762836456
+        },
+        {
+          "step": 3,
+          "feature": 25783,
+          "class": "FUNC",
+          "enrich": 0.9799076973792649,
+          "delta_act": -47.89132308959961,
+          "grad_score": 0.17487698793411255,
+          "flip": true,
+          "donor_logit": 30.375,
+          "donor_prob": 0.15849344432353973
+        },
+        {
+          "step": 4,
+          "feature": 23759,
+          "class": "FUNC",
+          "enrich": 0.7220372507005111,
+          "delta_act": -7.980984687805176,
+          "grad_score": 0.19880253076553345,
+          "flip": true,
+          "donor_logit": 30.625,
+          "donor_prob": 0.18478237092494965
+        },
+        {
+          "step": 5,
+          "feature": 12588,
+          "class": "noun.location",
+          "enrich": 18.0,
+          "delta_act": 6.0450897216796875,
+          "grad_score": 0.2809678614139557,
+          "flip": true,
+          "donor_logit": 30.625,
+          "donor_prob": 0.2041461169719696
+        },
+        {
+          "step": 6,
+          "feature": 32531,
+          "class": "noun.location",
+          "enrich": 9.0,
+          "delta_act": -9.55841064453125,
+          "grad_score": 0.21037854254245758,
+          "flip": true,
+          "donor_logit": 30.625,
+          "donor_prob": 0.20363254845142365
+        },
+        {
+          "step": 7,
+          "feature": 9478,
+          "class": "FUNC",
+          "enrich": 0.9283336080435141,
+          "delta_act": 5.927295684814453,
+          "grad_score": 0.08342290669679642,
+          "flip": true,
+          "donor_logit": 30.75,
+          "donor_prob": 0.21124103665351868
+        },
+        {
+          "step": 8,
+          "feature": 22718,
+          "class": "noun.person",
+          "enrich": 6.558939580764489,
+          "delta_act": -10.59826946258545,
+          "grad_score": 0.036924853920936584,
+          "flip": true,
+          "donor_logit": 30.75,
+          "donor_prob": 0.20840860903263092
+        },
+        {
+          "step": 9,
+          "feature": 19841,
+          "class": "FUNC",
+          "enrich": 1.2893522333937697,
+          "delta_act": 8.283158302307129,
+          "grad_score": 0.03628169000148773,
+          "flip": true,
+          "donor_logit": 30.75,
+          "donor_prob": 0.21727925539016724
+        },
+        {
+          "step": 10,
+          "feature": 30663,
+          "class": "FUNC",
+          "enrich": 1.4440745014010221,
+          "delta_act": -5.227542400360107,
+          "grad_score": 0.048199813812971115,
+          "flip": true,
+          "donor_logit": 30.75,
+          "donor_prob": 0.20546555519104004
+        }
+      ]
+    },
+    {
+      "pair": 11,
+      "recipient": "The capital of Turkey is",
+      "donor": "The capital of India is",
+      "donor_token": " New",
+      "union_size": 75,
+      "base_donor_logit": 23.75,
+      "path": [
+        {
+          "step": 1,
+          "feature": 566,
+          "class": "FUNC",
+          "enrich": 0.9283336080435141,
+          "delta_act": -48.17890548706055,
+          "grad_score": 1.6699004173278809,
+          "flip": false,
+          "donor_logit": 26.5,
+          "donor_prob": 0.0020765296649187803
+        },
+        {
+          "step": 2,
+          "feature": 19492,
+          "class": "noun.location",
+          "enrich": 11.4,
+          "delta_act": 22.785743713378906,
+          "grad_score": 0.4232036769390106,
+          "flip": false,
+          "donor_logit": 28.75,
+          "donor_prob": 0.029102252796292305
+        },
+        {
+          "step": 3,
+          "feature": 16149,
+          "class": "noun.location",
+          "enrich": 10.200000000000001,
+          "delta_act": 47.995277404785156,
+          "grad_score": 0.8423426151275635,
+          "flip": false,
+          "donor_logit": 29.5,
+          "donor_prob": 0.06482111662626266
+        },
+        {
+          "step": 4,
+          "feature": 29066,
+          "class": "FUNC",
+          "enrich": 1.186204054722268,
+          "delta_act": 29.76592254638672,
+          "grad_score": 0.33685019612312317,
+          "flip": true,
+          "donor_logit": 29.875,
+          "donor_prob": 0.110918790102005
+        },
+        {
+          "step": 5,
+          "feature": 29848,
+          "class": "noun.location",
+          "enrich": 12.6,
+          "delta_act": 13.57011890411377,
+          "grad_score": 0.27140653133392334,
+          "flip": true,
+          "donor_logit": 29.875,
+          "donor_prob": 0.10238789021968842
+        },
+        {
+          "step": 6,
+          "feature": 25563,
+          "class": "noun.location",
+          "enrich": 23.400000000000002,
+          "delta_act": -13.419673919677734,
+          "grad_score": 0.20270511507987976,
+          "flip": true,
+          "donor_logit": 30.0,
+          "donor_prob": 0.10552795231342316
+        },
+        {
+          "step": 7,
+          "feature": 29048,
+          "class": "FUNC",
+          "enrich": 1.5987967694082743,
+          "delta_act": 7.712042331695557,
+          "grad_score": 0.06295759975910187,
+          "flip": true,
+          "donor_logit": 30.0,
+          "donor_prob": 0.10498269647359848
+        },
+        {
+          "step": 8,
+          "feature": 22451,
+          "class": "noun.group",
+          "enrich": 8.134818941504179,
+          "delta_act": 8.645541191101074,
+          "grad_score": 0.18229402601718903,
+          "flip": true,
+          "donor_logit": 30.0,
+          "donor_prob": 0.09856642037630081
+        },
+        {
+          "step": 9,
+          "feature": 1604,
+          "class": "noun.communication",
+          "enrich": 4.190625,
+          "delta_act": 4.575362205505371,
+          "grad_score": 0.1197117269039154,
+          "flip": true,
+          "donor_logit": 30.0,
+          "donor_prob": 0.09827490150928497
+        },
+        {
+          "step": 10,
+          "feature": 1203,
+          "class": "noun.location",
+          "enrich": 9.6,
+          "delta_act": 14.676349639892578,
+          "grad_score": 0.0842580571770668,
+          "flip": true,
+          "donor_logit": 30.0,
+          "donor_prob": 0.10118233412504196
+        }
+      ]
+    },
+    {
+      "pair": 12,
+      "recipient": "The capital of India is",
+      "donor": "The capital of China is",
+      "donor_token": " Beijing",
+      "union_size": 76,
+      "base_donor_logit": 24.5,
+      "path": [
+        {
+          "step": 1,
+          "feature": 29066,
+          "class": "FUNC",
+          "enrich": 1.186204054722268,
+          "delta_act": -29.76592254638672,
+          "grad_score": 0.37717917561531067,
+          "flip": false,
+          "donor_logit": 25.125,
+          "donor_prob": 0.000693713256623596
+        },
+        {
+          "step": 2,
+          "feature": 19492,
+          "class": "noun.location",
+          "enrich": 11.4,
+          "delta_act": -22.785743713378906,
+          "grad_score": 0.3776574432849884,
+          "flip": false,
+          "donor_logit": 26.25,
+          "donor_prob": 0.0017285504145547748
+        },
+        {
+          "step": 3,
+          "feature": 4618,
+          "class": "FUNC",
+          "enrich": 1.0830558760507665,
+          "delta_act": 19.59120750427246,
+          "grad_score": 0.36983004212379456,
+          "flip": false,
+          "donor_logit": 27.375,
+          "donor_prob": 0.005063297227025032
+        },
+        {
+          "step": 4,
+          "feature": 9071,
+          "class": "noun.location",
+          "enrich": 7.800000000000001,
+          "delta_act": 9.593067169189453,
+          "grad_score": 0.22396397590637207,
+          "flip": false,
+          "donor_logit": 28.5,
+          "donor_prob": 0.01653117686510086
+        },
+        {
+          "step": 5,
+          "feature": 12949,
+          "class": "FUNC",
+          "enrich": 0.9283336080435141,
+          "delta_act": 30.05169677734375,
+          "grad_score": 0.46051448583602905,
+          "flip": false,
+          "donor_logit": 29.875,
+          "donor_prob": 0.05950181186199188
+        },
+        {
+          "step": 6,
+          "feature": 16879,
+          "class": "FUNC",
+          "enrich": 0.8251854293720126,
+          "delta_act": 24.56275749206543,
+          "grad_score": 0.2654770612716675,
+          "flip": false,
+          "donor_logit": 30.375,
+          "donor_prob": 0.09921324998140335
+        },
+        {
+          "step": 7,
+          "feature": 12914,
+          "class": "FUNC",
+          "enrich": 0.9799076973792649,
+          "delta_act": -11.998943328857422,
+          "grad_score": 0.11705198884010315,
+          "flip": false,
+          "donor_logit": 30.625,
+          "donor_prob": 0.11694341897964478
+        },
+        {
+          "step": 8,
+          "feature": 1203,
+          "class": "noun.location",
+          "enrich": 9.6,
+          "delta_act": -14.676349639892578,
+          "grad_score": 0.09596337378025055,
+          "flip": false,
+          "donor_logit": 30.75,
+          "donor_prob": 0.13108155131340027
+        },
+        {
+          "step": 9,
+          "feature": 25920,
+          "class": "noun.location",
+          "enrich": 6.6000000000000005,
+          "delta_act": -11.784859657287598,
+          "grad_score": 0.05306949466466904,
+          "flip": true,
+          "donor_logit": 30.875,
+          "donor_prob": 0.14432808756828308
+        },
+        {
+          "step": 10,
+          "feature": 10956,
+          "class": "noun.location",
+          "enrich": 17.4,
+          "delta_act": -5.90153169631958,
+          "grad_score": 0.05584056302905083,
+          "flip": true,
+          "donor_logit": 30.875,
+          "donor_prob": 0.14413468539714813
+        }
+      ]
+    },
+    {
+      "pair": 13,
+      "recipient": "The capital of China is",
+      "donor": "The capital of South Korea is",
+      "donor_token": " Seoul",
+      "union_size": 83,
+      "base_donor_logit": 20.625,
+      "path": [
+        {
+          "step": 1,
+          "feature": 32727,
+          "class": "noun.location",
+          "enrich": 6.6000000000000005,
+          "delta_act": 48.621437072753906,
+          "grad_score": 1.4453707933425903,
+          "flip": false,
+          "donor_logit": 23.125,
+          "donor_prob": 6.246333941817284e-05
+        },
+        {
+          "step": 2,
+          "feature": 29848,
+          "class": "noun.location",
+          "enrich": 12.6,
+          "delta_act": -18.880599975585938,
+          "grad_score": 0.07608266919851303,
+          "flip": false,
+          "donor_logit": 24.0,
+          "donor_prob": 0.00017357581236865371
+        },
+        {
+          "step": 3,
+          "feature": 21609,
+          "class": "noun.location",
+          "enrich": 16.200000000000003,
+          "delta_act": 21.458044052124023,
+          "grad_score": 0.15952575206756592,
+          "flip": false,
+          "donor_logit": 24.5,
+          "donor_prob": 0.00024294880859088153
+        },
+        {
+          "step": 4,
+          "feature": 11796,
+          "class": "FUNC",
+          "enrich": 1.0830558760507665,
+          "delta_act": -10.418932914733887,
+          "grad_score": 0.08885063976049423,
+          "flip": false,
+          "donor_logit": 24.625,
+          "donor_prob": 0.0002891492622438818
+        },
+        {
+          "step": 5,
+          "feature": 5809,
+          "class": "noun.person",
+          "enrich": 6.944759556103575,
+          "delta_act": 16.691150665283203,
+          "grad_score": 0.053741686046123505,
+          "flip": false,
+          "donor_logit": 25.375,
+          "donor_prob": 0.0006568707176484168
+        },
+        {
+          "step": 6,
+          "feature": 9071,
+          "class": "noun.location",
+          "enrich": 7.800000000000001,
+          "delta_act": -4.297990322113037,
+          "grad_score": 0.046107854694128036,
+          "flip": false,
+          "donor_logit": 25.875,
+          "donor_prob": 0.001130658551119268
+        },
+        {
+          "step": 7,
+          "feature": 15721,
+          "class": "noun.location",
+          "enrich": 15.0,
+          "delta_act": 5.510341167449951,
+          "grad_score": 0.07717149704694748,
+          "flip": false,
+          "donor_logit": 26.125,
+          "donor_prob": 0.0014684735797345638
+        },
+        {
+          "step": 8,
+          "feature": 16879,
+          "class": "FUNC",
+          "enrich": 0.8251854293720126,
+          "delta_act": -24.56275749206543,
+          "grad_score": 0.038651250302791595,
+          "flip": false,
+          "donor_logit": 27.5,
+          "donor_prob": 0.006796087138354778
+        },
+        {
+          "step": 9,
+          "feature": 5735,
+          "class": "FUNC",
+          "enrich": 0.9283336080435141,
+          "delta_act": 10.525369644165039,
+          "grad_score": 0.06933470070362091,
+          "flip": false,
+          "donor_logit": 27.625,
+          "donor_prob": 0.00799371488392353
+        },
+        {
+          "step": 10,
+          "feature": 25736,
+          "class": "FUNC",
+          "enrich": 1.0830558760507665,
+          "delta_act": -5.561603546142578,
+          "grad_score": 0.060338132083415985,
+          "flip": false,
+          "donor_logit": 27.875,
+          "donor_prob": 0.009674101136624813
+        }
+      ]
+    },
+    {
+      "pair": 14,
+      "recipient": "The capital of South Korea is",
+      "donor": "The capital of Thailand is",
+      "donor_token": " Bangkok",
+      "union_size": 73,
+      "base_donor_logit": 21.75,
+      "path": [
+        {
+          "step": 1,
+          "feature": 32727,
+          "class": "noun.location",
+          "enrich": 6.6000000000000005,
+          "delta_act": -48.621437072753906,
+          "grad_score": 1.5758100748062134,
+          "flip": false,
+          "donor_logit": 25.375,
+          "donor_prob": 0.0008802697411738336
+        },
+        {
+          "step": 2,
+          "feature": 32435,
+          "class": "FUNC",
+          "enrich": 0.9283336080435141,
+          "delta_act": 46.375797271728516,
+          "grad_score": 3.180677652359009,
+          "flip": false,
+          "donor_logit": 29.75,
+          "donor_prob": 0.0825520008802414
+        },
+        {
+          "step": 3,
+          "feature": 31745,
+          "class": "noun.location",
+          "enrich": 13.8,
+          "delta_act": 7.456902503967285,
+          "grad_score": 0.2416093349456787,
+          "flip": false,
+          "donor_logit": 30.125,
+          "donor_prob": 0.12248780578374863
+        },
+        {
+          "step": 4,
+          "feature": 5809,
+          "class": "noun.person",
+          "enrich": 6.944759556103575,
+          "delta_act": -16.691150665283203,
+          "grad_score": 0.19759485125541687,
+          "flip": true,
+          "donor_logit": 30.5,
+          "donor_prob": 0.1545814424753189
+        },
+        {
+          "step": 5,
+          "feature": 15721,
+          "class": "noun.location",
+          "enrich": 15.0,
+          "delta_act": -5.510341167449951,
+          "grad_score": 0.25205835700035095,
+          "flip": true,
+          "donor_logit": 30.625,
+          "donor_prob": 0.184016615152359
+        },
+        {
+          "step": 6,
+          "feature": 17292,
+          "class": "noun.time",
+          "enrich": 12.3125748502994,
+          "delta_act": 23.4261474609375,
+          "grad_score": 0.10794325172901154,
+          "flip": true,
+          "donor_logit": 30.875,
+          "donor_prob": 0.21585562825202942
+        },
+        {
+          "step": 7,
+          "feature": 17242,
+          "class": "FUNC",
+          "enrich": 0.8767595187077634,
+          "delta_act": 8.749089241027832,
+          "grad_score": 0.4101576805114746,
+          "flip": true,
+          "donor_logit": 30.875,
+          "donor_prob": 0.22387808561325073
+        },
+        {
+          "step": 8,
+          "feature": 6691,
+          "class": "noun.location",
+          "enrich": 12.0,
+          "delta_act": -4.1752119064331055,
+          "grad_score": 0.15812113881111145,
+          "flip": true,
+          "donor_logit": 31.0,
+          "donor_prob": 0.24159924685955048
+        },
+        {
+          "step": 9,
+          "feature": 16040,
+          "class": "noun.person",
+          "enrich": 4.62983970406905,
+          "delta_act": -8.344284057617188,
+          "grad_score": 0.09349504858255386,
+          "flip": true,
+          "donor_logit": 31.125,
+          "donor_prob": 0.26621511578559875
+        },
+        {
+          "step": 10,
+          "feature": 3921,
+          "class": "noun.location",
+          "enrich": 19.2,
+          "delta_act": 10.209802627563477,
+          "grad_score": 0.21532510221004486,
+          "flip": true,
+          "donor_logit": 31.125,
+          "donor_prob": 0.2774801552295685
+        }
+      ]
+    },
+    {
+      "pair": 15,
+      "recipient": "The capital of Thailand is",
+      "donor": "The capital of Vietnam is",
+      "donor_token": " H",
+      "union_size": 77,
+      "base_donor_logit": 23.375,
+      "path": [
+        {
+          "step": 1,
+          "feature": 32435,
+          "class": "FUNC",
+          "enrich": 0.9283336080435141,
+          "delta_act": -46.375797271728516,
+          "grad_score": 0.8687851428985596,
+          "flip": false,
+          "donor_logit": 24.375,
+          "donor_prob": 0.0003267635765951127
+        },
+        {
+          "step": 2,
+          "feature": 11458,
+          "class": "FUNC",
+          "enrich": 0.9799076973792649,
+          "delta_act": 21.86441421508789,
+          "grad_score": 0.35227537155151367,
+          "flip": false,
+          "donor_logit": 26.5,
+          "donor_prob": 0.0035015514586120844
+        },
+        {
+          "step": 3,
+          "feature": 3039,
+          "class": "noun.location",
+          "enrich": 9.0,
+          "delta_act": 23.653425216674805,
+          "grad_score": 0.39977630972862244,
+          "flip": false,
+          "donor_logit": 28.25,
+          "donor_prob": 0.025166533887386322
+        },
+        {
+          "step": 4,
+          "feature": 32727,
+          "class": "noun.location",
+          "enrich": 6.6000000000000005,
+          "delta_act": 14.269418716430664,
+          "grad_score": 0.6275820136070251,
+          "flip": false,
+          "donor_logit": 28.75,
+          "donor_prob": 0.047081924974918365
+        },
+        {
+          "step": 5,
+          "feature": 15721,
+          "class": "noun.location",
+          "enrich": 15.0,
+          "delta_act": 9.203397750854492,
+          "grad_score": 0.2431204468011856,
+          "flip": false,
+          "donor_logit": 29.125,
+          "donor_prob": 0.0672314316034317
+        },
+        {
+          "step": 6,
+          "feature": 7864,
+          "class": "FUNC",
+          "enrich": 0.5673149826932586,
+          "delta_act": 17.546161651611328,
+          "grad_score": 0.20186381042003632,
+          "flip": false,
+          "donor_logit": 29.375,
+          "donor_prob": 0.08442182093858719
+        },
+        {
+          "step": 7,
+          "feature": 9071,
+          "class": "noun.location",
+          "enrich": 7.800000000000001,
+          "delta_act": 6.134176731109619,
+          "grad_score": 0.2654872536659241,
+          "flip": false,
+          "donor_logit": 29.375,
+          "donor_prob": 0.0809440165758133
+        },
+        {
+          "step": 8,
+          "feature": 17292,
+          "class": "noun.time",
+          "enrich": 12.3125748502994,
+          "delta_act": -23.4261474609375,
+          "grad_score": 0.23386619985103607,
+          "flip": false,
+          "donor_logit": 29.5,
+          "donor_prob": 0.09021542221307755
+        },
+        {
+          "step": 9,
+          "feature": 31677,
+          "class": "noun.artifact",
+          "enrich": 5.567615658362989,
+          "delta_act": 21.63982391357422,
+          "grad_score": 0.06263604760169983,
+          "flip": true,
+          "donor_logit": 29.625,
+          "donor_prob": 0.12422128766775131
+        },
+        {
+          "step": 10,
+          "feature": 12490,
+          "class": "noun.animal",
+          "enrich": 78.84094488188975,
+          "delta_act": 9.996620178222656,
+          "grad_score": 0.12731517851352692,
+          "flip": true,
+          "donor_logit": 29.75,
+          "donor_prob": 0.13896474242210388
+        }
+      ]
+    },
+    {
+      "pair": 16,
+      "recipient": "The capital of Vietnam is",
+      "donor": "The capital of Ukraine is",
+      "donor_token": " Ky",
+      "union_size": 76,
+      "base_donor_logit": 21.0,
+      "path": [
+        {
+          "step": 1,
+          "feature": 3039,
+          "class": "noun.location",
+          "enrich": 9.0,
+          "delta_act": -23.653425216674805,
+          "grad_score": 1.5796781778335571,
+          "flip": false,
+          "donor_logit": 22.875,
+          "donor_prob": 0.00011890708265127614
+        },
+        {
+          "step": 2,
+          "feature": 2833,
+          "class": "noun.group",
+          "enrich": 6.391643454038997,
+          "delta_act": 23.076656341552734,
+          "grad_score": 0.41430455446243286,
+          "flip": false,
+          "donor_logit": 25.5,
+          "donor_prob": 0.001899411785416305
+        },
+        {
+          "step": 3,
+          "feature": 11458,
+          "class": "FUNC",
+          "enrich": 0.9799076973792649,
+          "delta_act": -21.86441421508789,
+          "grad_score": 0.2822313606739044,
+          "flip": false,
+          "donor_logit": 26.875,
+          "donor_prob": 0.007311800494790077
+        },
+        {
+          "step": 4,
+          "feature": 8687,
+          "class": "FUNC",
+          "enrich": 1.186204054722268,
+          "delta_act": 16.50212287902832,
+          "grad_score": 0.5453961491584778,
+          "flip": false,
+          "donor_logit": 27.5,
+          "donor_prob": 0.014180337078869343
+        },
+        {
+          "step": 5,
+          "feature": 15721,
+          "class": "noun.location",
+          "enrich": 15.0,
+          "delta_act": 16.316509246826172,
+          "grad_score": 0.4042631983757019,
+          "flip": false,
+          "donor_logit": 27.875,
+          "donor_prob": 0.020574243739247322
+        },
+        {
+          "step": 6,
+          "feature": 15257,
+          "class": "FUNC",
+          "enrich": 1.2377781440580187,
+          "delta_act": 8.575518608093262,
+          "grad_score": 0.23012594878673553,
+          "flip": false,
+          "donor_logit": 28.125,
+          "donor_prob": 0.02754993364214897
+        },
+        {
+          "step": 7,
+          "feature": 21609,
+          "class": "noun.location",
+          "enrich": 16.200000000000003,
+          "delta_act": 7.35252571105957,
+          "grad_score": 0.18088997900485992,
+          "flip": false,
+          "donor_logit": 28.25,
+          "donor_prob": 0.029237814247608185
+        },
+        {
+          "step": 8,
+          "feature": 17242,
+          "class": "FUNC",
+          "enrich": 0.8767595187077634,
+          "delta_act": -8.68205738067627,
+          "grad_score": 0.11123152822256088,
+          "flip": false,
+          "donor_logit": 28.5,
+          "donor_prob": 0.03772880509495735
+        },
+        {
+          "step": 9,
+          "feature": 16382,
+          "class": "noun.person",
+          "enrich": 6.1731196054254,
+          "delta_act": 8.098499298095703,
+          "grad_score": 0.14325496554374695,
+          "flip": false,
+          "donor_logit": 28.625,
+          "donor_prob": 0.04291970282793045
+        },
+        {
+          "step": 10,
+          "feature": 22975,
+          "class": "FUNC",
+          "enrich": 0.9283336080435141,
+          "delta_act": 16.019569396972656,
+          "grad_score": 0.11297591775655746,
+          "flip": false,
+          "donor_logit": 28.75,
+          "donor_prob": 0.047529928386211395
+        }
+      ]
+    },
+    {
+      "pair": 17,
+      "recipient": "The capital of Ukraine is",
+      "donor": "The capital of Portugal is",
+      "donor_token": " Lisbon",
+      "union_size": 78,
+      "base_donor_logit": 17.625,
+      "path": [
+        {
+          "step": 1,
+          "feature": 2833,
+          "class": "noun.group",
+          "enrich": 6.391643454038997,
+          "delta_act": -23.076656341552734,
+          "grad_score": 1.3409490585327148,
+          "flip": false,
+          "donor_logit": 20.5,
+          "donor_prob": 1.2706197594525293e-05
+        },
+        {
+          "step": 2,
+          "feature": 24648,
+          "class": "FUNC",
+          "enrich": 0.7736113400362618,
+          "delta_act": 30.286087036132812,
+          "grad_score": 1.3207077980041504,
+          "flip": false,
+          "donor_logit": 22.75,
+          "donor_prob": 0.00011421211092965677
+        },
+        {
+          "step": 3,
+          "feature": 25135,
+          "class": "FUNC",
+          "enrich": 0.9799076973792649,
+          "delta_act": 22.80143165588379,
+          "grad_score": 0.48186060786247253,
+          "flip": false,
+          "donor_logit": 24.5,
+          "donor_prob": 0.0006023069145157933
+        },
+        {
+          "step": 4,
+          "feature": 2385,
+          "class": "FUNC",
+          "enrich": 0.8767595187077634,
+          "delta_act": 19.93671417236328,
+          "grad_score": 0.7897147536277771,
+          "flip": false,
+          "donor_logit": 26.0,
+          "donor_prob": 0.0025319955311715603
+        },
+        {
+          "step": 5,
+          "feature": 32531,
+          "class": "noun.location",
+          "enrich": 9.0,
+          "delta_act": 23.47620964050293,
+          "grad_score": 0.3551395535469055,
+          "flip": false,
+          "donor_logit": 27.375,
+          "donor_prob": 0.010517355054616928
+        },
+        {
+          "step": 6,
+          "feature": 15927,
+          "class": "FUNC",
+          "enrich": 0.8251854293720126,
+          "delta_act": 27.27822494506836,
+          "grad_score": 0.48536667227745056,
+          "flip": false,
+          "donor_logit": 28.25,
+          "donor_prob": 0.024450669065117836
+        },
+        {
+          "step": 7,
+          "feature": 15721,
+          "class": "noun.location",
+          "enrich": 15.0,
+          "delta_act": -25.519906997680664,
+          "grad_score": 0.17007996141910553,
+          "flip": false,
+          "donor_logit": 29.625,
+          "donor_prob": 0.0854354128241539
+        },
+        {
+          "step": 8,
+          "feature": 564,
+          "class": "noun.location",
+          "enrich": 12.0,
+          "delta_act": -9.783933639526367,
+          "grad_score": 0.2050137221813202,
+          "flip": false,
+          "donor_logit": 29.75,
+          "donor_prob": 0.09456678479909897
+        },
+        {
+          "step": 9,
+          "feature": 323,
+          "class": "noun.location",
+          "enrich": 9.0,
+          "delta_act": 6.371665954589844,
+          "grad_score": 0.1836933195590973,
+          "flip": false,
+          "donor_logit": 29.875,
+          "donor_prob": 0.10284474492073059
+        },
+        {
+          "step": 10,
+          "feature": 21609,
+          "class": "noun.location",
+          "enrich": 16.200000000000003,
+          "delta_act": 12.251789093017578,
+          "grad_score": 0.3995909094810486,
+          "flip": true,
+          "donor_logit": 30.125,
+          "donor_prob": 0.1212460845708847
+        }
+      ]
+    },
+    {
+      "pair": 18,
+      "recipient": "The capital of Portugal is",
+      "donor": "The capital of Finland is",
+      "donor_token": " Helsinki",
+      "union_size": 73,
+      "base_donor_logit": 19.5,
+      "path": [
+        {
+          "step": 1,
+          "feature": 22482,
+          "class": "FUNC",
+          "enrich": 0.8251854293720126,
+          "delta_act": 40.42538833618164,
+          "grad_score": 1.3604416847229004,
+          "flip": false,
+          "donor_logit": 23.125,
+          "donor_prob": 8.728242391953245e-05
+        },
+        {
+          "step": 2,
+          "feature": 1231,
+          "class": "noun.person",
+          "enrich": 5.4014796547472255,
+          "delta_act": 26.96791648864746,
+          "grad_score": 1.036887288093567,
+          "flip": false,
+          "donor_logit": 27.625,
+          "donor_prob": 0.010257160291075706
+        },
+        {
+          "step": 3,
+          "feature": 24648,
+          "class": "FUNC",
+          "enrich": 0.7736113400362618,
+          "delta_act": -30.286087036132812,
+          "grad_score": 0.29460009932518005,
+          "flip": false,
+          "donor_logit": 28.875,
+          "donor_prob": 0.03712194040417671
+        },
+        {
+          "step": 4,
+          "feature": 25135,
+          "class": "FUNC",
+          "enrich": 0.9799076973792649,
+          "delta_act": -22.80143165588379,
+          "grad_score": 0.32273465394973755,
+          "flip": true,
+          "donor_logit": 29.875,
+          "donor_prob": 0.11358588188886642
+        },
+        {
+          "step": 5,
+          "feature": 32531,
+          "class": "noun.location",
+          "enrich": 9.0,
+          "delta_act": -23.47620964050293,
+          "grad_score": 1.2947072982788086,
+          "flip": true,
+          "donor_logit": 30.375,
+          "donor_prob": 0.17593050003051758
+        },
+        {
+          "step": 6,
+          "feature": 31344,
+          "class": "FUNC",
+          "enrich": 0.7736113400362618,
+          "delta_act": 22.392141342163086,
+          "grad_score": 0.20904725790023804,
+          "flip": true,
+          "donor_logit": 30.625,
+          "donor_prob": 0.2013062685728073
+        },
+        {
+          "step": 7,
+          "feature": 12719,
+          "class": "FUNC",
+          "enrich": 0.7220372507005111,
+          "delta_act": 17.810373306274414,
+          "grad_score": 0.19281816482543945,
+          "flip": true,
+          "donor_logit": 30.625,
+          "donor_prob": 0.1975727379322052
+        },
+        {
+          "step": 8,
+          "feature": 9347,
+          "class": "FUNC",
+          "enrich": 1.0314817867150157,
+          "delta_act": 5.955332279205322,
+          "grad_score": 0.1555039882659912,
+          "flip": true,
+          "donor_logit": 30.75,
+          "donor_prob": 0.21583376824855804
+        },
+        {
+          "step": 9,
+          "feature": 9513,
+          "class": "FUNC",
+          "enrich": 0.9283336080435141,
+          "delta_act": 5.325156211853027,
+          "grad_score": 0.13353396952152252,
+          "flip": true,
+          "donor_logit": 30.75,
+          "donor_prob": 0.21794019639492035
+        },
+        {
+          "step": 10,
+          "feature": 14623,
+          "class": "noun.location",
+          "enrich": 7.800000000000001,
+          "delta_act": -4.995621204376221,
+          "grad_score": 0.10138048231601715,
+          "flip": true,
+          "donor_logit": 30.75,
+          "donor_prob": 0.21273311972618103
+        }
+      ]
+    },
+    {
+      "pair": 19,
+      "recipient": "The capital of Finland is",
+      "donor": "The capital of Denmark is",
+      "donor_token": " Copenhagen",
+      "union_size": 77,
+      "base_donor_logit": 23.5,
+      "path": [
+        {
+          "step": 1,
+          "feature": 1700,
+          "class": "noun.location",
+          "enrich": 13.200000000000001,
+          "delta_act": 34.43944549560547,
+          "grad_score": 1.7817208766937256,
+          "flip": false,
+          "donor_logit": 25.75,
+          "donor_prob": 0.004721321631222963
+        },
+        {
+          "step": 2,
+          "feature": 22482,
+          "class": "FUNC",
+          "enrich": 0.8251854293720126,
+          "delta_act": -40.42538833618164,
+          "grad_score": 1.1651464700698853,
+          "flip": false,
+          "donor_logit": 27.375,
+          "donor_prob": 0.023353543132543564
+        },
+        {
+          "step": 3,
+          "feature": 15721,
+          "class": "noun.location",
+          "enrich": 15.0,
+          "delta_act": 19.718294143676758,
+          "grad_score": 1.007224202156067,
+          "flip": true,
+          "donor_logit": 29.75,
+          "donor_prob": 0.1830494999885559
+        },
+        {
+          "step": 4,
+          "feature": 31344,
+          "class": "FUNC",
+          "enrich": 0.7736113400362618,
+          "delta_act": -22.392141342163086,
+          "grad_score": 0.2993372976779938,
+          "flip": true,
+          "donor_logit": 29.875,
+          "donor_prob": 0.20819002389907837
+        },
+        {
+          "step": 5,
+          "feature": 21983,
+          "class": "noun.location",
+          "enrich": 6.6000000000000005,
+          "delta_act": -7.003490447998047,
+          "grad_score": 0.1870061755180359,
+          "flip": true,
+          "donor_logit": 30.125,
+          "donor_prob": 0.23462064564228058
+        },
+        {
+          "step": 6,
+          "feature": 9505,
+          "class": "noun.location",
+          "enrich": 6.0,
+          "delta_act": 7.077432632446289,
+          "grad_score": 0.22131876647472382,
+          "flip": true,
+          "donor_logit": 30.125,
+          "donor_prob": 0.22563599050045013
+        },
+        {
+          "step": 7,
+          "feature": 7001,
+          "class": "noun.person",
+          "enrich": 3.4723797780517875,
+          "delta_act": -6.312612056732178,
+          "grad_score": 0.1379680037498474,
+          "flip": true,
+          "donor_logit": 30.125,
+          "donor_prob": 0.21436242759227753
+        },
+        {
+          "step": 8,
+          "feature": 16842,
+          "class": "FUNC",
+          "enrich": 1.0314817867150157,
+          "delta_act": 8.724771499633789,
+          "grad_score": 0.1303776055574417,
+          "flip": true,
+          "donor_logit": 30.25,
+          "donor_prob": 0.2345474362373352
+        },
+        {
+          "step": 9,
+          "feature": 21609,
+          "class": "noun.location",
+          "enrich": 16.200000000000003,
+          "delta_act": 4.246543884277344,
+          "grad_score": 0.12660282850265503,
+          "flip": true,
+          "donor_logit": 30.25,
+          "donor_prob": 0.22459685802459717
+        },
+        {
+          "step": 10,
+          "feature": 23719,
+          "class": "noun.object",
+          "enrich": 9.48181818181818,
+          "delta_act": -7.184454917907715,
+          "grad_score": 0.1204678937792778,
+          "flip": true,
+          "donor_logit": 30.25,
+          "donor_prob": 0.22676804661750793
+        }
+      ]
+    },
+    {
+      "pair": 20,
+      "recipient": "The capital of Denmark is",
+      "donor": "The capital of Austria is",
+      "donor_token": " Vienna",
+      "union_size": 72,
+      "base_donor_logit": 22.75,
+      "path": [
+        {
+          "step": 1,
+          "feature": 1700,
+          "class": "noun.location",
+          "enrich": 13.200000000000001,
+          "delta_act": -34.43944549560547,
+          "grad_score": 1.2231119871139526,
+          "flip": false,
+          "donor_logit": 24.375,
+          "donor_prob": 0.00046922065666876733
+        },
+        {
+          "step": 2,
+          "feature": 1049,
+          "class": "noun.location",
+          "enrich": 16.200000000000003,
+          "delta_act": 41.749786376953125,
+          "grad_score": 0.46337011456489563,
+          "flip": false,
+          "donor_logit": 26.875,
+          "donor_prob": 0.007130452431738377
+        },
+        {
+          "step": 3,
+          "feature": 1231,
+          "class": "noun.person",
+          "enrich": 5.4014796547472255,
+          "delta_act": -25.194459915161133,
+          "grad_score": 1.0543241500854492,
+          "flip": true,
+          "donor_logit": 30.25,
+          "donor_prob": 0.1648211032152176
+        },
+        {
+          "step": 4,
+          "feature": 21476,
+          "class": "noun.person",
+          "enrich": 7.716399506781751,
+          "delta_act": -20.493694305419922,
+          "grad_score": 0.19697104394435883,
+          "flip": true,
+          "donor_logit": 30.5,
+          "donor_prob": 0.22743766009807587
+        },
+        {
+          "step": 5,
+          "feature": 8157,
+          "class": "FUNC",
+          "enrich": 0.9283336080435141,
+          "delta_act": 17.24102210998535,
+          "grad_score": 0.10481959581375122,
+          "flip": true,
+          "donor_logit": 30.75,
+          "donor_prob": 0.2592335343360901
+        },
+        {
+          "step": 6,
+          "feature": 15170,
+          "class": "FUNC",
+          "enrich": 0.7736113400362618,
+          "delta_act": 12.417137145996094,
+          "grad_score": 0.1784219592809677,
+          "flip": true,
+          "donor_logit": 30.875,
+          "donor_prob": 0.28454792499542236
+        },
+        {
+          "step": 7,
+          "feature": 21283,
+          "class": "noun.location",
+          "enrich": 9.0,
+          "delta_act": 5.435818672180176,
+          "grad_score": 0.16654062271118164,
+          "flip": true,
+          "donor_logit": 31.0,
+          "donor_prob": 0.3090713620185852
+        },
+        {
+          "step": 8,
+          "feature": 21300,
+          "class": "noun.communication",
+          "enrich": 2.79375,
+          "delta_act": -10.043973922729492,
+          "grad_score": 0.05588175356388092,
+          "flip": true,
+          "donor_logit": 31.25,
+          "donor_prob": 0.35875827074050903
+        },
+        {
+          "step": 9,
+          "feature": 711,
+          "class": "noun.person",
+          "enrich": 4.244019728729962,
+          "delta_act": -6.416910171508789,
+          "grad_score": 0.09778890758752823,
+          "flip": true,
+          "donor_logit": 31.375,
+          "donor_prob": 0.3885347247123718
+        },
+        {
+          "step": 10,
+          "feature": 20556,
+          "class": "FUNC",
+          "enrich": 1.186204054722268,
+          "delta_act": -7.322592258453369,
+          "grad_score": 0.07906946539878845,
+          "flip": true,
+          "donor_logit": 31.375,
+          "donor_prob": 0.3663426637649536
+        }
+      ]
+    },
+    {
+      "pair": 21,
+      "recipient": "The capital of Austria is",
+      "donor": "The capital of Belgium is",
+      "donor_token": " Brussels",
+      "union_size": 74,
+      "base_donor_logit": 22.75,
+      "path": [
+        {
+          "step": 1,
+          "feature": 1049,
+          "class": "noun.location",
+          "enrich": 16.200000000000003,
+          "delta_act": -41.749786376953125,
+          "grad_score": 1.6885097026824951,
+          "flip": false,
+          "donor_logit": 25.0,
+          "donor_prob": 0.000752864929381758
+        },
+        {
+          "step": 2,
+          "feature": 406,
+          "class": "noun.person",
+          "enrich": 8.873859432799014,
+          "delta_act": -14.130783081054688,
+          "grad_score": 0.7066928744316101,
+          "flip": false,
+          "donor_logit": 26.75,
+          "donor_prob": 0.0034126529935747385
+        },
+        {
+          "step": 3,
+          "feature": 3193,
+          "class": "noun.person",
+          "enrich": 6.1731196054254,
+          "delta_act": 22.70781707763672,
+          "grad_score": 0.5678215026855469,
+          "flip": false,
+          "donor_logit": 27.75,
+          "donor_prob": 0.010059263557195663
+        },
+        {
+          "step": 4,
+          "feature": 32531,
+          "class": "noun.location",
+          "enrich": 9.0,
+          "delta_act": 14.962198257446289,
+          "grad_score": 0.23685236275196075,
+          "flip": false,
+          "donor_logit": 28.375,
+          "donor_prob": 0.020463736727833748
+        },
+        {
+          "step": 5,
+          "feature": 6507,
+          "class": "FUNC",
+          "enrich": 0.9799076973792649,
+          "delta_act": 24.012779235839844,
+          "grad_score": 0.40599218010902405,
+          "flip": false,
+          "donor_logit": 29.0,
+          "donor_prob": 0.05729401484131813
+        },
+        {
+          "step": 6,
+          "feature": 12503,
+          "class": "FUNC",
+          "enrich": 0.4125927146860063,
+          "delta_act": 14.10430908203125,
+          "grad_score": 0.45434457063674927,
+          "flip": false,
+          "donor_logit": 29.625,
+          "donor_prob": 0.08628383278846741
+        },
+        {
+          "step": 7,
+          "feature": 24010,
+          "class": "FUNC",
+          "enrich": 0.9799076973792649,
+          "delta_act": 15.663393020629883,
+          "grad_score": 0.19969215989112854,
+          "flip": true,
+          "donor_logit": 29.875,
+          "donor_prob": 0.11398765444755554
+        },
+        {
+          "step": 8,
+          "feature": 27368,
+          "class": "noun.person",
+          "enrich": 5.787299630086313,
+          "delta_act": -7.278134346008301,
+          "grad_score": 0.276662677526474,
+          "flip": true,
+          "donor_logit": 30.0,
+          "donor_prob": 0.12404600530862808
+        },
+        {
+          "step": 9,
+          "feature": 21283,
+          "class": "noun.location",
+          "enrich": 9.0,
+          "delta_act": -5.435818672180176,
+          "grad_score": 0.06809971481561661,
+          "flip": true,
+          "donor_logit": 30.125,
+          "donor_prob": 0.14485257863998413
+        },
+        {
+          "step": 10,
+          "feature": 21307,
+          "class": "noun.location",
+          "enrich": 7.2,
+          "delta_act": 9.02285385131836,
+          "grad_score": 0.15883539617061615,
+          "flip": true,
+          "donor_logit": 30.125,
+          "donor_prob": 0.14973710477352142
+        }
+      ]
+    },
+    {
+      "pair": 22,
+      "recipient": "The capital of Belgium is",
+      "donor": "The capital of Netherlands is",
+      "donor_token": " Amsterdam",
+      "union_size": 79,
+      "base_donor_logit": 24.375,
+      "path": [
+        {
+          "step": 1,
+          "feature": 3193,
+          "class": "noun.person",
+          "enrich": 6.1731196054254,
+          "delta_act": -22.70781707763672,
+          "grad_score": 0.8765588998794556,
+          "flip": false,
+          "donor_logit": 25.375,
+          "donor_prob": 0.0017285302747040987
+        },
+        {
+          "step": 2,
+          "feature": 14623,
+          "class": "noun.location",
+          "enrich": 7.800000000000001,
+          "delta_act": -11.951202392578125,
+          "grad_score": 0.6573690176010132,
+          "flip": false,
+          "donor_logit": 26.125,
+          "donor_prob": 0.003287127474322915
+        },
+        {
+          "step": 3,
+          "feature": 6507,
+          "class": "FUNC",
+          "enrich": 0.9799076973792649,
+          "delta_act": 15.53790283203125,
+          "grad_score": 0.5518805384635925,
+          "flip": false,
+          "donor_logit": 27.125,
+          "donor_prob": 0.012250456027686596
+        },
+        {
+          "step": 4,
+          "feature": 21983,
+          "class": "noun.location",
+          "enrich": 6.6000000000000005,
+          "delta_act": -20.160110473632812,
+          "grad_score": 0.504084050655365,
+          "flip": false,
+          "donor_logit": 27.875,
+          "donor_prob": 0.023412758484482765
+        },
+        {
+          "step": 5,
+          "feature": 32531,
+          "class": "noun.location",
+          "enrich": 9.0,
+          "delta_act": -14.962198257446289,
+          "grad_score": 0.4600004553794861,
+          "flip": false,
+          "donor_logit": 28.5,
+          "donor_prob": 0.04039973393082619
+        },
+        {
+          "step": 6,
+          "feature": 12503,
+          "class": "FUNC",
+          "enrich": 0.4125927146860063,
+          "delta_act": -14.10430908203125,
+          "grad_score": 0.4068278968334198,
+          "flip": false,
+          "donor_logit": 29.0,
+          "donor_prob": 0.0734722688794136
+        },
+        {
+          "step": 7,
+          "feature": 25258,
+          "class": "FUNC",
+          "enrich": 0.9799076973792649,
+          "delta_act": -6.479206085205078,
+          "grad_score": 0.14395606517791748,
+          "flip": false,
+          "donor_logit": 29.25,
+          "donor_prob": 0.08998792618513107
+        },
+        {
+          "step": 8,
+          "feature": 2745,
+          "class": "noun.location",
+          "enrich": 17.4,
+          "delta_act": -12.751036643981934,
+          "grad_score": 0.1799165904521942,
+          "flip": false,
+          "donor_logit": 29.375,
+          "donor_prob": 0.09326136857271194
+        },
+        {
+          "step": 9,
+          "feature": 29747,
+          "class": "noun.person",
+          "enrich": 6.1731196054254,
+          "delta_act": -11.210967063903809,
+          "grad_score": 0.12498092651367188,
+          "flip": true,
+          "donor_logit": 29.5,
+          "donor_prob": 0.10139594227075577
+        },
+        {
+          "step": 10,
+          "feature": 5170,
+          "class": "noun.person",
+          "enrich": 5.4014796547472255,
+          "delta_act": -9.507356643676758,
+          "grad_score": 0.16286157071590424,
+          "flip": true,
+          "donor_logit": 29.5,
+          "donor_prob": 0.10477317124605179
+        }
+      ]
+    },
+    {
+      "pair": 23,
+      "recipient": "The capital of Netherlands is",
+      "donor": "The capital of New Zealand is",
+      "donor_token": " Wellington",
+      "union_size": 81,
+      "base_donor_logit": 21.75,
+      "path": [
+        {
+          "step": 1,
+          "feature": 6507,
+          "class": "FUNC",
+          "enrich": 0.9799076973792649,
+          "delta_act": -39.550682067871094,
+          "grad_score": 1.7370208501815796,
+          "flip": false,
+          "donor_logit": 24.75,
+          "donor_prob": 0.00029561060364358127
+        },
+        {
+          "step": 2,
+          "feature": 8140,
+          "class": "FUNC",
+          "enrich": 0.5673149826932586,
+          "delta_act": 29.57616424560547,
+          "grad_score": 1.27683687210083,
+          "flip": false,
+          "donor_logit": 27.625,
+          "donor_prob": 0.006038528401404619
+        },
+        {
+          "step": 3,
+          "feature": 3424,
+          "class": "noun.location",
+          "enrich": 10.799999999999999,
+          "delta_act": 19.67306900024414,
+          "grad_score": 0.5792763829231262,
+          "flip": false,
+          "donor_logit": 29.0,
+          "donor_prob": 0.024637071415781975
+        },
+        {
+          "step": 4,
+          "feature": 29332,
+          "class": "FUNC",
+          "enrich": 1.0830558760507665,
+          "delta_act": 11.916877746582031,
+          "grad_score": 0.3173786401748657,
+          "flip": false,
+          "donor_logit": 29.75,
+          "donor_prob": 0.05475253239274025
+        },
+        {
+          "step": 5,
+          "feature": 17257,
+          "class": "noun.location",
+          "enrich": 17.4,
+          "delta_act": 11.819158554077148,
+          "grad_score": 0.29175111651420593,
+          "flip": false,
+          "donor_logit": 30.0,
+          "donor_prob": 0.06962300091981888
+        },
+        {
+          "step": 6,
+          "feature": 23468,
+          "class": "noun.substance",
+          "enrich": 12.250570962479609,
+          "delta_act": -17.13437271118164,
+          "grad_score": 0.16201232373714447,
+          "flip": false,
+          "donor_logit": 30.25,
+          "donor_prob": 0.08486325293779373
+        },
+        {
+          "step": 7,
+          "feature": 21387,
+          "class": "noun.communication",
+          "enrich": 7.822500000000001,
+          "delta_act": -14.950740814208984,
+          "grad_score": 0.0957879051566124,
+          "flip": false,
+          "donor_logit": 30.375,
+          "donor_prob": 0.09651154279708862
+        },
+        {
+          "step": 8,
+          "feature": 22405,
+          "class": "FUNC",
+          "enrich": 0.6188890720290093,
+          "delta_act": 11.817800521850586,
+          "grad_score": 0.15732505917549133,
+          "flip": false,
+          "donor_logit": 30.5,
+          "donor_prob": 0.10843337327241898
+        },
+        {
+          "step": 9,
+          "feature": 5971,
+          "class": "noun.person",
+          "enrich": 7.716399506781751,
+          "delta_act": 18.39594268798828,
+          "grad_score": 0.08838830888271332,
+          "flip": false,
+          "donor_logit": 30.625,
+          "donor_prob": 0.12301913648843765
+        },
+        {
+          "step": 10,
+          "feature": 32618,
+          "class": "FUNC",
+          "enrich": 1.0314817867150157,
+          "delta_act": 9.420348167419434,
+          "grad_score": 0.18016253411769867,
+          "flip": false,
+          "donor_logit": 30.625,
+          "donor_prob": 0.12069843709468842
+        }
+      ]
+    },
+    {
+      "pair": 24,
+      "recipient": "The capital of New Zealand is",
+      "donor": "The capital of Russia is",
+      "donor_token": " Moscow",
+      "union_size": 74,
+      "base_donor_logit": 18.75,
+      "path": [
+        {
+          "step": 1,
+          "feature": 18056,
+          "class": "FUNC",
+          "enrich": 0.9283336080435141,
+          "delta_act": 49.4228515625,
+          "grad_score": 2.7907896041870117,
+          "flip": false,
+          "donor_logit": 21.625,
+          "donor_prob": 2.1620960978907533e-05
+        },
+        {
+          "step": 2,
+          "feature": 2833,
+          "class": "noun.group",
+          "enrich": 6.391643454038997,
+          "delta_act": 31.263038635253906,
+          "grad_score": 1.9634736776351929,
+          "flip": false,
+          "donor_logit": 25.75,
+          "donor_prob": 0.0022082466166466475
+        },
+        {
+          "step": 3,
+          "feature": 8140,
+          "class": "FUNC",
+          "enrich": 0.5673149826932586,
+          "delta_act": -29.57616424560547,
+          "grad_score": 1.0456925630569458,
+          "flip": false,
+          "donor_logit": 28.75,
+          "donor_prob": 0.04537913203239441
+        },
+        {
+          "step": 4,
+          "feature": 3424,
+          "class": "noun.location",
+          "enrich": 10.799999999999999,
+          "delta_act": -19.67306900024414,
+          "grad_score": 0.9305858016014099,
+          "flip": false,
+          "donor_logit": 29.25,
+          "donor_prob": 0.07949583977460861
+        },
+        {
+          "step": 5,
+          "feature": 25563,
+          "class": "noun.location",
+          "enrich": 23.400000000000002,
+          "delta_act": -25.04576873779297,
+          "grad_score": 0.4854089021682739,
+          "flip": false,
+          "donor_logit": 29.5,
+          "donor_prob": 0.09763729572296143
+        },
+        {
+          "step": 6,
+          "feature": 1700,
+          "class": "noun.location",
+          "enrich": 13.200000000000001,
+          "delta_act": -12.367181777954102,
+          "grad_score": 0.19514065980911255,
+          "flip": true,
+          "donor_logit": 29.75,
+          "donor_prob": 0.11726703494787216
+        },
+        {
+          "step": 7,
+          "feature": 17257,
+          "class": "noun.location",
+          "enrich": 17.4,
+          "delta_act": -11.819158554077148,
+          "grad_score": 0.12438831478357315,
+          "flip": true,
+          "donor_logit": 30.0,
+          "donor_prob": 0.13066454231739044
+        },
+        {
+          "step": 8,
+          "feature": 29332,
+          "class": "FUNC",
+          "enrich": 1.0830558760507665,
+          "delta_act": -11.916877746582031,
+          "grad_score": 0.11410694569349289,
+          "flip": true,
+          "donor_logit": 30.125,
+          "donor_prob": 0.1414216309785843
+        },
+        {
+          "step": 9,
+          "feature": 32618,
+          "class": "FUNC",
+          "enrich": 1.0314817867150157,
+          "delta_act": -9.420348167419434,
+          "grad_score": 0.24664124846458435,
+          "flip": true,
+          "donor_logit": 30.125,
+          "donor_prob": 0.1484762728214264
+        },
+        {
+          "step": 10,
+          "feature": 20520,
+          "class": "noun.location",
+          "enrich": 27.6,
+          "delta_act": 13.555049896240234,
+          "grad_score": 0.1958877295255661,
+          "flip": true,
+          "donor_logit": 30.125,
+          "donor_prob": 0.14432461559772491
+        }
+      ]
+    },
+    {
+      "pair": 25,
+      "recipient": "The capital of Russia is",
+      "donor": "The capital of Chile is",
+      "donor_token": " Santiago",
+      "union_size": 77,
+      "base_donor_logit": 20.125,
+      "path": [
+        {
+          "step": 1,
+          "feature": 2833,
+          "class": "noun.group",
+          "enrich": 6.391643454038997,
+          "delta_act": -31.263038635253906,
+          "grad_score": 1.379366159439087,
+          "flip": false,
+          "donor_logit": 23.0,
+          "donor_prob": 8.496556256432086e-05
+        },
+        {
+          "step": 2,
+          "feature": 2766,
+          "class": "noun.location",
+          "enrich": 6.6000000000000005,
+          "delta_act": 19.267528533935547,
+          "grad_score": 0.5965933799743652,
+          "flip": false,
+          "donor_logit": 26.375,
+          "donor_prob": 0.0023235720582306385
+        },
+        {
+          "step": 3,
+          "feature": 14484,
+          "class": "noun.location",
+          "enrich": 10.200000000000001,
+          "delta_act": 30.811342239379883,
+          "grad_score": 0.5673713684082031,
+          "flip": false,
+          "donor_logit": 27.875,
+          "donor_prob": 0.016798272728919983
+        },
+        {
+          "step": 4,
+          "feature": 22351,
+          "class": "noun.location",
+          "enrich": 12.0,
+          "delta_act": 7.64668607711792,
+          "grad_score": 0.3176697790622711,
+          "flip": false,
+          "donor_logit": 28.25,
+          "donor_prob": 0.021968411281704903
+        },
+        {
+          "step": 5,
+          "feature": 32531,
+          "class": "noun.location",
+          "enrich": 9.0,
+          "delta_act": 16.329044342041016,
+          "grad_score": 0.1554574817419052,
+          "flip": false,
+          "donor_logit": 28.625,
+          "donor_prob": 0.03362981230020523
+        },
+        {
+          "step": 6,
+          "feature": 17257,
+          "class": "noun.location",
+          "enrich": 17.4,
+          "delta_act": 11.922460556030273,
+          "grad_score": 0.1343780755996704,
+          "flip": false,
+          "donor_logit": 29.0,
+          "donor_prob": 0.05104447901248932
+        },
+        {
+          "step": 7,
+          "feature": 18056,
+          "class": "FUNC",
+          "enrich": 0.9283336080435141,
+          "delta_act": -49.4228515625,
+          "grad_score": 0.17644377052783966,
+          "flip": false,
+          "donor_logit": 29.375,
+          "donor_prob": 0.0713576152920723
+        },
+        {
+          "step": 8,
+          "feature": 8140,
+          "class": "FUNC",
+          "enrich": 0.5673149826932586,
+          "delta_act": 6.291711807250977,
+          "grad_score": 0.20429225265979767,
+          "flip": false,
+          "donor_logit": 29.5,
+          "donor_prob": 0.08041156828403473
+        },
+        {
+          "step": 9,
+          "feature": 3208,
+          "class": "noun.artifact",
+          "enrich": 7.2379003558718855,
+          "delta_act": 10.049895286560059,
+          "grad_score": 0.08953268080949783,
+          "flip": false,
+          "donor_logit": 29.625,
+          "donor_prob": 0.09419500827789307
+        },
+        {
+          "step": 10,
+          "feature": 3424,
+          "class": "noun.location",
+          "enrich": 10.799999999999999,
+          "delta_act": 13.92668342590332,
+          "grad_score": 0.2837655544281006,
+          "flip": false,
+          "donor_logit": 29.75,
+          "donor_prob": 0.09551054984331131
+        }
+      ]
+    },
+    {
+      "pair": 26,
+      "recipient": "The capital of Chile is",
+      "donor": "The capital of Colombia is",
+      "donor_token": " Bog",
+      "union_size": 69,
+      "base_donor_logit": 22.5,
+      "path": [
+        {
+          "step": 1,
+          "feature": 14623,
+          "class": "noun.location",
+          "enrich": 7.800000000000001,
+          "delta_act": 27.756223678588867,
+          "grad_score": 0.44897931814193726,
+          "flip": false,
+          "donor_logit": 24.625,
+          "donor_prob": 0.0013694481458514929
+        },
+        {
+          "step": 2,
+          "feature": 2745,
+          "class": "noun.location",
+          "enrich": 17.4,
+          "delta_act": 16.366180419921875,
+          "grad_score": 0.796602725982666,
+          "flip": false,
+          "donor_logit": 25.875,
+          "donor_prob": 0.005156376864761114
+        },
+        {
+          "step": 3,
+          "feature": 32531,
+          "class": "noun.location",
+          "enrich": 9.0,
+          "delta_act": -13.73139762878418,
+          "grad_score": 0.7967796921730042,
+          "flip": false,
+          "donor_logit": 26.25,
+          "donor_prob": 0.006457130424678326
+        },
+        {
+          "step": 4,
+          "feature": 6691,
+          "class": "noun.location",
+          "enrich": 12.0,
+          "delta_act": 17.246536254882812,
+          "grad_score": 0.493978351354599,
+          "flip": false,
+          "donor_logit": 26.5,
+          "donor_prob": 0.00937580969184637
+        },
+        {
+          "step": 5,
+          "feature": 2419,
+          "class": "noun.location",
+          "enrich": 8.4,
+          "delta_act": -9.885749816894531,
+          "grad_score": 0.301730215549469,
+          "flip": false,
+          "donor_logit": 26.875,
+          "donor_prob": 0.012546826153993607
+        },
+        {
+          "step": 6,
+          "feature": 17257,
+          "class": "noun.location",
+          "enrich": 17.4,
+          "delta_act": -11.922460556030273,
+          "grad_score": 0.30519920587539673,
+          "flip": false,
+          "donor_logit": 27.0,
+          "donor_prob": 0.016001643612980843
+        },
+        {
+          "step": 7,
+          "feature": 5087,
+          "class": "noun.location",
+          "enrich": 7.800000000000001,
+          "delta_act": -6.756627082824707,
+          "grad_score": 0.27826064825057983,
+          "flip": false,
+          "donor_logit": 27.25,
+          "donor_prob": 0.01934930682182312
+        },
+        {
+          "step": 8,
+          "feature": 3208,
+          "class": "noun.artifact",
+          "enrich": 7.2379003558718855,
+          "delta_act": -10.049895286560059,
+          "grad_score": 0.2107362300157547,
+          "flip": false,
+          "donor_logit": 27.375,
+          "donor_prob": 0.020952070131897926
+        },
+        {
+          "step": 9,
+          "feature": 14147,
+          "class": "noun.food",
+          "enrich": 81.21068702290077,
+          "delta_act": -17.821109771728516,
+          "grad_score": 0.2428756207227707,
+          "flip": false,
+          "donor_logit": 27.5,
+          "donor_prob": 0.022931404411792755
+        },
+        {
+          "step": 10,
+          "feature": 10327,
+          "class": "FUNC",
+          "enrich": 0.7736113400362618,
+          "delta_act": 11.398603439331055,
+          "grad_score": 0.1689951866865158,
+          "flip": false,
+          "donor_logit": 27.625,
+          "donor_prob": 0.028742963448166847
+        }
+      ]
+    },
+    {
+      "pair": 27,
+      "recipient": "The capital of Colombia is",
+      "donor": "The capital of Cuba is",
+      "donor_token": " Havana",
+      "union_size": 72,
+      "base_donor_logit": 22.125,
+      "path": [
+        {
+          "step": 1,
+          "feature": 14623,
+          "class": "noun.location",
+          "enrich": 7.800000000000001,
+          "delta_act": -27.756223678588867,
+          "grad_score": 1.0135893821716309,
+          "flip": false,
+          "donor_logit": 23.375,
+          "donor_prob": 0.0005478461971506476
+        },
+        {
+          "step": 2,
+          "feature": 19605,
+          "class": "noun.location",
+          "enrich": 18.0,
+          "delta_act": 22.892677307128906,
+          "grad_score": 0.6412245631217957,
+          "flip": false,
+          "donor_logit": 24.25,
+          "donor_prob": 0.0012669578427448869
+        },
+        {
+          "step": 3,
+          "feature": 21114,
+          "class": "FUNC",
+          "enrich": 0.9283336080435141,
+          "delta_act": 28.391653060913086,
+          "grad_score": 0.49708276987075806,
+          "flip": false,
+          "donor_logit": 25.125,
+          "donor_prob": 0.002432420616969466
+        },
+        {
+          "step": 4,
+          "feature": 21157,
+          "class": "FUNC",
+          "enrich": 0.5673149826932586,
+          "delta_act": 27.02613067626953,
+          "grad_score": 0.3396786153316498,
+          "flip": false,
+          "donor_logit": 25.75,
+          "donor_prob": 0.0049575758166611195
+        },
+        {
+          "step": 5,
+          "feature": 2745,
+          "class": "noun.location",
+          "enrich": 17.4,
+          "delta_act": -16.366180419921875,
+          "grad_score": 0.4487449824810028,
+          "flip": false,
+          "donor_logit": 26.25,
+          "donor_prob": 0.007786243688315153
+        },
+        {
+          "step": 6,
+          "feature": 14484,
+          "class": "noun.location",
+          "enrich": 10.200000000000001,
+          "delta_act": -14.784324645996094,
+          "grad_score": 0.14882715046405792,
+          "flip": false,
+          "donor_logit": 26.625,
+          "donor_prob": 0.009879857301712036
+        },
+        {
+          "step": 7,
+          "feature": 6691,
+          "class": "noun.location",
+          "enrich": 12.0,
+          "delta_act": -17.246536254882812,
+          "grad_score": 0.36974582076072693,
+          "flip": false,
+          "donor_logit": 26.875,
+          "donor_prob": 0.011668105609714985
+        },
+        {
+          "step": 8,
+          "feature": 4732,
+          "class": "noun.person",
+          "enrich": 4.244019728729962,
+          "delta_act": 5.652651309967041,
+          "grad_score": 0.10899483412504196,
+          "flip": false,
+          "donor_logit": 27.25,
+          "donor_prob": 0.016540858894586563
+        },
+        {
+          "step": 9,
+          "feature": 3921,
+          "class": "noun.location",
+          "enrich": 19.2,
+          "delta_act": 8.393377304077148,
+          "grad_score": 0.17916123569011688,
+          "flip": false,
+          "donor_logit": 27.375,
+          "donor_prob": 0.01983385533094406
+        },
+        {
+          "step": 10,
+          "feature": 32531,
+          "class": "noun.location",
+          "enrich": 9.0,
+          "delta_act": -11.123828887939453,
+          "grad_score": 0.11736959218978882,
+          "flip": false,
+          "donor_logit": 27.625,
+          "donor_prob": 0.022485332563519478
+        }
+      ]
+    },
+    {
+      "pair": 28,
+      "recipient": "The capital of Cuba is",
+      "donor": "The capital of Kenya is",
+      "donor_token": " Nairobi",
+      "union_size": 77,
+      "base_donor_logit": 16.25,
+      "path": [
+        {
+          "step": 1,
+          "feature": 21556,
+          "class": "FUNC",
+          "enrich": 0.7736113400362618,
+          "delta_act": 45.05219268798828,
+          "grad_score": 2.7124593257904053,
+          "flip": false,
+          "donor_logit": 21.5,
+          "donor_prob": 8.878702647052705e-05
+        },
+        {
+          "step": 2,
+          "feature": 3039,
+          "class": "noun.location",
+          "enrich": 9.0,
+          "delta_act": -22.576154708862305,
+          "grad_score": 0.29692208766937256,
+          "flip": false,
+          "donor_logit": 23.5,
+          "donor_prob": 0.0006517478614114225
+        },
+        {
+          "step": 3,
+          "feature": 2766,
+          "class": "noun.location",
+          "enrich": 6.6000000000000005,
+          "delta_act": -18.94357681274414,
+          "grad_score": 0.3571275472640991,
+          "flip": false,
+          "donor_logit": 25.125,
+          "donor_prob": 0.004485110752284527
+        },
+        {
+          "step": 4,
+          "feature": 3082,
+          "class": "noun.location",
+          "enrich": 14.4,
+          "delta_act": 16.998191833496094,
+          "grad_score": 0.8019629716873169,
+          "flip": false,
+          "donor_logit": 26.0,
+          "donor_prob": 0.008106430992484093
+        },
+        {
+          "step": 5,
+          "feature": 20644,
+          "class": "FUNC",
+          "enrich": 0.7220372507005111,
+          "delta_act": 17.103763580322266,
+          "grad_score": 0.31329917907714844,
+          "flip": false,
+          "donor_logit": 26.375,
+          "donor_prob": 0.011671778745949268
+        },
+        {
+          "step": 6,
+          "feature": 711,
+          "class": "noun.person",
+          "enrich": 4.244019728729962,
+          "delta_act": -11.036483764648438,
+          "grad_score": 0.24115553498268127,
+          "flip": false,
+          "donor_logit": 26.5,
+          "donor_prob": 0.012677093036472797
+        },
+        {
+          "step": 7,
+          "feature": 22296,
+          "class": "FUNC",
+          "enrich": 0.6188890720290093,
+          "delta_act": 8.123045921325684,
+          "grad_score": 0.2574194669723511,
+          "flip": false,
+          "donor_logit": 26.625,
+          "donor_prob": 0.015096759423613548
+        },
+        {
+          "step": 8,
+          "feature": 23291,
+          "class": "noun.location",
+          "enrich": 12.0,
+          "delta_act": 13.608577728271484,
+          "grad_score": 0.15002892911434174,
+          "flip": false,
+          "donor_logit": 27.0,
+          "donor_prob": 0.01926269382238388
+        },
+        {
+          "step": 9,
+          "feature": 22718,
+          "class": "noun.person",
+          "enrich": 6.558939580764489,
+          "delta_act": -15.265820503234863,
+          "grad_score": 0.22812306880950928,
+          "flip": false,
+          "donor_logit": 27.25,
+          "donor_prob": 0.024545807391405106
+        },
+        {
+          "step": 10,
+          "feature": 21157,
+          "class": "FUNC",
+          "enrich": 0.5673149826932586,
+          "delta_act": -27.02613067626953,
+          "grad_score": 0.1284162402153015,
+          "flip": false,
+          "donor_logit": 27.5,
+          "donor_prob": 0.028175197541713715
+        }
+      ]
+    },
+    {
+      "pair": 29,
+      "recipient": "The capital of Kenya is",
+      "donor": "The capital of Pakistan is",
+      "donor_token": " Islamabad",
+      "union_size": 77,
+      "base_donor_logit": 18.125,
+      "path": [
+        {
+          "step": 1,
+          "feature": 15401,
+          "class": "FUNC",
+          "enrich": 0.9283336080435141,
+          "delta_act": 39.561405181884766,
+          "grad_score": 2.263578176498413,
+          "flip": false,
+          "donor_logit": 21.5,
+          "donor_prob": 7.164958515204489e-05
+        },
+        {
+          "step": 2,
+          "feature": 21556,
+          "class": "FUNC",
+          "enrich": 0.7736113400362618,
+          "delta_act": -45.05219268798828,
+          "grad_score": 1.377484679222107,
+          "flip": false,
+          "donor_logit": 26.25,
+          "donor_prob": 0.007270611356943846
+        },
+        {
+          "step": 3,
+          "feature": 3082,
+          "class": "noun.location",
+          "enrich": 14.4,
+          "delta_act": -16.998191833496094,
+          "grad_score": 0.665523111820221,
+          "flip": false,
+          "donor_logit": 27.0,
+          "donor_prob": 0.01849152334034443
+        },
+        {
+          "step": 4,
+          "feature": 27458,
+          "class": "FUNC",
+          "enrich": 0.9799076973792649,
+          "delta_act": 13.930854797363281,
+          "grad_score": 0.6056908369064331,
+          "flip": false,
+          "donor_logit": 27.5,
+          "donor_prob": 0.030845364555716515
+        },
+        {
+          "step": 5,
+          "feature": 19492,
+          "class": "noun.location",
+          "enrich": 11.4,
+          "delta_act": 14.978099822998047,
+          "grad_score": 0.29562264680862427,
+          "flip": false,
+          "donor_logit": 27.75,
+          "donor_prob": 0.04128752276301384
+        },
+        {
+          "step": 6,
+          "feature": 1049,
+          "class": "noun.location",
+          "enrich": 16.200000000000003,
+          "delta_act": 9.382600784301758,
+          "grad_score": 0.22677187621593475,
+          "flip": false,
+          "donor_logit": 27.875,
+          "donor_prob": 0.045513905584812164
+        },
+        {
+          "step": 7,
+          "feature": 22451,
+          "class": "noun.group",
+          "enrich": 8.134818941504179,
+          "delta_act": 6.881918907165527,
+          "grad_score": 0.19871415197849274,
+          "flip": false,
+          "donor_logit": 27.875,
+          "donor_prob": 0.0444030687212944
+        },
+        {
+          "step": 8,
+          "feature": 4263,
+          "class": "FUNC",
+          "enrich": 0.9283336080435141,
+          "delta_act": 13.92227554321289,
+          "grad_score": 0.1402428150177002,
+          "flip": false,
+          "donor_logit": 28.0,
+          "donor_prob": 0.04555569589138031
+        },
+        {
+          "step": 9,
+          "feature": 29066,
+          "class": "FUNC",
+          "enrich": 1.186204054722268,
+          "delta_act": 12.439936637878418,
+          "grad_score": 0.23516741394996643,
+          "flip": false,
+          "donor_logit": 28.0,
+          "donor_prob": 0.04917239770293236
+        },
+        {
+          "step": 10,
+          "feature": 27025,
+          "class": "noun.location",
+          "enrich": 6.6000000000000005,
+          "delta_act": -9.984609603881836,
+          "grad_score": 0.13280239701271057,
+          "flip": false,
+          "donor_logit": 28.125,
+          "donor_prob": 0.05335507169365883
+        }
+      ]
+    },
+    {
+      "pair": 30,
+      "recipient": "The capital of Pakistan is",
+      "donor": "The capital of Indonesia is",
+      "donor_token": " Jakarta",
+      "union_size": 74,
+      "base_donor_logit": 20.75,
+      "path": [
+        {
+          "step": 1,
+          "feature": 17242,
+          "class": "FUNC",
+          "enrich": 0.8767595187077634,
+          "delta_act": 49.03956985473633,
+          "grad_score": 2.776411294937134,
+          "flip": false,
+          "donor_logit": 24.375,
+          "donor_prob": 0.000763437245041132
+        },
+        {
+          "step": 2,
+          "feature": 15401,
+          "class": "FUNC",
+          "enrich": 0.9283336080435141,
+          "delta_act": -39.561405181884766,
+          "grad_score": 1.1090387105941772,
+          "flip": false,
+          "donor_logit": 27.125,
+          "donor_prob": 0.007208432070910931
+        },
+        {
+          "step": 3,
+          "feature": 19492,
+          "class": "noun.location",
+          "enrich": 11.4,
+          "delta_act": -14.978099822998047,
+          "grad_score": 0.3100799322128296,
+          "flip": false,
+          "donor_logit": 28.625,
+          "donor_prob": 0.029038649052381516
+        },
+        {
+          "step": 4,
+          "feature": 5087,
+          "class": "noun.location",
+          "enrich": 7.800000000000001,
+          "delta_act": -12.27002239227295,
+          "grad_score": 0.497929185628891,
+          "flip": false,
+          "donor_logit": 29.375,
+          "donor_prob": 0.054267771542072296
+        },
+        {
+          "step": 5,
+          "feature": 31285,
+          "class": "FUNC",
+          "enrich": 1.0314817867150157,
+          "delta_act": 8.86143970489502,
+          "grad_score": 0.4035486876964569,
+          "flip": false,
+          "donor_logit": 29.875,
+          "donor_prob": 0.08641507476568222
+        },
+        {
+          "step": 6,
+          "feature": 14484,
+          "class": "noun.location",
+          "enrich": 10.200000000000001,
+          "delta_act": 12.70721435546875,
+          "grad_score": 0.32373273372650146,
+          "flip": false,
+          "donor_logit": 30.25,
+          "donor_prob": 0.1237865462899208
+        },
+        {
+          "step": 7,
+          "feature": 29066,
+          "class": "FUNC",
+          "enrich": 1.186204054722268,
+          "delta_act": -19.631511688232422,
+          "grad_score": 0.23898230493068695,
+          "flip": true,
+          "donor_logit": 31.0,
+          "donor_prob": 0.23408468067646027
+        },
+        {
+          "step": 8,
+          "feature": 19345,
+          "class": "FUNC",
+          "enrich": 0.9283336080435141,
+          "delta_act": 18.02058982849121,
+          "grad_score": 0.3057701289653778,
+          "flip": true,
+          "donor_logit": 31.125,
+          "donor_prob": 0.2580753564834595
+        },
+        {
+          "step": 9,
+          "feature": 23468,
+          "class": "noun.substance",
+          "enrich": 12.250570962479609,
+          "delta_act": 10.234469413757324,
+          "grad_score": 0.2553914785385132,
+          "flip": true,
+          "donor_logit": 31.25,
+          "donor_prob": 0.28371062874794006
+        },
+        {
+          "step": 10,
+          "feature": 1049,
+          "class": "noun.location",
+          "enrich": 16.200000000000003,
+          "delta_act": -9.382600784301758,
+          "grad_score": 0.3044437766075134,
+          "flip": true,
+          "donor_logit": 31.25,
+          "donor_prob": 0.28439396619796753
+        }
+      ]
+    },
+    {
+      "pair": 31,
+      "recipient": "The capital of Indonesia is",
+      "donor": "The capital of Malaysia is",
+      "donor_token": " Kuala",
+      "union_size": 75,
+      "base_donor_logit": 24.75,
+      "path": [
+        {
+          "step": 1,
+          "feature": 27546,
+          "class": "FUNC",
+          "enrich": 0.8251854293720126,
+          "delta_act": 20.876266479492188,
+          "grad_score": 1.328582525253296,
+          "flip": false,
+          "donor_logit": 26.375,
+          "donor_prob": 0.0024721724912524223
+        },
+        {
+          "step": 2,
+          "feature": 14025,
+          "class": "FUNC",
+          "enrich": 1.0314817867150157,
+          "delta_act": 15.921205520629883,
+          "grad_score": 0.5100577473640442,
+          "flip": false,
+          "donor_logit": 27.0,
+          "donor_prob": 0.004630108363926411
+        },
+        {
+          "step": 3,
+          "feature": 14484,
+          "class": "noun.location",
+          "enrich": 10.200000000000001,
+          "delta_act": -12.70721435546875,
+          "grad_score": 0.45425328612327576,
+          "flip": false,
+          "donor_logit": 27.5,
+          "donor_prob": 0.008162867277860641
+        },
+        {
+          "step": 4,
+          "feature": 2745,
+          "class": "noun.location",
+          "enrich": 17.4,
+          "delta_act": -15.96766185760498,
+          "grad_score": 0.46516257524490356,
+          "flip": false,
+          "donor_logit": 28.0,
+          "donor_prob": 0.0136695122346282
+        },
+        {
+          "step": 5,
+          "feature": 31745,
+          "class": "noun.location",
+          "enrich": 13.8,
+          "delta_act": 12.545149803161621,
+          "grad_score": 0.39125239849090576,
+          "flip": false,
+          "donor_logit": 28.25,
+          "donor_prob": 0.019379666075110435
+        },
+        {
+          "step": 6,
+          "feature": 14248,
+          "class": "FUNC",
+          "enrich": 0.9283336080435141,
+          "delta_act": -8.992654800415039,
+          "grad_score": 0.30886244773864746,
+          "flip": false,
+          "donor_logit": 28.5,
+          "donor_prob": 0.02533048577606678
+        },
+        {
+          "step": 7,
+          "feature": 323,
+          "class": "noun.location",
+          "enrich": 9.0,
+          "delta_act": -7.632863998413086,
+          "grad_score": 0.2661084830760956,
+          "flip": false,
+          "donor_logit": 28.75,
+          "donor_prob": 0.03428060561418533
+        },
+        {
+          "step": 8,
+          "feature": 21361,
+          "class": "noun.location",
+          "enrich": 12.6,
+          "delta_act": 5.856095314025879,
+          "grad_score": 0.21745014190673828,
+          "flip": false,
+          "donor_logit": 28.875,
+          "donor_prob": 0.03759927302598953
+        },
+        {
+          "step": 9,
+          "feature": 8140,
+          "class": "FUNC",
+          "enrich": 0.5673149826932586,
+          "delta_act": -5.993649482727051,
+          "grad_score": 0.2053431272506714,
+          "flip": false,
+          "donor_logit": 29.0,
+          "donor_prob": 0.04292401298880577
+        },
+        {
+          "step": 10,
+          "feature": 19345,
+          "class": "FUNC",
+          "enrich": 0.9283336080435141,
+          "delta_act": -18.02058982849121,
+          "grad_score": 0.13819822669029236,
+          "flip": false,
+          "donor_logit": 29.125,
+          "donor_prob": 0.049016762524843216
+        }
+      ]
+    },
+    {
+      "pair": 32,
+      "recipient": "The capital of Malaysia is",
+      "donor": "The capital of Philippines is",
+      "donor_token": " Manila",
+      "union_size": 80,
+      "base_donor_logit": 23.0,
+      "path": [
+        {
+          "step": 1,
+          "feature": 4732,
+          "class": "noun.person",
+          "enrich": 4.244019728729962,
+          "delta_act": 15.255340576171875,
+          "grad_score": 0.8377503156661987,
+          "flip": false,
+          "donor_logit": 23.875,
+          "donor_prob": 0.00035901175579056144
+        },
+        {
+          "step": 2,
+          "feature": 27546,
+          "class": "FUNC",
+          "enrich": 0.8251854293720126,
+          "delta_act": -20.876266479492188,
+          "grad_score": 0.5052453875541687,
+          "flip": false,
+          "donor_logit": 24.625,
+          "donor_prob": 0.0006768724997527897
+        },
+        {
+          "step": 3,
+          "feature": 7457,
+          "class": "noun.location",
+          "enrich": 14.4,
+          "delta_act": -8.526674270629883,
+          "grad_score": 0.5889951586723328,
+          "flip": false,
+          "donor_logit": 25.25,
+          "donor_prob": 0.0011338685872033238
+        },
+        {
+          "step": 4,
+          "feature": 14484,
+          "class": "noun.location",
+          "enrich": 10.200000000000001,
+          "delta_act": 12.038862228393555,
+          "grad_score": 0.3216637372970581,
+          "flip": false,
+          "donor_logit": 26.0,
+          "donor_prob": 0.00238016271032393
+        },
+        {
+          "step": 5,
+          "feature": 2766,
+          "class": "noun.location",
+          "enrich": 6.6000000000000005,
+          "delta_act": 8.126361846923828,
+          "grad_score": 0.24960342049598694,
+          "flip": false,
+          "donor_logit": 26.875,
+          "donor_prob": 0.006028218660503626
+        },
+        {
+          "step": 6,
+          "feature": 9532,
+          "class": "noun.location",
+          "enrich": 15.0,
+          "delta_act": 14.881587982177734,
+          "grad_score": 0.5369196534156799,
+          "flip": false,
+          "donor_logit": 27.375,
+          "donor_prob": 0.00815476756542921
+        },
+        {
+          "step": 7,
+          "feature": 17283,
+          "class": "FUNC",
+          "enrich": 0.8767595187077634,
+          "delta_act": 23.488872528076172,
+          "grad_score": 0.42780232429504395,
+          "flip": false,
+          "donor_logit": 27.875,
+          "donor_prob": 0.014132915064692497
+        },
+        {
+          "step": 8,
+          "feature": 31745,
+          "class": "noun.location",
+          "enrich": 13.8,
+          "delta_act": -12.545149803161621,
+          "grad_score": 0.39260515570640564,
+          "flip": false,
+          "donor_logit": 28.125,
+          "donor_prob": 0.017611080780625343
+        },
+        {
+          "step": 9,
+          "feature": 27449,
+          "class": "FUNC",
+          "enrich": 0.7736113400362618,
+          "delta_act": 16.749698638916016,
+          "grad_score": 0.3186512589454651,
+          "flip": false,
+          "donor_logit": 28.375,
+          "donor_prob": 0.02240649238228798
+        },
+        {
+          "step": 10,
+          "feature": 14025,
+          "class": "FUNC",
+          "enrich": 1.0314817867150157,
+          "delta_act": -15.921205520629883,
+          "grad_score": 0.23262836039066315,
+          "flip": false,
+          "donor_logit": 28.625,
+          "donor_prob": 0.030933700501918793
+        }
+      ]
+    },
+    {
+      "pair": 33,
+      "recipient": "The capital of Philippines is",
+      "donor": "The capital of Singapore is",
+      "donor_token": " Singapore",
+      "union_size": 80,
+      "base_donor_logit": 23.5,
+      "path": [
+        {
+          "step": 1,
+          "feature": 27546,
+          "class": "FUNC",
+          "enrich": 0.8251854293720126,
+          "delta_act": 29.86762809753418,
+          "grad_score": 1.7639962434768677,
+          "flip": false,
+          "donor_logit": 25.875,
+          "donor_prob": 0.0009235712932422757
+        },
+        {
+          "step": 2,
+          "feature": 15900,
+          "class": "FUNC",
+          "enrich": 1.1346299653865173,
+          "delta_act": 42.217281341552734,
+          "grad_score": 0.5566126108169556,
+          "flip": false,
+          "donor_logit": 26.5,
+          "donor_prob": 0.0017725183861330152
+        },
+        {
+          "step": 3,
+          "feature": 2766,
+          "class": "noun.location",
+          "enrich": 6.6000000000000005,
+          "delta_act": -8.126361846923828,
+          "grad_score": 0.3607245683670044,
+          "flip": false,
+          "donor_logit": 27.0,
+          "donor_prob": 0.0028062735218554735
+        },
+        {
+          "step": 4,
+          "feature": 14623,
+          "class": "noun.location",
+          "enrich": 7.800000000000001,
+          "delta_act": -15.58426284790039,
+          "grad_score": 0.4256589114665985,
+          "flip": false,
+          "donor_logit": 27.375,
+          "donor_prob": 0.0036908257752656937
+        },
+        {
+          "step": 5,
+          "feature": 14484,
+          "class": "noun.location",
+          "enrich": 10.200000000000001,
+          "delta_act": -12.038862228393555,
+          "grad_score": 0.29757994413375854,
+          "flip": false,
+          "donor_logit": 27.75,
+          "donor_prob": 0.005206037778407335
+        },
+        {
+          "step": 6,
+          "feature": 32618,
+          "class": "FUNC",
+          "enrich": 1.0314817867150157,
+          "delta_act": 5.538462162017822,
+          "grad_score": 0.18385566771030426,
+          "flip": false,
+          "donor_logit": 28.25,
+          "donor_prob": 0.008419577032327652
+        },
+        {
+          "step": 7,
+          "feature": 4732,
+          "class": "noun.person",
+          "enrich": 4.244019728729962,
+          "delta_act": -15.255340576171875,
+          "grad_score": 0.127867192029953,
+          "flip": false,
+          "donor_logit": 28.625,
+          "donor_prob": 0.012080308049917221
+        },
+        {
+          "step": 8,
+          "feature": 23291,
+          "class": "noun.location",
+          "enrich": 12.0,
+          "delta_act": 9.704811096191406,
+          "grad_score": 0.17622213065624237,
+          "flip": false,
+          "donor_logit": 28.875,
+          "donor_prob": 0.015310007147490978
+        },
+        {
+          "step": 9,
+          "feature": 5356,
+          "class": "FUNC",
+          "enrich": 0.8767595187077634,
+          "delta_act": 9.065458297729492,
+          "grad_score": 0.227797269821167,
+          "flip": false,
+          "donor_logit": 29.0,
+          "donor_prob": 0.017139997333288193
+        },
+        {
+          "step": 10,
+          "feature": 18814,
+          "class": "noun.artifact",
+          "enrich": 5.01085409252669,
+          "delta_act": -13.293886184692383,
+          "grad_score": 0.15513211488723755,
+          "flip": false,
+          "donor_logit": 29.125,
+          "donor_prob": 0.018532644957304
+        }
+      ]
+    },
+    {
+      "pair": 34,
+      "recipient": "The capital of Singapore is",
+      "donor": "The capital of Hungary is",
+      "donor_token": " Budapest",
+      "union_size": 78,
+      "base_donor_logit": 16.25,
+      "path": [
+        {
+          "step": 1,
+          "feature": 28428,
+          "class": "FUNC",
+          "enrich": 1.1346299653865173,
+          "delta_act": 43.49393081665039,
+          "grad_score": 2.4020180702209473,
+          "flip": false,
+          "donor_logit": 19.125,
+          "donor_prob": 4.932442607241683e-06
+        },
+        {
+          "step": 2,
+          "feature": 27546,
+          "class": "FUNC",
+          "enrich": 0.8251854293720126,
+          "delta_act": -29.86762809753418,
+          "grad_score": 1.2301161289215088,
+          "flip": false,
+          "donor_logit": 23.5,
+          "donor_prob": 0.00031132923322729766
+        },
+        {
+          "step": 3,
+          "feature": 12588,
+          "class": "noun.location",
+          "enrich": 18.0,
+          "delta_act": 22.744876861572266,
+          "grad_score": 1.0955897569656372,
+          "flip": false,
+          "donor_logit": 26.625,
+          "donor_prob": 0.006281688809394836
+        },
+        {
+          "step": 4,
+          "feature": 1049,
+          "class": "noun.location",
+          "enrich": 16.200000000000003,
+          "delta_act": 13.249860763549805,
+          "grad_score": 0.6168311238288879,
+          "flip": false,
+          "donor_logit": 27.875,
+          "donor_prob": 0.020490633323788643
+        },
+        {
+          "step": 5,
+          "feature": 20520,
+          "class": "noun.location",
+          "enrich": 27.6,
+          "delta_act": 20.791908264160156,
+          "grad_score": 0.3507915437221527,
+          "flip": false,
+          "donor_logit": 28.375,
+          "donor_prob": 0.03257034346461296
+        },
+        {
+          "step": 6,
+          "feature": 17242,
+          "class": "FUNC",
+          "enrich": 0.8767595187077634,
+          "delta_act": -16.792858123779297,
+          "grad_score": 0.2786606252193451,
+          "flip": false,
+          "donor_logit": 28.75,
+          "donor_prob": 0.044598281383514404
+        },
+        {
+          "step": 7,
+          "feature": 23679,
+          "class": "FUNC",
+          "enrich": 0.8251854293720126,
+          "delta_act": -5.618900299072266,
+          "grad_score": 0.14476467669010162,
+          "flip": false,
+          "donor_logit": 29.0,
+          "donor_prob": 0.05587095767259598
+        },
+        {
+          "step": 8,
+          "feature": 5356,
+          "class": "FUNC",
+          "enrich": 0.8767595187077634,
+          "delta_act": -9.065458297729492,
+          "grad_score": 0.2497512549161911,
+          "flip": false,
+          "donor_logit": 29.25,
+          "donor_prob": 0.07004117965698242
+        },
+        {
+          "step": 9,
+          "feature": 21609,
+          "class": "noun.location",
+          "enrich": 16.200000000000003,
+          "delta_act": 16.295738220214844,
+          "grad_score": 0.3390325605869293,
+          "flip": false,
+          "donor_logit": 29.375,
+          "donor_prob": 0.07704876363277435
+        },
+        {
+          "step": 10,
+          "feature": 27797,
+          "class": "FUNC",
+          "enrich": 0.8767595187077634,
+          "delta_act": -10.921390533447266,
+          "grad_score": 0.23289574682712555,
+          "flip": true,
+          "donor_logit": 29.5,
+          "donor_prob": 0.08769680559635162
+        }
+      ]
+    },
+    {
+      "pair": 35,
+      "recipient": "The capital of Hungary is",
+      "donor": "The capital of Czechia is",
+      "donor_token": " Prague",
+      "union_size": 81,
+      "base_donor_logit": 25.0,
+      "path": [
+        {
+          "step": 1,
+          "feature": 28428,
+          "class": "FUNC",
+          "enrich": 1.1346299653865173,
+          "delta_act": -43.49393081665039,
+          "grad_score": 0.489087849855423,
+          "flip": false,
+          "donor_logit": 26.625,
+          "donor_prob": 0.004411882255226374
+        },
+        {
+          "step": 2,
+          "feature": 1809,
+          "class": "FUNC",
+          "enrich": 0.6704631613647603,
+          "delta_act": 17.893024444580078,
+          "grad_score": 0.5345351099967957,
+          "flip": false,
+          "donor_logit": 28.0,
+          "donor_prob": 0.020196964964270592
+        },
+        {
+          "step": 3,
+          "feature": 12588,
+          "class": "noun.location",
+          "enrich": 18.0,
+          "delta_act": -22.744876861572266,
+          "grad_score": 0.9621186256408691,
+          "flip": false,
+          "donor_logit": 28.75,
+          "donor_prob": 0.044597186148166656
+        },
+        {
+          "step": 4,
+          "feature": 22646,
+          "class": "noun.group",
+          "enrich": 6.391643454038997,
+          "delta_act": -17.19739532470703,
+          "grad_score": 0.16686922311782837,
+          "flip": false,
+          "donor_logit": 28.875,
+          "donor_prob": 0.05052163079380989
+        },
+        {
+          "step": 5,
+          "feature": 29772,
+          "class": "noun.person",
+          "enrich": 3.4723797780517875,
+          "delta_act": -8.432729721069336,
+          "grad_score": 0.18699288368225098,
+          "flip": false,
+          "donor_logit": 29.0,
+          "donor_prob": 0.05418466404080391
+        },
+        {
+          "step": 6,
+          "feature": 5839,
+          "class": "FUNC",
+          "enrich": 0.9283336080435141,
+          "delta_act": 9.85962963104248,
+          "grad_score": 0.13739249110221863,
+          "flip": false,
+          "donor_logit": 29.0,
+          "donor_prob": 0.05335259065032005
+        },
+        {
+          "step": 7,
+          "feature": 13464,
+          "class": "noun.person",
+          "enrich": 8.873859432799014,
+          "delta_act": -9.240406036376953,
+          "grad_score": 0.1071864441037178,
+          "flip": false,
+          "donor_logit": 29.125,
+          "donor_prob": 0.05900745093822479
+        },
+        {
+          "step": 8,
+          "feature": 22451,
+          "class": "noun.group",
+          "enrich": 8.134818941504179,
+          "delta_act": 6.935101509094238,
+          "grad_score": 0.09458047151565552,
+          "flip": false,
+          "donor_logit": 29.125,
+          "donor_prob": 0.05370457470417023
+        },
+        {
+          "step": 9,
+          "feature": 8854,
+          "class": "FUNC",
+          "enrich": 1.1346299653865173,
+          "delta_act": 7.7126617431640625,
+          "grad_score": 0.051510874181985855,
+          "flip": false,
+          "donor_logit": 29.25,
+          "donor_prob": 0.059936076402664185
+        },
+        {
+          "step": 10,
+          "feature": 10956,
+          "class": "noun.location",
+          "enrich": 17.4,
+          "delta_act": -8.715707778930664,
+          "grad_score": 0.057373080402612686,
+          "flip": false,
+          "donor_logit": 29.25,
+          "donor_prob": 0.05873919278383255
+        }
+      ]
+    },
+    {
+      "pair": 36,
+      "recipient": "The capital of Czechia is",
+      "donor": "The capital of Romania is",
+      "donor_token": " Buch",
+      "union_size": 83,
+      "base_donor_logit": 19.625,
+      "path": [
+        {
+          "step": 1,
+          "feature": 17312,
+          "class": "FUNC",
+          "enrich": 0.9283336080435141,
+          "delta_act": 35.91603469848633,
+          "grad_score": 0.3680272102355957,
+          "flip": false,
+          "donor_logit": 20.5,
+          "donor_prob": 6.394007505150512e-05
+        },
+        {
+          "step": 2,
+          "feature": 31745,
+          "class": "noun.location",
+          "enrich": 13.8,
+          "delta_act": 17.28746795654297,
+          "grad_score": 0.07851574569940567,
+          "flip": false,
+          "donor_logit": 20.875,
+          "donor_prob": 9.407805191585794e-05
+        },
+        {
+          "step": 3,
+          "feature": 12588,
+          "class": "noun.location",
+          "enrich": 18.0,
+          "delta_act": 16.29427719116211,
+          "grad_score": 0.08487691730260849,
+          "flip": false,
+          "donor_logit": 21.125,
+          "donor_prob": 0.00011596606782404706
+        },
+        {
+          "step": 4,
+          "feature": 1809,
+          "class": "FUNC",
+          "enrich": 0.6704631613647603,
+          "delta_act": -17.893024444580078,
+          "grad_score": 0.08548574894666672,
+          "flip": false,
+          "donor_logit": 21.375,
+          "donor_prob": 0.00015302564133889973
+        },
+        {
+          "step": 5,
+          "feature": 15573,
+          "class": "FUNC",
+          "enrich": 0.9283336080435141,
+          "delta_act": 17.1335506439209,
+          "grad_score": 0.047008857131004333,
+          "flip": false,
+          "donor_logit": 21.625,
+          "donor_prob": 0.00017499018576927483
+        },
+        {
+          "step": 6,
+          "feature": 12847,
+          "class": "noun.artifact",
+          "enrich": 3.8973309608540925,
+          "delta_act": -10.08053207397461,
+          "grad_score": 0.04060180112719536,
+          "flip": false,
+          "donor_logit": 21.75,
+          "donor_prob": 0.00019205358694307506
+        },
+        {
+          "step": 7,
+          "feature": 1049,
+          "class": "noun.location",
+          "enrich": 16.200000000000003,
+          "delta_act": -8.84808349609375,
+          "grad_score": 0.08175979554653168,
+          "flip": false,
+          "donor_logit": 21.75,
+          "donor_prob": 0.00019365415209904313
+        },
+        {
+          "step": 8,
+          "feature": 14952,
+          "class": "FUNC",
+          "enrich": 1.3409263227295205,
+          "delta_act": -7.135895252227783,
+          "grad_score": 0.04409173130989075,
+          "flip": false,
+          "donor_logit": 21.875,
+          "donor_prob": 0.0002069992187898606
+        },
+        {
+          "step": 9,
+          "feature": 17917,
+          "class": "noun.location",
+          "enrich": 6.0,
+          "delta_act": -6.820189952850342,
+          "grad_score": 0.04368169605731964,
+          "flip": false,
+          "donor_logit": 21.875,
+          "donor_prob": 0.00019720096315722913
+        },
+        {
+          "step": 10,
+          "feature": 30663,
+          "class": "FUNC",
+          "enrich": 1.4440745014010221,
+          "delta_act": -7.676822185516357,
+          "grad_score": 0.03441368415951729,
+          "flip": false,
+          "donor_logit": 21.875,
+          "donor_prob": 0.00019939379126299173
+        }
+      ]
+    },
+    {
+      "pair": 37,
+      "recipient": "The capital of Romania is",
+      "donor": "The capital of Bulgaria is",
+      "donor_token": " Sofia",
+      "union_size": 71,
+      "base_donor_logit": 22.125,
+      "path": [
+        {
+          "step": 1,
+          "feature": 31745,
+          "class": "noun.location",
+          "enrich": 13.8,
+          "delta_act": -17.28746795654297,
+          "grad_score": 0.8890624642372131,
+          "flip": false,
+          "donor_logit": 23.125,
+          "donor_prob": 0.0006581906927749515
+        },
+        {
+          "step": 2,
+          "feature": 3193,
+          "class": "noun.person",
+          "enrich": 6.1731196054254,
+          "delta_act": 20.413780212402344,
+          "grad_score": 0.6452722549438477,
+          "flip": false,
+          "donor_logit": 24.0,
+          "donor_prob": 0.0015956913121044636
+        },
+        {
+          "step": 3,
+          "feature": 32531,
+          "class": "noun.location",
+          "enrich": 9.0,
+          "delta_act": 23.25528907775879,
+          "grad_score": 0.7012394070625305,
+          "flip": false,
+          "donor_logit": 24.75,
+          "donor_prob": 0.0038032096344977617
+        },
+        {
+          "step": 4,
+          "feature": 8180,
+          "class": "FUNC",
+          "enrich": 0.6704631613647603,
+          "delta_act": 12.425589561462402,
+          "grad_score": 0.5176762938499451,
+          "flip": false,
+          "donor_logit": 25.5,
+          "donor_prob": 0.006341120693832636
+        },
+        {
+          "step": 5,
+          "feature": 17312,
+          "class": "FUNC",
+          "enrich": 0.9283336080435141,
+          "delta_act": -15.270484924316406,
+          "grad_score": 0.12465882301330566,
+          "flip": false,
+          "donor_logit": 26.25,
+          "donor_prob": 0.008846119977533817
+        },
+        {
+          "step": 6,
+          "feature": 2833,
+          "class": "noun.group",
+          "enrich": 6.391643454038997,
+          "delta_act": 12.173039436340332,
+          "grad_score": 0.22900331020355225,
+          "flip": false,
+          "donor_logit": 26.5,
+          "donor_prob": 0.012238101102411747
+        },
+        {
+          "step": 7,
+          "feature": 22642,
+          "class": "FUNC",
+          "enrich": 0.8767595187077634,
+          "delta_act": -11.120784759521484,
+          "grad_score": 0.1181342601776123,
+          "flip": false,
+          "donor_logit": 26.75,
+          "donor_prob": 0.015525924041867256
+        },
+        {
+          "step": 8,
+          "feature": 5841,
+          "class": "noun.person",
+          "enrich": 4.244019728729962,
+          "delta_act": 5.9546403884887695,
+          "grad_score": 0.0809950977563858,
+          "flip": false,
+          "donor_logit": 27.0,
+          "donor_prob": 0.01803765818476677
+        },
+        {
+          "step": 9,
+          "feature": 18814,
+          "class": "noun.artifact",
+          "enrich": 5.01085409252669,
+          "delta_act": -5.203462600708008,
+          "grad_score": 0.0793759822845459,
+          "flip": false,
+          "donor_logit": 27.125,
+          "donor_prob": 0.0198653694242239
+        },
+        {
+          "step": 10,
+          "feature": 23468,
+          "class": "noun.substance",
+          "enrich": 12.250570962479609,
+          "delta_act": 11.66625690460205,
+          "grad_score": 0.07082045823335648,
+          "flip": false,
+          "donor_logit": 27.25,
+          "donor_prob": 0.022127952426671982
+        }
+      ]
+    },
+    {
+      "pair": 38,
+      "recipient": "The capital of Bulgaria is",
+      "donor": "The capital of Croatia is",
+      "donor_token": " Zag",
+      "union_size": 69,
+      "base_donor_logit": 21.0,
+      "path": [
+        {
+          "step": 1,
+          "feature": 32531,
+          "class": "noun.location",
+          "enrich": 9.0,
+          "delta_act": -23.25528907775879,
+          "grad_score": 1.6036101579666138,
+          "flip": false,
+          "donor_logit": 22.75,
+          "donor_prob": 0.0002650361566338688
+        },
+        {
+          "step": 2,
+          "feature": 17917,
+          "class": "noun.location",
+          "enrich": 6.0,
+          "delta_act": 34.262882232666016,
+          "grad_score": 0.7463218569755554,
+          "flip": false,
+          "donor_logit": 24.625,
+          "donor_prob": 0.0030119516886770725
+        },
+        {
+          "step": 3,
+          "feature": 3830,
+          "class": "FUNC",
+          "enrich": 0.7736113400362618,
+          "delta_act": 27.383045196533203,
+          "grad_score": 0.9541805982589722,
+          "flip": false,
+          "donor_logit": 25.625,
+          "donor_prob": 0.008777153678238392
+        },
+        {
+          "step": 4,
+          "feature": 22429,
+          "class": "noun.person",
+          "enrich": 6.1731196054254,
+          "delta_act": -21.209640502929688,
+          "grad_score": 0.611077070236206,
+          "flip": false,
+          "donor_logit": 26.625,
+          "donor_prob": 0.021249668672680855
+        },
+        {
+          "step": 5,
+          "feature": 17312,
+          "class": "FUNC",
+          "enrich": 0.9283336080435141,
+          "delta_act": -20.645549774169922,
+          "grad_score": 0.32885101437568665,
+          "flip": false,
+          "donor_logit": 27.5,
+          "donor_prob": 0.05661864951252937
+        },
+        {
+          "step": 6,
+          "feature": 3193,
+          "class": "noun.person",
+          "enrich": 6.1731196054254,
+          "delta_act": -20.413780212402344,
+          "grad_score": 0.4441170394420624,
+          "flip": true,
+          "donor_logit": 28.375,
+          "donor_prob": 0.12279665470123291
+        },
+        {
+          "step": 7,
+          "feature": 1809,
+          "class": "FUNC",
+          "enrich": 0.6704631613647603,
+          "delta_act": 12.493404388427734,
+          "grad_score": 0.48257872462272644,
+          "flip": true,
+          "donor_logit": 29.125,
+          "donor_prob": 0.197875514626503
+        },
+        {
+          "step": 8,
+          "feature": 2833,
+          "class": "noun.group",
+          "enrich": 6.391643454038997,
+          "delta_act": -12.173039436340332,
+          "grad_score": 0.7015482187271118,
+          "flip": true,
+          "donor_logit": 29.5,
+          "donor_prob": 0.25524261593818665
+        },
+        {
+          "step": 9,
+          "feature": 10617,
+          "class": "FUNC",
+          "enrich": 0.8767595187077634,
+          "delta_act": -17.96185874938965,
+          "grad_score": 0.3940734565258026,
+          "flip": true,
+          "donor_logit": 29.625,
+          "donor_prob": 0.2688199281692505
+        },
+        {
+          "step": 10,
+          "feature": 18507,
+          "class": "FUNC",
+          "enrich": 1.9598153947585297,
+          "delta_act": 5.532207489013672,
+          "grad_score": 0.26364845037460327,
+          "flip": true,
+          "donor_logit": 29.75,
+          "donor_prob": 0.2781732380390167
+        }
+      ]
+    },
+    {
+      "pair": 39,
+      "recipient": "The capital of Croatia is",
+      "donor": "The capital of Iceland is",
+      "donor_token": " Rey",
+      "union_size": 75,
+      "base_donor_logit": 18.25,
+      "path": [
+        {
+          "step": 1,
+          "feature": 17917,
+          "class": "noun.location",
+          "enrich": 6.0,
+          "delta_act": -41.404541015625,
+          "grad_score": 1.1818974018096924,
+          "flip": false,
+          "donor_logit": 23.25,
+          "donor_prob": 0.0005943435244262218
+        },
+        {
+          "step": 2,
+          "feature": 1700,
+          "class": "noun.location",
+          "enrich": 13.200000000000001,
+          "delta_act": 26.42348861694336,
+          "grad_score": 0.853969931602478,
+          "flip": false,
+          "donor_logit": 24.75,
+          "donor_prob": 0.002290463075041771
+        },
+        {
+          "step": 3,
+          "feature": 14248,
+          "class": "FUNC",
+          "enrich": 0.9283336080435141,
+          "delta_act": 24.646751403808594,
+          "grad_score": 0.24030901491641998,
+          "flip": false,
+          "donor_logit": 26.0,
+          "donor_prob": 0.010254140943288803
+        },
+        {
+          "step": 4,
+          "feature": 32692,
+          "class": "FUNC",
+          "enrich": 0.9799076973792649,
+          "delta_act": 16.96202850341797,
+          "grad_score": 0.5134521722793579,
+          "flip": false,
+          "donor_logit": 26.625,
+          "donor_prob": 0.01868402399122715
+        },
+        {
+          "step": 5,
+          "feature": 17257,
+          "class": "noun.location",
+          "enrich": 17.4,
+          "delta_act": 8.746438980102539,
+          "grad_score": 0.18369580805301666,
+          "flip": false,
+          "donor_logit": 27.0,
+          "donor_prob": 0.03160811960697174
+        },
+        {
+          "step": 6,
+          "feature": 29772,
+          "class": "noun.person",
+          "enrich": 3.4723797780517875,
+          "delta_act": -7.2476115226745605,
+          "grad_score": 0.35179412364959717,
+          "flip": false,
+          "donor_logit": 27.375,
+          "donor_prob": 0.03670132905244827
+        },
+        {
+          "step": 7,
+          "feature": 32030,
+          "class": "noun.person",
+          "enrich": 6.944759556103575,
+          "delta_act": -13.857941627502441,
+          "grad_score": 0.20569433271884918,
+          "flip": false,
+          "donor_logit": 27.625,
+          "donor_prob": 0.04539419710636139
+        },
+        {
+          "step": 8,
+          "feature": 3485,
+          "class": "noun.quantity",
+          "enrich": 8.8003125,
+          "delta_act": -7.952001571655273,
+          "grad_score": 0.14865054190158844,
+          "flip": false,
+          "donor_logit": 27.75,
+          "donor_prob": 0.04946892336010933
+        },
+        {
+          "step": 9,
+          "feature": 564,
+          "class": "noun.location",
+          "enrich": 12.0,
+          "delta_act": -8.257247924804688,
+          "grad_score": 0.24827492237091064,
+          "flip": false,
+          "donor_logit": 27.875,
+          "donor_prob": 0.050510603934526443
+        },
+        {
+          "step": 10,
+          "feature": 21609,
+          "class": "noun.location",
+          "enrich": 16.200000000000003,
+          "delta_act": 6.409547805786133,
+          "grad_score": 0.2111944556236267,
+          "flip": false,
+          "donor_logit": 28.0,
+          "donor_prob": 0.05030388757586479
+        }
+      ]
+    },
+    {
+      "pair": 40,
+      "recipient": "The capital of Iceland is",
+      "donor": "The capital of Iran is",
+      "donor_token": " Tehran",
+      "union_size": 77,
+      "base_donor_logit": 15.125,
+      "path": [
+        {
+          "step": 1,
+          "feature": 21283,
+          "class": "noun.location",
+          "enrich": 9.0,
+          "delta_act": 37.90232849121094,
+          "grad_score": 2.2390072345733643,
+          "flip": false,
+          "donor_logit": 17.5,
+          "donor_prob": 8.551971859560581e-07
+        },
+        {
+          "step": 2,
+          "feature": 26605,
+          "class": "FUNC",
+          "enrich": 0.9283336080435141,
+          "delta_act": 31.038549423217773,
+          "grad_score": 1.4302006959915161,
+          "flip": false,
+          "donor_logit": 21.75,
+          "donor_prob": 4.1176459490088746e-05
+        },
+        {
+          "step": 3,
+          "feature": 1700,
+          "class": "noun.location",
+          "enrich": 13.200000000000001,
+          "delta_act": -26.42348861694336,
+          "grad_score": 1.333518147468567,
+          "flip": false,
+          "donor_logit": 25.625,
+          "donor_prob": 0.0017823881935328245
+        },
+        {
+          "step": 4,
+          "feature": 27342,
+          "class": "FUNC",
+          "enrich": 0.7736113400362618,
+          "delta_act": 11.10810661315918,
+          "grad_score": 0.43089383840560913,
+          "flip": false,
+          "donor_logit": 27.5,
+          "donor_prob": 0.011515406891703606
+        },
+        {
+          "step": 5,
+          "feature": 32692,
+          "class": "FUNC",
+          "enrich": 0.9799076973792649,
+          "delta_act": -16.96202850341797,
+          "grad_score": 0.3164048492908478,
+          "flip": false,
+          "donor_logit": 28.125,
+          "donor_prob": 0.020676475018262863
+        },
+        {
+          "step": 6,
+          "feature": 17865,
+          "class": "noun.person",
+          "enrich": 3.8581997533908754,
+          "delta_act": -14.008398056030273,
+          "grad_score": 0.3578021824359894,
+          "flip": false,
+          "donor_logit": 28.625,
+          "donor_prob": 0.03352655470371246
+        },
+        {
+          "step": 7,
+          "feature": 14248,
+          "class": "FUNC",
+          "enrich": 0.9283336080435141,
+          "delta_act": -24.646751403808594,
+          "grad_score": 0.2222420573234558,
+          "flip": false,
+          "donor_logit": 29.125,
+          "donor_prob": 0.05814334377646446
+        },
+        {
+          "step": 8,
+          "feature": 8140,
+          "class": "FUNC",
+          "enrich": 0.5673149826932586,
+          "delta_act": -8.457514762878418,
+          "grad_score": 0.18771128356456757,
+          "flip": false,
+          "donor_logit": 29.5,
+          "donor_prob": 0.08168809860944748
+        },
+        {
+          "step": 9,
+          "feature": 13769,
+          "class": "noun.quantity",
+          "enrich": 25.423125000000002,
+          "delta_act": 23.22681427001953,
+          "grad_score": 0.42988038063049316,
+          "flip": true,
+          "donor_logit": 29.625,
+          "donor_prob": 0.09557950496673584
+        },
+        {
+          "step": 10,
+          "feature": 21157,
+          "class": "FUNC",
+          "enrich": 0.5673149826932586,
+          "delta_act": 12.024391174316406,
+          "grad_score": 0.2364116907119751,
+          "flip": true,
+          "donor_logit": 29.875,
+          "donor_prob": 0.12377096712589264
+        }
+      ]
+    },
+    {
+      "pair": 41,
+      "recipient": "The capital of Iran is",
+      "donor": "The capital of Iraq is",
+      "donor_token": " Baghdad",
+      "union_size": 70,
+      "base_donor_logit": 25.875,
+      "path": [
+        {
+          "step": 1,
+          "feature": 2745,
+          "class": "noun.location",
+          "enrich": 17.4,
+          "delta_act": 26.981727600097656,
+          "grad_score": 0.8927407264709473,
+          "flip": false,
+          "donor_logit": 26.875,
+          "donor_prob": 0.00412365747615695
+        },
+        {
+          "step": 2,
+          "feature": 21283,
+          "class": "noun.location",
+          "enrich": 9.0,
+          "delta_act": -37.90232849121094,
+          "grad_score": 0.882448673248291,
+          "flip": false,
+          "donor_logit": 28.25,
+          "donor_prob": 0.016277462244033813
+        },
+        {
+          "step": 3,
+          "feature": 26605,
+          "class": "FUNC",
+          "enrich": 0.9283336080435141,
+          "delta_act": -24.310108184814453,
+          "grad_score": 0.5855163931846619,
+          "flip": false,
+          "donor_logit": 29.0,
+          "donor_prob": 0.03553219884634018
+        },
+        {
+          "step": 4,
+          "feature": 13223,
+          "class": "FUNC",
+          "enrich": 0.9283336080435141,
+          "delta_act": 30.97640037536621,
+          "grad_score": 0.40055471658706665,
+          "flip": false,
+          "donor_logit": 29.5,
+          "donor_prob": 0.05200141295790672
+        },
+        {
+          "step": 5,
+          "feature": 9255,
+          "class": "FUNC",
+          "enrich": 0.9283336080435141,
+          "delta_act": 22.139554977416992,
+          "grad_score": 0.3595772683620453,
+          "flip": false,
+          "donor_logit": 29.875,
+          "donor_prob": 0.07921339571475983
+        },
+        {
+          "step": 6,
+          "feature": 8685,
+          "class": "FUNC",
+          "enrich": 0.7220372507005111,
+          "delta_act": -21.163318634033203,
+          "grad_score": 0.2013675421476364,
+          "flip": false,
+          "donor_logit": 30.125,
+          "donor_prob": 0.09763437509536743
+        },
+        {
+          "step": 7,
+          "feature": 27342,
+          "class": "FUNC",
+          "enrich": 0.7736113400362618,
+          "delta_act": 16.584482192993164,
+          "grad_score": 0.4834938943386078,
+          "flip": true,
+          "donor_logit": 30.25,
+          "donor_prob": 0.1185360997915268
+        },
+        {
+          "step": 8,
+          "feature": 21157,
+          "class": "FUNC",
+          "enrich": 0.5673149826932586,
+          "delta_act": -12.024391174316406,
+          "grad_score": 0.112276092171669,
+          "flip": true,
+          "donor_logit": 30.375,
+          "donor_prob": 0.12931527197360992
+        },
+        {
+          "step": 9,
+          "feature": 3082,
+          "class": "noun.location",
+          "enrich": 14.4,
+          "delta_act": 18.181758880615234,
+          "grad_score": 0.29751890897750854,
+          "flip": true,
+          "donor_logit": 30.375,
+          "donor_prob": 0.12843957543373108
+        },
+        {
+          "step": 10,
+          "feature": 9478,
+          "class": "FUNC",
+          "enrich": 0.9283336080435141,
+          "delta_act": 6.632331848144531,
+          "grad_score": 0.15750065445899963,
+          "flip": true,
+          "donor_logit": 30.375,
+          "donor_prob": 0.13757960498332977
+        }
+      ]
+    },
+    {
+      "pair": 42,
+      "recipient": "The capital of Iraq is",
+      "donor": "The capital of Lebanon is",
+      "donor_token": " Beirut",
+      "union_size": 72,
+      "base_donor_logit": 23.125,
+      "path": [
+        {
+          "step": 1,
+          "feature": 2745,
+          "class": "noun.location",
+          "enrich": 17.4,
+          "delta_act": -26.981727600097656,
+          "grad_score": 1.2560075521469116,
+          "flip": false,
+          "donor_logit": 24.625,
+          "donor_prob": 0.00056527677224949
+        },
+        {
+          "step": 2,
+          "feature": 3082,
+          "class": "noun.location",
+          "enrich": 14.4,
+          "delta_act": -18.181758880615234,
+          "grad_score": 0.24403497576713562,
+          "flip": false,
+          "donor_logit": 25.5,
+          "donor_prob": 0.001290131825953722
+        },
+        {
+          "step": 3,
+          "feature": 30544,
+          "class": "noun.person",
+          "enrich": 4.62983970406905,
+          "delta_act": 16.802541732788086,
+          "grad_score": 0.5788463354110718,
+          "flip": false,
+          "donor_logit": 26.25,
+          "donor_prob": 0.0032224091701209545
+        },
+        {
+          "step": 4,
+          "feature": 6691,
+          "class": "noun.location",
+          "enrich": 12.0,
+          "delta_act": 21.55373764038086,
+          "grad_score": 0.3634244203567505,
+          "flip": false,
+          "donor_logit": 26.875,
+          "donor_prob": 0.007214616052806377
+        },
+        {
+          "step": 5,
+          "feature": 8180,
+          "class": "FUNC",
+          "enrich": 0.6704631613647603,
+          "delta_act": 9.811446189880371,
+          "grad_score": 0.246453195810318,
+          "flip": false,
+          "donor_logit": 27.125,
+          "donor_prob": 0.010018065571784973
+        },
+        {
+          "step": 6,
+          "feature": 32650,
+          "class": "noun.person",
+          "enrich": 5.4014796547472255,
+          "delta_act": 9.75607967376709,
+          "grad_score": 0.130782350897789,
+          "flip": false,
+          "donor_logit": 27.375,
+          "donor_prob": 0.01293274573981762
+        },
+        {
+          "step": 7,
+          "feature": 12588,
+          "class": "noun.location",
+          "enrich": 18.0,
+          "delta_act": 13.510040283203125,
+          "grad_score": 0.2766486704349518,
+          "flip": false,
+          "donor_logit": 27.5,
+          "donor_prob": 0.01570049673318863
+        },
+        {
+          "step": 8,
+          "feature": 12503,
+          "class": "FUNC",
+          "enrich": 0.4125927146860063,
+          "delta_act": 10.840865135192871,
+          "grad_score": 0.12841062247753143,
+          "flip": false,
+          "donor_logit": 27.625,
+          "donor_prob": 0.01723829098045826
+        },
+        {
+          "step": 9,
+          "feature": 1359,
+          "class": "FUNC",
+          "enrich": 0.9283336080435141,
+          "delta_act": -9.22004508972168,
+          "grad_score": 0.11041738092899323,
+          "flip": false,
+          "donor_logit": 27.75,
+          "donor_prob": 0.0203928854316473
+        },
+        {
+          "step": 10,
+          "feature": 10566,
+          "class": "noun.state",
+          "enrich": 13.672941176470589,
+          "delta_act": 18.121034622192383,
+          "grad_score": 0.10332272201776505,
+          "flip": false,
+          "donor_logit": 27.875,
+          "donor_prob": 0.024459699168801308
+        }
+      ]
+    },
+    {
+      "pair": 43,
+      "recipient": "The capital of Lebanon is",
+      "donor": "The capital of Syria is",
+      "donor_token": " Damascus",
+      "union_size": 72,
+      "base_donor_logit": 25.875,
+      "path": [
+        {
+          "step": 1,
+          "feature": 23679,
+          "class": "FUNC",
+          "enrich": 0.8251854293720126,
+          "delta_act": -12.55096435546875,
+          "grad_score": 0.9507954120635986,
+          "flip": false,
+          "donor_logit": 26.75,
+          "donor_prob": 0.007999335415661335
+        },
+        {
+          "step": 2,
+          "feature": 25563,
+          "class": "noun.location",
+          "enrich": 23.400000000000002,
+          "delta_act": -15.264476776123047,
+          "grad_score": 0.8153520822525024,
+          "flip": false,
+          "donor_logit": 27.25,
+          "donor_prob": 0.012635555118322372
+        },
+        {
+          "step": 3,
+          "feature": 21983,
+          "class": "noun.location",
+          "enrich": 6.6000000000000005,
+          "delta_act": -5.532318115234375,
+          "grad_score": 0.4207627773284912,
+          "flip": false,
+          "donor_logit": 27.625,
+          "donor_prob": 0.0167753417044878
+        },
+        {
+          "step": 4,
+          "feature": 6691,
+          "class": "noun.location",
+          "enrich": 12.0,
+          "delta_act": -14.474898338317871,
+          "grad_score": 0.4437968134880066,
+          "flip": false,
+          "donor_logit": 27.875,
+          "donor_prob": 0.02057245746254921
+        },
+        {
+          "step": 5,
+          "feature": 30303,
+          "class": "noun.person",
+          "enrich": 5.015659679408138,
+          "delta_act": 14.647096633911133,
+          "grad_score": 0.35091111063957214,
+          "flip": false,
+          "donor_logit": 28.125,
+          "donor_prob": 0.027939260005950928
+        },
+        {
+          "step": 6,
+          "feature": 9255,
+          "class": "FUNC",
+          "enrich": 0.9283336080435141,
+          "delta_act": 23.285310745239258,
+          "grad_score": 0.26126453280448914,
+          "flip": false,
+          "donor_logit": 28.5,
+          "donor_prob": 0.043163787573575974
+        },
+        {
+          "step": 7,
+          "feature": 26850,
+          "class": "noun.person",
+          "enrich": 8.102219482120837,
+          "delta_act": 14.166468620300293,
+          "grad_score": 0.22859269380569458,
+          "flip": false,
+          "donor_logit": 28.75,
+          "donor_prob": 0.05667329952120781
+        },
+        {
+          "step": 8,
+          "feature": 28990,
+          "class": "noun.person",
+          "enrich": 6.558939580764489,
+          "delta_act": -17.66562271118164,
+          "grad_score": 0.23094117641448975,
+          "flip": false,
+          "donor_logit": 28.875,
+          "donor_prob": 0.05806557834148407
+        },
+        {
+          "step": 9,
+          "feature": 27342,
+          "class": "FUNC",
+          "enrich": 0.7736113400362618,
+          "delta_act": 5.945178985595703,
+          "grad_score": 0.3903558850288391,
+          "flip": false,
+          "donor_logit": 29.0,
+          "donor_prob": 0.06954829394817352
+        },
+        {
+          "step": 10,
+          "feature": 18056,
+          "class": "FUNC",
+          "enrich": 0.9283336080435141,
+          "delta_act": 4.841062545776367,
+          "grad_score": 0.26046237349510193,
+          "flip": false,
+          "donor_logit": 29.125,
+          "donor_prob": 0.0770450308918953
+        }
+      ]
+    },
+    {
+      "pair": 44,
+      "recipient": "The capital of Syria is",
+      "donor": "The capital of Afghanistan is",
+      "donor_token": " Kabul",
+      "union_size": 74,
+      "base_donor_logit": 20.0,
+      "path": [
+        {
+          "step": 1,
+          "feature": 23762,
+          "class": "noun.location",
+          "enrich": 9.6,
+          "delta_act": 25.318958282470703,
+          "grad_score": 1.5100921392440796,
+          "flip": false,
+          "donor_logit": 22.0,
+          "donor_prob": 4.8169222282012925e-05
+        },
+        {
+          "step": 2,
+          "feature": 6691,
+          "class": "noun.location",
+          "enrich": 12.0,
+          "delta_act": -15.802872657775879,
+          "grad_score": 1.5691580772399902,
+          "flip": false,
+          "donor_logit": 23.5,
+          "donor_prob": 0.00020155473612248898
+        },
+        {
+          "step": 3,
+          "feature": 15401,
+          "class": "FUNC",
+          "enrich": 0.9283336080435141,
+          "delta_act": 23.978328704833984,
+          "grad_score": 1.2403512001037598,
+          "flip": false,
+          "donor_logit": 24.625,
+          "donor_prob": 0.0007566289859823883
+        },
+        {
+          "step": 4,
+          "feature": 12588,
+          "class": "noun.location",
+          "enrich": 18.0,
+          "delta_act": -17.131681442260742,
+          "grad_score": 0.8744562268257141,
+          "flip": false,
+          "donor_logit": 25.625,
+          "donor_prob": 0.0023957863450050354
+        },
+        {
+          "step": 5,
+          "feature": 19492,
+          "class": "noun.location",
+          "enrich": 11.4,
+          "delta_act": 10.239936828613281,
+          "grad_score": 0.38496091961860657,
+          "flip": false,
+          "donor_logit": 26.25,
+          "donor_prob": 0.004825652111321688
+        },
+        {
+          "step": 6,
+          "feature": 30303,
+          "class": "noun.person",
+          "enrich": 5.015659679408138,
+          "delta_act": -14.647096633911133,
+          "grad_score": 0.4716303050518036,
+          "flip": false,
+          "donor_logit": 26.75,
+          "donor_prob": 0.007612103596329689
+        },
+        {
+          "step": 7,
+          "feature": 1700,
+          "class": "noun.location",
+          "enrich": 13.200000000000001,
+          "delta_act": 10.134639739990234,
+          "grad_score": 0.1415315419435501,
+          "flip": false,
+          "donor_logit": 27.125,
+          "donor_prob": 0.0126124806702137
+        },
+        {
+          "step": 8,
+          "feature": 21283,
+          "class": "noun.location",
+          "enrich": 9.0,
+          "delta_act": 15.766884803771973,
+          "grad_score": 0.49845215678215027,
+          "flip": false,
+          "donor_logit": 27.375,
+          "donor_prob": 0.015605059452354908
+        },
+        {
+          "step": 9,
+          "feature": 31745,
+          "class": "noun.location",
+          "enrich": 13.8,
+          "delta_act": -7.878874778747559,
+          "grad_score": 0.1367761641740799,
+          "flip": false,
+          "donor_logit": 27.625,
+          "donor_prob": 0.01984436996281147
+        },
+        {
+          "step": 10,
+          "feature": 32563,
+          "class": "noun.person",
+          "enrich": 6.558939580764489,
+          "delta_act": 14.325201034545898,
+          "grad_score": 0.09441757202148438,
+          "flip": false,
+          "donor_logit": 27.875,
+          "donor_prob": 0.02482210099697113
+        }
+      ]
+    },
+    {
+      "pair": 45,
+      "recipient": "The capital of Afghanistan is",
+      "donor": "The capital of Nepal is",
+      "donor_token": " Kath",
+      "union_size": 76,
+      "base_donor_logit": 23.5,
+      "path": [
+        {
+          "step": 1,
+          "feature": 19492,
+          "class": "noun.location",
+          "enrich": 11.4,
+          "delta_act": 14.576126098632812,
+          "grad_score": 1.0991027355194092,
+          "flip": false,
+          "donor_logit": 24.5,
+          "donor_prob": 0.0012917211279273033
+        },
+        {
+          "step": 2,
+          "feature": 15401,
+          "class": "FUNC",
+          "enrich": 0.9283336080435141,
+          "delta_act": -23.978328704833984,
+          "grad_score": 0.9957752227783203,
+          "flip": false,
+          "donor_logit": 26.375,
+          "donor_prob": 0.006045930553227663
+        },
+        {
+          "step": 3,
+          "feature": 21283,
+          "class": "noun.location",
+          "enrich": 9.0,
+          "delta_act": -15.766884803771973,
+          "grad_score": 0.7497288584709167,
+          "flip": false,
+          "donor_logit": 27.625,
+          "donor_prob": 0.029056914150714874
+        },
+        {
+          "step": 4,
+          "feature": 26605,
+          "class": "FUNC",
+          "enrich": 0.9283336080435141,
+          "delta_act": -12.127473831176758,
+          "grad_score": 0.6757041215896606,
+          "flip": false,
+          "donor_logit": 28.25,
+          "donor_prob": 0.06541198492050171
+        },
+        {
+          "step": 5,
+          "feature": 21983,
+          "class": "noun.location",
+          "enrich": 6.6000000000000005,
+          "delta_act": 17.743900299072266,
+          "grad_score": 0.545325756072998,
+          "flip": false,
+          "donor_logit": 28.5,
+          "donor_prob": 0.10623139888048172
+        },
+        {
+          "step": 6,
+          "feature": 17242,
+          "class": "FUNC",
+          "enrich": 0.8767595187077634,
+          "delta_act": 9.754096031188965,
+          "grad_score": 0.26145172119140625,
+          "flip": false,
+          "donor_logit": 28.75,
+          "donor_prob": 0.13313229382038116
+        },
+        {
+          "step": 7,
+          "feature": 9255,
+          "class": "FUNC",
+          "enrich": 0.9283336080435141,
+          "delta_act": -24.75861167907715,
+          "grad_score": 0.48856696486473083,
+          "flip": true,
+          "donor_logit": 28.875,
+          "donor_prob": 0.14939188957214355
+        },
+        {
+          "step": 8,
+          "feature": 14623,
+          "class": "noun.location",
+          "enrich": 7.800000000000001,
+          "delta_act": 8.491117477416992,
+          "grad_score": 0.22279441356658936,
+          "flip": true,
+          "donor_logit": 29.0,
+          "donor_prob": 0.19408363103866577
+        },
+        {
+          "step": 9,
+          "feature": 27034,
+          "class": "noun.person",
+          "enrich": 4.62983970406905,
+          "delta_act": -8.061051368713379,
+          "grad_score": 0.12303615361452103,
+          "flip": true,
+          "donor_logit": 29.0,
+          "donor_prob": 0.19141070544719696
+        },
+        {
+          "step": 10,
+          "feature": 29066,
+          "class": "FUNC",
+          "enrich": 1.186204054722268,
+          "delta_act": 14.396004676818848,
+          "grad_score": 0.4745045006275177,
+          "flip": true,
+          "donor_logit": 29.0,
+          "donor_prob": 0.19379784166812897
+        }
+      ]
+    },
+    {
+      "pair": 46,
+      "recipient": "The capital of Nepal is",
+      "donor": "The capital of Cambodia is",
+      "donor_token": " Ph",
+      "union_size": 78,
+      "base_donor_logit": 22.0,
+      "path": [
+        {
+          "step": 1,
+          "feature": 19492,
+          "class": "noun.location",
+          "enrich": 11.4,
+          "delta_act": -24.816062927246094,
+          "grad_score": 1.041274070739746,
+          "flip": false,
+          "donor_logit": 23.375,
+          "donor_prob": 0.000762698648031801
+        },
+        {
+          "step": 2,
+          "feature": 31745,
+          "class": "noun.location",
+          "enrich": 13.8,
+          "delta_act": 34.5062370300293,
+          "grad_score": 0.8515828251838684,
+          "flip": false,
+          "donor_logit": 25.125,
+          "donor_prob": 0.004230445716530085
+        },
+        {
+          "step": 3,
+          "feature": 32435,
+          "class": "FUNC",
+          "enrich": 0.9283336080435141,
+          "delta_act": 25.715534210205078,
+          "grad_score": 0.8983296155929565,
+          "flip": false,
+          "donor_logit": 27.125,
+          "donor_prob": 0.025613809004426003
+        },
+        {
+          "step": 4,
+          "feature": 29066,
+          "class": "FUNC",
+          "enrich": 1.186204054722268,
+          "delta_act": -14.396004676818848,
+          "grad_score": 0.4639027416706085,
+          "flip": false,
+          "donor_logit": 27.375,
+          "donor_prob": 0.03553624451160431
+        },
+        {
+          "step": 5,
+          "feature": 753,
+          "class": "noun.location",
+          "enrich": 7.800000000000001,
+          "delta_act": -24.550342559814453,
+          "grad_score": 0.10198868066072464,
+          "flip": false,
+          "donor_logit": 27.625,
+          "donor_prob": 0.03837745636701584
+        },
+        {
+          "step": 6,
+          "feature": 24218,
+          "class": "noun.person",
+          "enrich": 7.716399506781751,
+          "delta_act": 13.86395263671875,
+          "grad_score": 0.15697868168354034,
+          "flip": false,
+          "donor_logit": 27.75,
+          "donor_prob": 0.043519120663404465
+        },
+        {
+          "step": 7,
+          "feature": 9478,
+          "class": "FUNC",
+          "enrich": 0.9283336080435141,
+          "delta_act": 9.591567993164062,
+          "grad_score": 0.11512132734060287,
+          "flip": false,
+          "donor_logit": 27.75,
+          "donor_prob": 0.04692749306559563
+        },
+        {
+          "step": 8,
+          "feature": 1952,
+          "class": "FUNC",
+          "enrich": 0.9283336080435141,
+          "delta_act": 7.280021667480469,
+          "grad_score": 0.08726771920919418,
+          "flip": false,
+          "donor_logit": 27.75,
+          "donor_prob": 0.04760661721229553
+        },
+        {
+          "step": 9,
+          "feature": 17633,
+          "class": "noun.location",
+          "enrich": 18.6,
+          "delta_act": -8.745787620544434,
+          "grad_score": 0.08106517046689987,
+          "flip": false,
+          "donor_logit": 27.875,
+          "donor_prob": 0.05002123489975929
+        },
+        {
+          "step": 10,
+          "feature": 24754,
+          "class": "noun.act",
+          "enrich": 2.5118119266055046,
+          "delta_act": 11.024374961853027,
+          "grad_score": 0.08033783733844757,
+          "flip": false,
+          "donor_logit": 27.875,
+          "donor_prob": 0.04865502566099167
+        }
+      ]
+    },
+    {
+      "pair": 47,
+      "recipient": "The capital of Cambodia is",
+      "donor": "The capital of Laos is",
+      "donor_token": " V",
+      "union_size": 71,
+      "base_donor_logit": 21.125,
+      "path": [
+        {
+          "step": 1,
+          "feature": 31745,
+          "class": "noun.location",
+          "enrich": 13.8,
+          "delta_act": -21.635711669921875,
+          "grad_score": 1.4607378244400024,
+          "flip": false,
+          "donor_logit": 22.75,
+          "donor_prob": 0.0012519776355475187
+        },
+        {
+          "step": 2,
+          "feature": 32650,
+          "class": "noun.person",
+          "enrich": 5.4014796547472255,
+          "delta_act": -14.854708671569824,
+          "grad_score": 0.3720036745071411,
+          "flip": false,
+          "donor_logit": 23.25,
+          "donor_prob": 0.00198297668248415
+        },
+        {
+          "step": 3,
+          "feature": 32531,
+          "class": "noun.location",
+          "enrich": 9.0,
+          "delta_act": 7.92073917388916,
+          "grad_score": 0.35345473885536194,
+          "flip": false,
+          "donor_logit": 23.625,
+          "donor_prob": 0.003213740885257721
+        },
+        {
+          "step": 4,
+          "feature": 12231,
+          "class": "noun.location",
+          "enrich": 8.4,
+          "delta_act": 24.822994232177734,
+          "grad_score": 0.33889830112457275,
+          "flip": false,
+          "donor_logit": 23.875,
+          "donor_prob": 0.0038316650316119194
+        },
+        {
+          "step": 5,
+          "feature": 5538,
+          "class": "noun.person",
+          "enrich": 5.787299630086313,
+          "delta_act": -7.7647857666015625,
+          "grad_score": 0.25579899549484253,
+          "flip": false,
+          "donor_logit": 24.25,
+          "donor_prob": 0.0048445225693285465
+        },
+        {
+          "step": 6,
+          "feature": 30995,
+          "class": "noun.person",
+          "enrich": 4.62983970406905,
+          "delta_act": -12.016229629516602,
+          "grad_score": 0.45857563614845276,
+          "flip": false,
+          "donor_logit": 24.375,
+          "donor_prob": 0.0054447706788778305
+        },
+        {
+          "step": 7,
+          "feature": 30757,
+          "class": "FUNC",
+          "enrich": 0.9799076973792649,
+          "delta_act": 7.432989120483398,
+          "grad_score": 0.23823748528957367,
+          "flip": false,
+          "donor_logit": 24.5,
+          "donor_prob": 0.0062391506507992744
+        },
+        {
+          "step": 8,
+          "feature": 13004,
+          "class": "noun.communication",
+          "enrich": 2.79375,
+          "delta_act": -16.08456802368164,
+          "grad_score": 0.2500225603580475,
+          "flip": false,
+          "donor_logit": 24.625,
+          "donor_prob": 0.007255112286657095
+        },
+        {
+          "step": 9,
+          "feature": 23679,
+          "class": "FUNC",
+          "enrich": 0.8251854293720126,
+          "delta_act": -3.7679996490478516,
+          "grad_score": 0.174124076962471,
+          "flip": false,
+          "donor_logit": 24.75,
+          "donor_prob": 0.008057978935539722
+        },
+        {
+          "step": 10,
+          "feature": 5118,
+          "class": "noun.location",
+          "enrich": 12.6,
+          "delta_act": 12.789539337158203,
+          "grad_score": 0.17854289710521698,
+          "flip": false,
+          "donor_logit": 24.875,
+          "donor_prob": 0.008005531504750252
+        }
+      ]
+    },
+    {
+      "pair": 48,
+      "recipient": "The capital of Laos is",
+      "donor": "The capital of Armenia is",
+      "donor_token": " Y",
+      "union_size": 79,
+      "base_donor_logit": 19.5,
+      "path": [
+        {
+          "step": 1,
+          "feature": 8277,
+          "class": "FUNC",
+          "enrich": 0.7736113400362618,
+          "delta_act": 24.493896484375,
+          "grad_score": 0.6285498142242432,
+          "flip": false,
+          "donor_logit": 20.25,
+          "donor_prob": 4.422023266670294e-05
+        },
+        {
+          "step": 2,
+          "feature": 8180,
+          "class": "FUNC",
+          "enrich": 0.6704631613647603,
+          "delta_act": 15.010846138000488,
+          "grad_score": 0.5182027220726013,
+          "flip": false,
+          "donor_logit": 20.875,
+          "donor_prob": 7.63523203204386e-05
+        },
+        {
+          "step": 3,
+          "feature": 2833,
+          "class": "noun.group",
+          "enrich": 6.391643454038997,
+          "delta_act": 14.470322608947754,
+          "grad_score": 0.38391202688217163,
+          "flip": false,
+          "donor_logit": 21.625,
+          "donor_prob": 0.00015294863260351121
+        },
+        {
+          "step": 4,
+          "feature": 1231,
+          "class": "noun.person",
+          "enrich": 5.4014796547472255,
+          "delta_act": 12.350118637084961,
+          "grad_score": 0.37816473841667175,
+          "flip": false,
+          "donor_logit": 22.5,
+          "donor_prob": 0.00030923140002414584
+        },
+        {
+          "step": 5,
+          "feature": 11539,
+          "class": "noun.location",
+          "enrich": 15.600000000000001,
+          "delta_act": -8.907920837402344,
+          "grad_score": 0.3650543987751007,
+          "flip": false,
+          "donor_logit": 23.375,
+          "donor_prob": 0.000708660576492548
+        },
+        {
+          "step": 6,
+          "feature": 3039,
+          "class": "noun.location",
+          "enrich": 9.0,
+          "delta_act": -8.272037506103516,
+          "grad_score": 0.46547043323516846,
+          "flip": false,
+          "donor_logit": 24.125,
+          "donor_prob": 0.0014016341883689165
+        },
+        {
+          "step": 7,
+          "feature": 1500,
+          "class": "noun.location",
+          "enrich": 13.200000000000001,
+          "delta_act": -12.70584487915039,
+          "grad_score": 0.5595356225967407,
+          "flip": false,
+          "donor_logit": 24.5,
+          "donor_prob": 0.0016254147049039602
+        },
+        {
+          "step": 8,
+          "feature": 17257,
+          "class": "noun.location",
+          "enrich": 17.4,
+          "delta_act": 6.706708908081055,
+          "grad_score": 0.31607586145401,
+          "flip": false,
+          "donor_logit": 24.875,
+          "donor_prob": 0.0023859157226979733
+        },
+        {
+          "step": 9,
+          "feature": 29772,
+          "class": "noun.person",
+          "enrich": 3.4723797780517875,
+          "delta_act": -8.832612991333008,
+          "grad_score": 0.322706013917923,
+          "flip": false,
+          "donor_logit": 25.125,
+          "donor_prob": 0.0026921287644654512
+        },
+        {
+          "step": 10,
+          "feature": 25563,
+          "class": "noun.location",
+          "enrich": 23.400000000000002,
+          "delta_act": -13.51907730102539,
+          "grad_score": 0.3026578426361084,
+          "flip": false,
+          "donor_logit": 25.25,
+          "donor_prob": 0.0030235277954488993
+        }
+      ]
+    },
+    {
+      "pair": 49,
+      "recipient": "The capital of Armenia is",
+      "donor": "The capital of France is",
+      "donor_token": " Paris",
+      "union_size": 83,
+      "base_donor_logit": 18.875,
+      "path": [
+        {
+          "step": 1,
+          "feature": 9505,
+          "class": "noun.location",
+          "enrich": 6.0,
+          "delta_act": 47.252445220947266,
+          "grad_score": 2.374239921569824,
+          "flip": false,
+          "donor_logit": 22.875,
+          "donor_prob": 0.0006594695150852203
+        },
+        {
+          "step": 2,
+          "feature": 12503,
+          "class": "FUNC",
+          "enrich": 0.4125927146860063,
+          "delta_act": 22.237707138061523,
+          "grad_score": 0.9574546217918396,
+          "flip": false,
+          "donor_logit": 26.875,
+          "donor_prob": 0.020767774432897568
+        },
+        {
+          "step": 3,
+          "feature": 7457,
+          "class": "noun.location",
+          "enrich": 14.4,
+          "delta_act": -20.30315399169922,
+          "grad_score": 1.3618757724761963,
+          "flip": false,
+          "donor_logit": 28.0,
+          "donor_prob": 0.038545724004507065
+        },
+        {
+          "step": 4,
+          "feature": 25563,
+          "class": "noun.location",
+          "enrich": 23.400000000000002,
+          "delta_act": -33.036956787109375,
+          "grad_score": 0.8541666269302368,
+          "flip": false,
+          "donor_logit": 29.0,
+          "donor_prob": 0.08109496533870697
+        },
+        {
+          "step": 5,
+          "feature": 2419,
+          "class": "noun.location",
+          "enrich": 8.4,
+          "delta_act": -20.853986740112305,
+          "grad_score": 0.6217829585075378,
+          "flip": true,
+          "donor_logit": 29.75,
+          "donor_prob": 0.137673482298851
+        },
+        {
+          "step": 6,
+          "feature": 14623,
+          "class": "noun.location",
+          "enrich": 7.800000000000001,
+          "delta_act": -22.581743240356445,
+          "grad_score": 0.19906407594680786,
+          "flip": true,
+          "donor_logit": 30.375,
+          "donor_prob": 0.20007064938545227
+        },
+        {
+          "step": 7,
+          "feature": 21609,
+          "class": "noun.location",
+          "enrich": 16.200000000000003,
+          "delta_act": 17.936647415161133,
+          "grad_score": 0.5241808295249939,
+          "flip": true,
+          "donor_logit": 30.75,
+          "donor_prob": 0.23196280002593994
+        },
+        {
+          "step": 8,
+          "feature": 2833,
+          "class": "noun.group",
+          "enrich": 6.391643454038997,
+          "delta_act": -14.470322608947754,
+          "grad_score": 0.4840627908706665,
+          "flip": true,
+          "donor_logit": 30.875,
+          "donor_prob": 0.25761857628822327
+        },
+        {
+          "step": 9,
+          "feature": 29772,
+          "class": "noun.person",
+          "enrich": 3.4723797780517875,
+          "delta_act": -6.339400768280029,
+          "grad_score": 0.27492788434028625,
+          "flip": true,
+          "donor_logit": 31.0,
+          "donor_prob": 0.27420881390571594
+        },
+        {
+          "step": 10,
+          "feature": 1591,
+          "class": "noun.location",
+          "enrich": 15.600000000000001,
+          "delta_act": 5.167004585266113,
+          "grad_score": 0.2663126289844513,
+          "flip": true,
+          "donor_logit": 31.125,
+          "donor_prob": 0.2742297351360321
+        }
+      ]
+    }
+  ]
+}

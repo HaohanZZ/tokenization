@@ -17,6 +17,7 @@
 |---|---|---|
 | Factorized Tokenization with Merge-Tree-Inherited Codebooks (this folder) | [preprint/PAPER.pdf](preprint/PAPER.pdf) | [paper/PAPER.md](paper/PAPER.md) |
 | Grounded but Not Causal: WordNet Semantic Classes for SAE Feature Grounding and Decision Attribution in Qwen3-1.7B | [sae-decision-explanation/preprint/PAPER.pdf](sae-decision-explanation/preprint/PAPER.pdf) | [sae-decision-explanation/README.md](sae-decision-explanation/README.md) |
+| Where Semantic Classes Fail: SAE Reconstruction Error, Data-Driven Causal Subsets, and a Mixture-of-Experts Test in Qwen3-1.7B and OLMoE-1B-7B | [sae-causal-localization/preprint/PAPER.pdf](sae-causal-localization/preprint/PAPER.pdf) | [sae-causal-localization/README.md](sae-causal-localization/README.md) |
 
 ## TL;DR
 

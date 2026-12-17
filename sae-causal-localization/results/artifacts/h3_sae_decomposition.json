@@ -1,0 +1,2773 @@
+{
+  "meta": {
+    "model": "Qwen/Qwen3-1.7B-Base",
+    "sae": "Qwen/SAE-Res-Qwen3-1.7B-Base-W32K-L0_50",
+    "sae_layer": 14,
+    "sae_k": 50,
+    "position": "prelast (-2)",
+    "layer_hidden": "after block 14 (hook_resid_post)",
+    "n_items": 50,
+    "n_pairs": 50,
+    "seed": 0,
+    "source": "code/h3_sae_decomposition.py"
+  },
+  "norm_stats": {
+    "h_norm": {
+      "mean": 204.5117041015625,
+      "median": 204.76678466796875,
+      "p90": 210.23852996826173
+    },
+    "err_ratio_A": {
+      "mean": 0.341351362279458,
+      "median": 0.33863196447283456,
+      "p90": 0.37302741199644335
+    },
+    "err_ratio_B": {
+      "mean": 0.34135136227945806,
+      "median": 0.33863196447283456,
+      "p90": 0.37302741199644335
+    },
+    "recon_mse": {
+      "mean": 2.3921326994895935,
+      "median": 2.369499683380127,
+      "p90": 2.975670862197876
+    },
+    "dh_norm": {
+      "mean": 122.12286987304688,
+      "median": 121.23374557495117,
+      "p90": 140.7729049682617
+    },
+    "dh_sae_norm": {
+      "mean": 103.20653244018554,
+      "median": 103.7728042602539,
+      "p90": 116.8653648376465
+    },
+    "de_norm": {
+      "mean": 71.1103123474121,
+      "median": 70.43313217163086,
+      "p90": 83.47994079589844
+    },
+    "dh_sae_ratio": {
+      "mean": 0.8459759948854922,
+      "median": 0.8429965992470407,
+      "p90": 0.9111699472272129
+    },
+    "de_ratio": {
+      "mean": 0.581373417956737,
+      "median": 0.5892155768490341,
+      "p90": 0.6454015215083276
+    },
+    "cos_sae_dh": {
+      "mean": 0.8127250242233276,
+      "median": 0.8082569241523743,
+      "p90": 0.8678325414657593
+    },
+    "cos_err_dh": {
+      "mean": 0.5304190182685852,
+      "median": 0.5424637198448181,
+      "p90": 0.6216708958148957
+    }
+  },
+  "methods": {
+    "full_residual": {
+      "n": 50,
+      "flip": 46,
+      "flip_rate": 0.92,
+      "mean_donor_logit": 30.175,
+      "mean_donor_prob": 0.2411463575810194,
+      "mean_donor_gain": 8.645
+    },
+    "sae_part": {
+      "n": 50,
+      "flip": 33,
+      "flip_rate": 0.66,
+      "mean_donor_logit": 29.8375,
+      "mean_donor_prob": 0.18539634304121136,
+      "mean_donor_gain": 8.3075
+    },
+    "err_part": {
+      "n": 50,
+      "flip": 0,
+      "flip_rate": 0.0,
+      "mean_donor_logit": 22.2725,
+      "mean_donor_prob": 0.0007199910054234238,
+      "mean_donor_gain": 0.7425
+    },
+    "donor_recon": {
+      "n": 50,
+      "flip": 39,
+      "flip_rate": 0.78,
+      "mean_donor_logit": 29.7175,
+      "mean_donor_prob": 0.20352526858448983,
+      "mean_donor_gain": 8.1875
+    },
+    "rec_recon": {
+      "n": 50,
+      "flip": 0,
+      "flip_rate": 0.0,
+      "mean_donor_logit": 21.055,
+      "mean_donor_prob": 0.00018877613180990239,
+      "mean_donor_gain": -0.475
+    },
+    "random_dir": {
+      "n": 50,
+      "flip": 0,
+      "flip_rate": 0.0,
+      "mean_donor_logit": 21.795,
+      "mean_donor_prob": 0.000451444260985312,
+      "mean_donor_gain": 0.265
+    }
+  },
+  "per_pair": [
+    {
+      "pair": 0,
+      "recipient": "The capital of France is",
+      "donor": "The capital of Italy is",
+      "donor_token": " Rome",
+      "base_donor_logit": 26.0,
+      "base_donor_prob": 0.000998755102045834,
+      "norms": {
+        "h_norm": 193.31712341308594,
+        "err_ratio_A": 0.36728499938157066,
+        "err_ratio_B": 0.31618210466785895,
+        "recon_mse": 2.461597442626953,
+        "dh_norm": 104.62693786621094,
+        "dh_sae_norm": 92.72720336914062,
+        "de_norm": 50.977264404296875,
+        "dh_sae_ratio": 0.8862650982647731,
+        "de_ratio": 0.4872288670961802,
+        "cos_sae_dh": 0.873369574546814,
+        "cos_err_dh": 0.4637719392776489
+      },
+      "methods": {
+        "full_residual": {
+          "flip": true,
+          "donor_logit": 31.125,
+          "donor_prob": 0.3097001910209656
+        },
+        "sae_part": {
+          "flip": true,
+          "donor_logit": 31.125,
+          "donor_prob": 0.3325783610343933
+        },
+        "err_part": {
+          "flip": false,
+          "donor_logit": 26.0,
+          "donor_prob": 0.0010324693284928799
+        },
+        "donor_recon": {
+          "flip": true,
+          "donor_logit": 31.0,
+          "donor_prob": 0.3407699167728424
+        },
+        "rec_recon": {
+          "flip": false,
+          "donor_logit": 25.375,
+          "donor_prob": 0.0006801113486289978
+        },
+        "random_dir": {
+          "flip": false,
+          "donor_logit": 25.875,
+          "donor_prob": 0.0010554867330938578
+        }
+      }
+    },
+    {
+      "pair": 1,
+      "recipient": "The capital of Italy is",
+      "donor": "The capital of Japan is",
+      "donor_token": " Tokyo",
+      "base_donor_logit": 23.375,
+      "base_donor_prob": 8.520048868376762e-05,
+      "norms": {
+        "h_norm": 200.25503540039062,
+        "err_ratio_A": 0.31618210466785895,
+        "err_ratio_B": 0.30333849644930894,
+        "recon_mse": 1.9575438499450684,
+        "dh_norm": 106.55001068115234,
+        "dh_sae_norm": 95.9736328125,
+        "de_norm": 49.97757339477539,
+        "dh_sae_ratio": 0.9007378994986427,
+        "de_ratio": 0.4690527300305139,
+        "cos_sae_dh": 0.8833414316177368,
+        "cos_err_dh": 0.43564578890800476
+      },
+      "methods": {
+        "full_residual": {
+          "flip": true,
+          "donor_logit": 31.625,
+          "donor_prob": 0.32907891273498535
+        },
+        "sae_part": {
+          "flip": true,
+          "donor_logit": 31.75,
+          "donor_prob": 0.34108322858810425
+        },
+        "err_part": {
+          "flip": false,
+          "donor_logit": 23.5,
+          "donor_prob": 0.00010664403816917911
+        },
+        "donor_recon": {
+          "flip": true,
+          "donor_logit": 31.5,
+          "donor_prob": 0.32508864998817444
+        },
+        "rec_recon": {
+          "flip": false,
+          "donor_logit": 22.5,
+          "donor_prob": 4.271169746061787e-05
+        },
+        "random_dir": {
+          "flip": false,
+          "donor_logit": 23.375,
+          "donor_prob": 8.05993695394136e-05
+        }
+      }
+    },
+    {
+      "pair": 2,
+      "recipient": "The capital of Japan is",
+      "donor": "The capital of Germany is",
+      "donor_token": " Berlin",
+      "base_donor_logit": 22.625,
+      "base_donor_prob": 3.7816702388226986e-05,
+      "norms": {
+        "h_norm": 194.26467895507812,
+        "err_ratio_A": 0.30333849644930894,
+        "err_ratio_B": 0.3091035697350748,
+        "recon_mse": 1.6955586671829224,
+        "dh_norm": 101.30218505859375,
+        "dh_sae_norm": 91.18445587158203,
+        "de_norm": 47.96908187866211,
+        "dh_sae_ratio": 0.900123287753759,
+        "de_ratio": 0.47352465152569073,
+        "cos_sae_dh": 0.880988359451294,
+        "cos_err_dh": 0.4371512532234192
+      },
+      "methods": {
+        "full_residual": {
+          "flip": true,
+          "donor_logit": 32.0,
+          "donor_prob": 0.37066835165023804
+        },
+        "sae_part": {
+          "flip": true,
+          "donor_logit": 31.875,
+          "donor_prob": 0.3390229344367981
+        },
+        "err_part": {
+          "flip": false,
+          "donor_logit": 23.0,
+          "donor_prob": 5.872992187505588e-05
+        },
+        "donor_recon": {
+          "flip": true,
+          "donor_logit": 31.75,
+          "donor_prob": 0.3602791130542755
+        },
+        "rec_recon": {
+          "flip": false,
+          "donor_logit": 22.125,
+          "donor_prob": 2.8447871954995207e-05
+        },
+        "random_dir": {
+          "flip": false,
+          "donor_logit": 22.5,
+          "donor_prob": 3.457447382970713e-05
+        }
+      }
+    },
+    {
+      "pair": 3,
+      "recipient": "The capital of Germany is",
+      "donor": "The capital of Spain is",
+      "donor_token": " Madrid",
+      "base_donor_logit": 22.25,
+      "base_donor_prob": 2.7455351300886832e-05,
+      "norms": {
+        "h_norm": 200.0272216796875,
+        "err_ratio_A": 0.3091035697350748,
+        "err_ratio_B": 0.3134962819039078,
+        "recon_mse": 1.866621732711792,
+        "dh_norm": 103.4128189086914,
+        "dh_sae_norm": 97.93206787109375,
+        "de_norm": 51.85820007324219,
+        "dh_sae_ratio": 0.9470012412828835,
+        "de_ratio": 0.5014678124095042,
+        "cos_sae_dh": 0.8687112331390381,
+        "cos_err_dh": 0.35362040996551514
+      },
+      "methods": {
+        "full_residual": {
+          "flip": true,
+          "donor_logit": 31.0,
+          "donor_prob": 0.22630752623081207
+        },
+        "sae_part": {
+          "flip": true,
+          "donor_logit": 30.75,
+          "donor_prob": 0.1880102902650833
+        },
+        "err_part": {
+          "flip": false,
+          "donor_logit": 22.125,
+          "donor_prob": 2.4951366867753677e-05
+        },
+        "donor_recon": {
+          "flip": true,
+          "donor_logit": 30.75,
+          "donor_prob": 0.21625931560993195
+        },
+        "rec_recon": {
+          "flip": false,
+          "donor_logit": 21.625,
+          "donor_prob": 1.886226345959585e-05
+        },
+        "random_dir": {
+          "flip": false,
+          "donor_logit": 22.375,
+          "donor_prob": 3.2249696232611313e-05
+        }
+      }
+    },
+    {
+      "pair": 4,
+      "recipient": "The capital of Spain is",
+      "donor": "The capital of Canada is",
+      "donor_token": " Ottawa",
+      "base_donor_logit": 18.875,
+      "base_donor_prob": 1.2017959534205147e-06,
+      "norms": {
+        "h_norm": 203.9979248046875,
+        "err_ratio_A": 0.3134962819039078,
+        "err_ratio_B": 0.3309645616168505,
+        "recon_mse": 1.9970381259918213,
+        "dh_norm": 118.14065551757812,
+        "dh_sae_norm": 110.26661682128906,
+        "de_norm": 58.41633605957031,
+        "dh_sae_ratio": 0.9333503046703646,
+        "de_ratio": 0.49446429600077907,
+        "cos_sae_dh": 0.8714026808738708,
+        "cos_err_dh": 0.37753188610076904
+      },
+      "methods": {
+        "full_residual": {
+          "flip": true,
+          "donor_logit": 30.75,
+          "donor_prob": 0.213774636387825
+        },
+        "sae_part": {
+          "flip": true,
+          "donor_logit": 30.875,
+          "donor_prob": 0.21353673934936523
+        },
+        "err_part": {
+          "flip": false,
+          "donor_logit": 18.875,
+          "donor_prob": 1.2273222864678246e-06
+        },
+        "donor_recon": {
+          "flip": true,
+          "donor_logit": 30.625,
+          "donor_prob": 0.19992205500602722
+        },
+        "rec_recon": {
+          "flip": false,
+          "donor_logit": 18.375,
+          "donor_prob": 8.560701303395035e-07
+        },
+        "random_dir": {
+          "flip": false,
+          "donor_logit": 19.75,
+          "donor_prob": 2.842983121809084e-06
+        }
+      }
+    },
+    {
+      "pair": 5,
+      "recipient": "The capital of Canada is",
+      "donor": "The capital of Argentina is",
+      "donor_token": " Buenos",
+      "base_donor_logit": 19.25,
+      "base_donor_prob": 2.685690105863614e-06,
+      "norms": {
+        "h_norm": 201.06524658203125,
+        "err_ratio_A": 0.3309645616168505,
+        "err_ratio_B": 0.3324364513919688,
+        "recon_mse": 2.1622557640075684,
+        "dh_norm": 116.60717010498047,
+        "dh_sae_norm": 106.1318130493164,
+        "de_norm": 66.29458618164062,
+        "dh_sae_ratio": 0.910165412244941,
+        "de_ratio": 0.568529243287146,
+        "cos_sae_dh": 0.8268692493438721,
+        "cos_err_dh": 0.4351794719696045
+      },
+      "methods": {
+        "full_residual": {
+          "flip": true,
+          "donor_logit": 30.0,
+          "donor_prob": 0.1325071156024933
+        },
+        "sae_part": {
+          "flip": true,
+          "donor_logit": 29.625,
+          "donor_prob": 0.11654488742351532
+        },
+        "err_part": {
+          "flip": false,
+          "donor_logit": 19.625,
+          "donor_prob": 3.597943077693344e-06
+        },
+        "donor_recon": {
+          "flip": true,
+          "donor_logit": 29.625,
+          "donor_prob": 0.12144835293292999
+        },
+        "rec_recon": {
+          "flip": false,
+          "donor_logit": 19.625,
+          "donor_prob": 3.9743313209328335e-06
+        },
+        "random_dir": {
+          "flip": false,
+          "donor_logit": 19.25,
+          "donor_prob": 3.3055798667191993e-06
+        }
+      }
+    },
+    {
+      "pair": 6,
+      "recipient": "The capital of Argentina is",
+      "donor": "The capital of Norway is",
+      "donor_token": " Oslo",
+      "base_donor_logit": 20.375,
+      "base_donor_prob": 8.169346983777359e-06,
+      "norms": {
+        "h_norm": 205.3912811279297,
+        "err_ratio_A": 0.3324364513919688,
+        "err_ratio_B": 0.34201822414279337,
+        "recon_mse": 2.276414632797241,
+        "dh_norm": 110.83537292480469,
+        "dh_sae_norm": 91.88330841064453,
+        "de_norm": 68.48548889160156,
+        "dh_sae_ratio": 0.8290070758635978,
+        "de_ratio": 0.6179028146372038,
+        "cos_sae_dh": 0.787356972694397,
+        "cos_err_dh": 0.5620229840278625
+      },
+      "methods": {
+        "full_residual": {
+          "flip": true,
+          "donor_logit": 31.375,
+          "donor_prob": 0.4643738567829132
+        },
+        "sae_part": {
+          "flip": true,
+          "donor_logit": 31.5,
+          "donor_prob": 0.4651201367378235
+        },
+        "err_part": {
+          "flip": false,
+          "donor_logit": 21.125,
+          "donor_prob": 1.870081359811593e-05
+        },
+        "donor_recon": {
+          "flip": true,
+          "donor_logit": 31.25,
+          "donor_prob": 0.47880473732948303
+        },
+        "rec_recon": {
+          "flip": false,
+          "donor_logit": 20.0,
+          "donor_prob": 7.110542355803773e-06
+        },
+        "random_dir": {
+          "flip": false,
+          "donor_logit": 21.0,
+          "donor_prob": 1.575655369379092e-05
+        }
+      }
+    },
+    {
+      "pair": 7,
+      "recipient": "The capital of Norway is",
+      "donor": "The capital of Sweden is",
+      "donor_token": " Stockholm",
+      "base_donor_logit": 25.25,
+      "base_donor_prob": 0.0011321627534925938,
+      "norms": {
+        "h_norm": 205.3707733154297,
+        "err_ratio_A": 0.34201822414279337,
+        "err_ratio_B": 0.30943489677451685,
+        "recon_mse": 2.4090499877929688,
+        "dh_norm": 98.92969512939453,
+        "dh_sae_norm": 75.9329833984375,
+        "de_norm": 60.110015869140625,
+        "dh_sae_ratio": 0.7675449044811128,
+        "de_ratio": 0.6076033671236879,
+        "cos_sae_dh": 0.794704794883728,
+        "cos_err_dh": 0.6419126391410828
+      },
+      "methods": {
+        "full_residual": {
+          "flip": true,
+          "donor_logit": 30.75,
+          "donor_prob": 0.26228955388069153
+        },
+        "sae_part": {
+          "flip": true,
+          "donor_logit": 31.0,
+          "donor_prob": 0.30834290385246277
+        },
+        "err_part": {
+          "flip": false,
+          "donor_logit": 25.375,
+          "donor_prob": 0.001629271893762052
+        },
+        "donor_recon": {
+          "flip": true,
+          "donor_logit": 30.5,
+          "donor_prob": 0.24668574333190918
+        },
+        "rec_recon": {
+          "flip": false,
+          "donor_logit": 24.5,
+          "donor_prob": 0.0006167350802570581
+        },
+        "random_dir": {
+          "flip": false,
+          "donor_logit": 25.75,
+          "donor_prob": 0.0020245900377631187
+        }
+      }
+    },
+    {
+      "pair": 8,
+      "recipient": "The capital of Sweden is",
+      "donor": "The capital of Poland is",
+      "donor_token": " Warsaw",
+      "base_donor_logit": 22.0,
+      "base_donor_prob": 4.462847937247716e-05,
+      "norms": {
+        "h_norm": 203.96275329589844,
+        "err_ratio_A": 0.30943489677451685,
+        "err_ratio_B": 0.3233290668999921,
+        "recon_mse": 1.9449586868286133,
+        "dh_norm": 112.83839416503906,
+        "dh_sae_norm": 96.6741714477539,
+        "de_norm": 61.91092300415039,
+        "dh_sae_ratio": 0.8567489121331877,
+        "de_ratio": 0.548668947854735,
+        "cos_sae_dh": 0.8362900614738464,
+        "cos_err_dh": 0.5167223811149597
+      },
+      "methods": {
+        "full_residual": {
+          "flip": true,
+          "donor_logit": 29.875,
+          "donor_prob": 0.17095822095870972
+        },
+        "sae_part": {
+          "flip": true,
+          "donor_logit": 29.625,
+          "donor_prob": 0.1509522944688797
+        },
+        "err_part": {
+          "flip": false,
+          "donor_logit": 22.375,
+          "donor_prob": 6.08945447311271e-05
+        },
+        "donor_recon": {
+          "flip": true,
+          "donor_logit": 29.375,
+          "donor_prob": 0.14697131514549255
+        },
+        "rec_recon": {
+          "flip": false,
+          "donor_logit": 21.625,
+          "donor_prob": 3.2108957384480163e-05
+        },
+        "random_dir": {
+          "flip": false,
+          "donor_logit": 21.75,
+          "donor_prob": 3.6764395190402865e-05
+        }
+      }
+    },
+    {
+      "pair": 9,
+      "recipient": "The capital of Poland is",
+      "donor": "The capital of Greece is",
+      "donor_token": " Athens",
+      "base_donor_logit": 18.875,
+      "base_donor_prob": 2.6743578018795233e-06,
+      "norms": {
+        "h_norm": 203.549072265625,
+        "err_ratio_A": 0.3233290668999921,
+        "err_ratio_B": 0.30123539631353335,
+        "recon_mse": 2.114938974380493,
+        "dh_norm": 121.07510375976562,
+        "dh_sae_norm": 102.78616333007812,
+        "de_norm": 60.220619201660156,
+        "dh_sae_ratio": 0.8489454903464149,
+        "de_ratio": 0.49738234642481083,
+        "cos_sae_dh": 0.8677349090576172,
+        "cos_err_dh": 0.5294526815414429
+      },
+      "methods": {
+        "full_residual": {
+          "flip": true,
+          "donor_logit": 31.0,
+          "donor_prob": 0.26991766691207886
+        },
+        "sae_part": {
+          "flip": true,
+          "donor_logit": 31.125,
+          "donor_prob": 0.2734439969062805
+        },
+        "err_part": {
+          "flip": false,
+          "donor_logit": 19.25,
+          "donor_prob": 3.9389801713696215e-06
+        },
+        "donor_recon": {
+          "flip": true,
+          "donor_logit": 30.875,
+          "donor_prob": 0.2664746344089508
+        },
+        "rec_recon": {
+          "flip": false,
+          "donor_logit": 17.875,
+          "donor_prob": 1.376555701426696e-06
+        },
+        "random_dir": {
+          "flip": false,
+          "donor_logit": 18.375,
+          "donor_prob": 2.5452952741034096e-06
+        }
+      }
+    },
+    {
+      "pair": 10,
+      "recipient": "The capital of Greece is",
+      "donor": "The capital of Turkey is",
+      "donor_token": " Ankara",
+      "base_donor_logit": 23.25,
+      "base_donor_prob": 0.0001117199644795619,
+      "norms": {
+        "h_norm": 202.9990692138672,
+        "err_ratio_A": 0.30123539631353335,
+        "err_ratio_B": 0.32515530857739816,
+        "recon_mse": 1.825871229171753,
+        "dh_norm": 111.57183074951172,
+        "dh_sae_norm": 98.42115020751953,
+        "de_norm": 57.65576171875,
+        "dh_sae_ratio": 0.8821326095157704,
+        "de_ratio": 0.516759125770658,
+        "cos_sae_dh": 0.856514036655426,
+        "cos_err_dh": 0.4730271100997925
+      },
+      "methods": {
+        "full_residual": {
+          "flip": true,
+          "donor_logit": 31.0,
+          "donor_prob": 0.2580438256263733
+        },
+        "sae_part": {
+          "flip": true,
+          "donor_logit": 30.875,
+          "donor_prob": 0.23361697793006897
+        },
+        "err_part": {
+          "flip": false,
+          "donor_logit": 23.75,
+          "donor_prob": 0.00019196182256564498
+        },
+        "donor_recon": {
+          "flip": true,
+          "donor_logit": 30.75,
+          "donor_prob": 0.25557130575180054
+        },
+        "rec_recon": {
+          "flip": false,
+          "donor_logit": 23.25,
+          "donor_prob": 0.00012401696585584432
+        },
+        "random_dir": {
+          "flip": false,
+          "donor_logit": 23.375,
+          "donor_prob": 0.00011440757953096181
+        }
+      }
+    },
+    {
+      "pair": 11,
+      "recipient": "The capital of Turkey is",
+      "donor": "The capital of India is",
+      "donor_token": " New",
+      "base_donor_logit": 23.75,
+      "base_donor_prob": 0.00018098900909535587,
+      "norms": {
+        "h_norm": 197.37818908691406,
+        "err_ratio_A": 0.32515530857739816,
+        "err_ratio_B": 0.348056399629947,
+        "recon_mse": 2.011176109313965,
+        "dh_norm": 126.79164123535156,
+        "dh_sae_norm": 112.68805694580078,
+        "de_norm": 66.60148620605469,
+        "dh_sae_ratio": 0.8887656618990167,
+        "de_ratio": 0.5252829410294327,
+        "cos_sae_dh": 0.8517330288887024,
+        "cos_err_dh": 0.4626249074935913
+      },
+      "methods": {
+        "full_residual": {
+          "flip": true,
+          "donor_logit": 30.25,
+          "donor_prob": 0.14213499426841736
+        },
+        "sae_part": {
+          "flip": false,
+          "donor_logit": 30.125,
+          "donor_prob": 0.10740137845277786
+        },
+        "err_part": {
+          "flip": false,
+          "donor_logit": 24.0,
+          "donor_prob": 0.0002359630452701822
+        },
+        "donor_recon": {
+          "flip": true,
+          "donor_logit": 30.25,
+          "donor_prob": 0.1361442506313324
+        },
+        "rec_recon": {
+          "flip": false,
+          "donor_logit": 23.625,
+          "donor_prob": 0.00018745267880149186
+        },
+        "random_dir": {
+          "flip": false,
+          "donor_logit": 23.625,
+          "donor_prob": 0.00020947794837411493
+        }
+      }
+    },
+    {
+      "pair": 12,
+      "recipient": "The capital of India is",
+      "donor": "The capital of China is",
+      "donor_token": " Beijing",
+      "base_donor_logit": 24.5,
+      "base_donor_prob": 0.00040393247036263347,
+      "norms": {
+        "h_norm": 197.2812042236328,
+        "err_ratio_A": 0.348056399629947,
+        "err_ratio_B": 0.3776676640189328,
+        "recon_mse": 2.302187442779541,
+        "dh_norm": 106.42957305908203,
+        "dh_sae_norm": 98.44416809082031,
+        "de_norm": 64.1550064086914,
+        "dh_sae_ratio": 0.9249700554203133,
+        "de_ratio": 0.60279304487181,
+        "cos_sae_dh": 0.8066261410713196,
+        "cos_err_dh": 0.42119765281677246
+      },
+      "methods": {
+        "full_residual": {
+          "flip": true,
+          "donor_logit": 31.375,
+          "donor_prob": 0.23185446858406067
+        },
+        "sae_part": {
+          "flip": true,
+          "donor_logit": 31.375,
+          "donor_prob": 0.23686940968036652
+        },
+        "err_part": {
+          "flip": false,
+          "donor_logit": 25.0,
+          "donor_prob": 0.0006774753564968705
+        },
+        "donor_recon": {
+          "flip": true,
+          "donor_logit": 31.5,
+          "donor_prob": 0.23225875198841095
+        },
+        "rec_recon": {
+          "flip": false,
+          "donor_logit": 24.75,
+          "donor_prob": 0.00046937359729781747
+        },
+        "random_dir": {
+          "flip": false,
+          "donor_logit": 24.125,
+          "donor_prob": 0.000261148699792102
+        }
+      }
+    },
+    {
+      "pair": 13,
+      "recipient": "The capital of China is",
+      "donor": "The capital of South Korea is",
+      "donor_token": " Seoul",
+      "base_donor_logit": 20.625,
+      "base_donor_prob": 5.220697403274244e-06,
+      "norms": {
+        "h_norm": 189.75718688964844,
+        "err_ratio_A": 0.3776676640189328,
+        "err_ratio_B": 0.3171605839558231,
+        "recon_mse": 2.507761001586914,
+        "dh_norm": 136.2095947265625,
+        "dh_sae_norm": 116.49464416503906,
+        "de_norm": 80.811279296875,
+        "dh_sae_ratio": 0.8552601921979022,
+        "de_ratio": 0.5932862472654817,
+        "cos_sae_dh": 0.8064688444137573,
+        "cos_err_dh": 0.5229504108428955
+      },
+      "methods": {
+        "full_residual": {
+          "flip": true,
+          "donor_logit": 30.25,
+          "donor_prob": 0.17011937499046326
+        },
+        "sae_part": {
+          "flip": false,
+          "donor_logit": 29.625,
+          "donor_prob": 0.08109993487596512
+        },
+        "err_part": {
+          "flip": false,
+          "donor_logit": 21.25,
+          "donor_prob": 8.66708614921663e-06
+        },
+        "donor_recon": {
+          "flip": false,
+          "donor_logit": 30.0,
+          "donor_prob": 0.12936288118362427
+        },
+        "rec_recon": {
+          "flip": false,
+          "donor_logit": 20.75,
+          "donor_prob": 5.234824129729532e-06
+        },
+        "random_dir": {
+          "flip": false,
+          "donor_logit": 20.625,
+          "donor_prob": 5.313591373123927e-06
+        }
+      }
+    },
+    {
+      "pair": 14,
+      "recipient": "The capital of South Korea is",
+      "donor": "The capital of Thailand is",
+      "donor_token": " Bangkok",
+      "base_donor_logit": 21.75,
+      "base_donor_prob": 4.304252433939837e-05,
+      "norms": {
+        "h_norm": 203.66171264648438,
+        "err_ratio_A": 0.3171605839558231,
+        "err_ratio_B": 0.3278579872248629,
+        "recon_mse": 2.037263870239258,
+        "dh_norm": 112.79683685302734,
+        "dh_sae_norm": 94.59188842773438,
+        "de_norm": 66.42382049560547,
+        "dh_sae_ratio": 0.838604087373349,
+        "de_ratio": 0.588880170302596,
+        "cos_sae_dh": 0.8087707757949829,
+        "cos_err_dh": 0.5463956594467163
+      },
+      "methods": {
+        "full_residual": {
+          "flip": true,
+          "donor_logit": 31.125,
+          "donor_prob": 0.3482687473297119
+        },
+        "sae_part": {
+          "flip": true,
+          "donor_logit": 30.875,
+          "donor_prob": 0.29442736506462097
+        },
+        "err_part": {
+          "flip": false,
+          "donor_logit": 23.5,
+          "donor_prob": 0.00022829591762274504
+        },
+        "donor_recon": {
+          "flip": true,
+          "donor_logit": 30.625,
+          "donor_prob": 0.3075607717037201
+        },
+        "rec_recon": {
+          "flip": false,
+          "donor_logit": 21.5,
+          "donor_prob": 3.8014732126612216e-05
+        },
+        "random_dir": {
+          "flip": false,
+          "donor_logit": 22.625,
+          "donor_prob": 0.00010867076343856752
+        }
+      }
+    },
+    {
+      "pair": 15,
+      "recipient": "The capital of Thailand is",
+      "donor": "The capital of Vietnam is",
+      "donor_token": " H",
+      "base_donor_logit": 23.375,
+      "base_donor_prob": 0.00013865336950402707,
+      "norms": {
+        "h_norm": 203.0693359375,
+        "err_ratio_A": 0.3278579872248629,
+        "err_ratio_B": 0.35571714684377004,
+        "recon_mse": 2.1643638610839844,
+        "dh_norm": 115.5632095336914,
+        "dh_sae_norm": 90.48929595947266,
+        "de_norm": 71.27703857421875,
+        "dh_sae_ratio": 0.7830285808485662,
+        "de_ratio": 0.6167796728892162,
+        "cos_sae_dh": 0.7871465682983398,
+        "cos_err_dh": 0.6220077276229858
+      },
+      "methods": {
+        "full_residual": {
+          "flip": true,
+          "donor_logit": 29.75,
+          "donor_prob": 0.15165208280086517
+        },
+        "sae_part": {
+          "flip": true,
+          "donor_logit": 29.75,
+          "donor_prob": 0.1527891606092453
+        },
+        "err_part": {
+          "flip": false,
+          "donor_logit": 24.75,
+          "donor_prob": 0.0005775002646259964
+        },
+        "donor_recon": {
+          "flip": true,
+          "donor_logit": 29.625,
+          "donor_prob": 0.17998650670051575
+        },
+        "rec_recon": {
+          "flip": false,
+          "donor_logit": 23.875,
+          "donor_prob": 0.00029673133394680917
+        },
+        "random_dir": {
+          "flip": false,
+          "donor_logit": 23.375,
+          "donor_prob": 0.00013857282465323806
+        }
+      }
+    },
+    {
+      "pair": 16,
+      "recipient": "The capital of Vietnam is",
+      "donor": "The capital of Ukraine is",
+      "donor_token": " Ky",
+      "base_donor_logit": 21.0,
+      "base_donor_prob": 2.342188236070797e-05,
+      "norms": {
+        "h_norm": 196.6783905029297,
+        "err_ratio_A": 0.35571714684377004,
+        "err_ratio_B": 0.34531489542470056,
+        "recon_mse": 2.3899729251861572,
+        "dh_norm": 109.0360336303711,
+        "dh_sae_norm": 90.60600280761719,
+        "de_norm": 70.35511779785156,
+        "dh_sae_ratio": 0.8309730259885278,
+        "de_ratio": 0.6452464882971869,
+        "cos_sae_dh": 0.7666754126548767,
+        "cos_err_dh": 0.5624417066574097
+      },
+      "methods": {
+        "full_residual": {
+          "flip": false,
+          "donor_logit": 29.625,
+          "donor_prob": 0.14307153224945068
+        },
+        "sae_part": {
+          "flip": false,
+          "donor_logit": 29.5,
+          "donor_prob": 0.10970474779605865
+        },
+        "err_part": {
+          "flip": false,
+          "donor_logit": 21.625,
+          "donor_prob": 4.413553324411623e-05
+        },
+        "donor_recon": {
+          "flip": true,
+          "donor_logit": 29.5,
+          "donor_prob": 0.1382395327091217
+        },
+        "rec_recon": {
+          "flip": false,
+          "donor_logit": 20.25,
+          "donor_prob": 1.5837096725590527e-05
+        },
+        "random_dir": {
+          "flip": false,
+          "donor_logit": 21.5,
+          "donor_prob": 2.6509440431254916e-05
+        }
+      }
+    },
+    {
+      "pair": 17,
+      "recipient": "The capital of Ukraine is",
+      "donor": "The capital of Portugal is",
+      "donor_token": " Lisbon",
+      "base_donor_logit": 17.625,
+      "base_donor_prob": 1.0352414392400533e-06,
+      "norms": {
+        "h_norm": 199.74839782714844,
+        "err_ratio_A": 0.34531489542470056,
+        "err_ratio_B": 0.3380946521545746,
+        "recon_mse": 2.323096752166748,
+        "dh_norm": 133.01087951660156,
+        "dh_sae_norm": 110.22245025634766,
+        "de_norm": 73.23646545410156,
+        "dh_sae_ratio": 0.8286724413591263,
+        "de_ratio": 0.5506050762182962,
+        "cos_sae_dh": 0.8347882032394409,
+        "cos_err_dh": 0.5598095655441284
+      },
+      "methods": {
+        "full_residual": {
+          "flip": true,
+          "donor_logit": 31.125,
+          "donor_prob": 0.33386367559432983
+        },
+        "sae_part": {
+          "flip": true,
+          "donor_logit": 30.375,
+          "donor_prob": 0.16078481078147888
+        },
+        "err_part": {
+          "flip": false,
+          "donor_logit": 19.5,
+          "donor_prob": 6.028716143191559e-06
+        },
+        "donor_recon": {
+          "flip": true,
+          "donor_logit": 30.375,
+          "donor_prob": 0.2097255140542984
+        },
+        "rec_recon": {
+          "flip": false,
+          "donor_logit": 17.5,
+          "donor_prob": 9.84412395155232e-07
+        },
+        "random_dir": {
+          "flip": false,
+          "donor_logit": 17.375,
+          "donor_prob": 7.987285925992182e-07
+        }
+      }
+    },
+    {
+      "pair": 18,
+      "recipient": "The capital of Portugal is",
+      "donor": "The capital of Finland is",
+      "donor_token": " Helsinki",
+      "base_donor_logit": 19.5,
+      "base_donor_prob": 2.912007403210737e-06,
+      "norms": {
+        "h_norm": 209.6962890625,
+        "err_ratio_A": 0.3380946521545746,
+        "err_ratio_B": 0.33622121640702096,
+        "recon_mse": 2.4543027877807617,
+        "dh_norm": 124.73480987548828,
+        "dh_sae_norm": 110.81623077392578,
+        "de_norm": 72.58245849609375,
+        "dh_sae_ratio": 0.8884146364959623,
+        "de_ratio": 0.5818941686650728,
+        "cos_sae_dh": 0.8164429068565369,
+        "cos_err_dh": 0.47201043367385864
+      },
+      "methods": {
+        "full_residual": {
+          "flip": true,
+          "donor_logit": 30.375,
+          "donor_prob": 0.2598881423473358
+        },
+        "sae_part": {
+          "flip": true,
+          "donor_logit": 30.75,
+          "donor_prob": 0.2614099085330963
+        },
+        "err_part": {
+          "flip": false,
+          "donor_logit": 19.875,
+          "donor_prob": 5.0930766519741155e-06
+        },
+        "donor_recon": {
+          "flip": true,
+          "donor_logit": 30.25,
+          "donor_prob": 0.22936749458312988
+        },
+        "rec_recon": {
+          "flip": false,
+          "donor_logit": 18.375,
+          "donor_prob": 1.3237493021733826e-06
+        },
+        "random_dir": {
+          "flip": false,
+          "donor_logit": 19.625,
+          "donor_prob": 3.758798357011983e-06
+        }
+      }
+    },
+    {
+      "pair": 19,
+      "recipient": "The capital of Finland is",
+      "donor": "The capital of Denmark is",
+      "donor_token": " Copenhagen",
+      "base_donor_logit": 23.5,
+      "base_donor_prob": 0.00035368147655390203,
+      "norms": {
+        "h_norm": 207.7491455078125,
+        "err_ratio_A": 0.33622121640702096,
+        "err_ratio_B": 0.34758083565162123,
+        "recon_mse": 2.382312774658203,
+        "dh_norm": 114.74531555175781,
+        "dh_sae_norm": 105.58987426757812,
+        "de_norm": 70.51114654541016,
+        "dh_sae_ratio": 0.9202107620676603,
+        "de_ratio": 0.6145013084530174,
+        "cos_sae_dh": 0.7982823848724365,
+        "cos_err_dh": 0.43191447854042053
+      },
+      "methods": {
+        "full_residual": {
+          "flip": true,
+          "donor_logit": 30.75,
+          "donor_prob": 0.3145211637020111
+        },
+        "sae_part": {
+          "flip": true,
+          "donor_logit": 29.875,
+          "donor_prob": 0.19013294577598572
+        },
+        "err_part": {
+          "flip": false,
+          "donor_logit": 24.625,
+          "donor_prob": 0.000772861996665597
+        },
+        "donor_recon": {
+          "flip": true,
+          "donor_logit": 30.0,
+          "donor_prob": 0.21560034155845642
+        },
+        "rec_recon": {
+          "flip": false,
+          "donor_logit": 23.125,
+          "donor_prob": 0.00023423877428285778
+        },
+        "random_dir": {
+          "flip": false,
+          "donor_logit": 24.0,
+          "donor_prob": 0.0006221993826329708
+        }
+      }
+    },
+    {
+      "pair": 20,
+      "recipient": "The capital of Denmark is",
+      "donor": "The capital of Austria is",
+      "donor_token": " Vienna",
+      "base_donor_logit": 22.75,
+      "base_donor_prob": 0.00011528990580700338,
+      "norms": {
+        "h_norm": 204.7140655517578,
+        "err_ratio_A": 0.34758083565162123,
+        "err_ratio_B": 0.3336927131874654,
+        "recon_mse": 2.4721627235412598,
+        "dh_norm": 122.31366729736328,
+        "dh_sae_norm": 102.0687026977539,
+        "de_norm": 64.39934539794922,
+        "dh_sae_ratio": 0.8344832180496101,
+        "de_ratio": 0.5265098072922956,
+        "cos_sae_dh": 0.8503164052963257,
+        "cos_err_dh": 0.5516046285629272
+      },
+      "methods": {
+        "full_residual": {
+          "flip": true,
+          "donor_logit": 30.625,
+          "donor_prob": 0.31121397018432617
+        },
+        "sae_part": {
+          "flip": true,
+          "donor_logit": 30.875,
+          "donor_prob": 0.3184139132499695
+        },
+        "err_part": {
+          "flip": false,
+          "donor_logit": 23.25,
+          "donor_prob": 0.0002042881096713245
+        },
+        "donor_recon": {
+          "flip": true,
+          "donor_logit": 30.25,
+          "donor_prob": 0.2571353018283844
+        },
+        "rec_recon": {
+          "flip": false,
+          "donor_logit": 22.625,
+          "donor_prob": 0.00014523182471748441
+        },
+        "random_dir": {
+          "flip": false,
+          "donor_logit": 22.625,
+          "donor_prob": 0.0001253107620868832
+        }
+      }
+    },
+    {
+      "pair": 21,
+      "recipient": "The capital of Austria is",
+      "donor": "The capital of Belgium is",
+      "donor_token": " Brussels",
+      "base_donor_logit": 22.75,
+      "base_donor_prob": 0.00011255648860242218,
+      "norms": {
+        "h_norm": 203.75205993652344,
+        "err_ratio_A": 0.3336927131874654,
+        "err_ratio_B": 0.3457989696341016,
+        "recon_mse": 2.2571866512298584,
+        "dh_norm": 121.39238739013672,
+        "dh_sae_norm": 103.9507827758789,
+        "de_norm": 69.43228912353516,
+        "dh_sae_ratio": 0.8563204415924041,
+        "de_ratio": 0.5719657600965515,
+        "cos_sae_dh": 0.8210360407829285,
+        "cos_err_dh": 0.5191395282745361
+      },
+      "methods": {
+        "full_residual": {
+          "flip": true,
+          "donor_logit": 29.75,
+          "donor_prob": 0.21024632453918457
+        },
+        "sae_part": {
+          "flip": true,
+          "donor_logit": 29.75,
+          "donor_prob": 0.17656512558460236
+        },
+        "err_part": {
+          "flip": false,
+          "donor_logit": 23.25,
+          "donor_prob": 0.00014264482888393104
+        },
+        "donor_recon": {
+          "flip": true,
+          "donor_logit": 29.125,
+          "donor_prob": 0.1612289398908615
+        },
+        "rec_recon": {
+          "flip": false,
+          "donor_logit": 21.375,
+          "donor_prob": 3.7840094591956586e-05
+        },
+        "random_dir": {
+          "flip": false,
+          "donor_logit": 23.0,
+          "donor_prob": 0.00012427257024683058
+        }
+      }
+    },
+    {
+      "pair": 22,
+      "recipient": "The capital of Belgium is",
+      "donor": "The capital of Netherlands is",
+      "donor_token": " Amsterdam",
+      "base_donor_logit": 24.375,
+      "base_donor_prob": 0.0008361721993423998,
+      "norms": {
+        "h_norm": 204.35369873046875,
+        "err_ratio_A": 0.3457989696341016,
+        "err_ratio_B": 0.3795276850808229,
+        "recon_mse": 2.4382734298706055,
+        "dh_norm": 127.87801361083984,
+        "dh_sae_norm": 100.17864227294922,
+        "de_norm": 78.0272216796875,
+        "dh_sae_ratio": 0.7833922301750282,
+        "de_ratio": 0.6101691719824521,
+        "cos_sae_dh": 0.7923214435577393,
+        "cos_err_dh": 0.6216334700584412
+      },
+      "methods": {
+        "full_residual": {
+          "flip": true,
+          "donor_logit": 29.75,
+          "donor_prob": 0.14782194793224335
+        },
+        "sae_part": {
+          "flip": true,
+          "donor_logit": 29.625,
+          "donor_prob": 0.1250910609960556
+        },
+        "err_part": {
+          "flip": false,
+          "donor_logit": 24.25,
+          "donor_prob": 0.0006637017941102386
+        },
+        "donor_recon": {
+          "flip": true,
+          "donor_logit": 29.25,
+          "donor_prob": 0.12247125804424286
+        },
+        "rec_recon": {
+          "flip": false,
+          "donor_logit": 23.375,
+          "donor_prob": 0.000423611665610224
+        },
+        "random_dir": {
+          "flip": false,
+          "donor_logit": 24.5,
+          "donor_prob": 0.0006978327874094248
+        }
+      }
+    },
+    {
+      "pair": 23,
+      "recipient": "The capital of Netherlands is",
+      "donor": "The capital of New Zealand is",
+      "donor_token": " Wellington",
+      "base_donor_logit": 21.75,
+      "base_donor_prob": 2.9273860491230153e-05,
+      "norms": {
+        "h_norm": 206.49790954589844,
+        "err_ratio_A": 0.3795276850808229,
+        "err_ratio_B": 0.3484047940443899,
+        "recon_mse": 2.999081611633301,
+        "dh_norm": 140.7736053466797,
+        "dh_sae_norm": 113.09153747558594,
+        "de_norm": 82.99321746826172,
+        "dh_sae_ratio": 0.8033575413308297,
+        "de_ratio": 0.5895509833954723,
+        "cos_sae_dh": 0.8077430725097656,
+        "cos_err_dh": 0.595526933670044
+      },
+      "methods": {
+        "full_residual": {
+          "flip": true,
+          "donor_logit": 31.375,
+          "donor_prob": 0.24998688697814941
+        },
+        "sae_part": {
+          "flip": true,
+          "donor_logit": 31.0,
+          "donor_prob": 0.19925116002559662
+        },
+        "err_part": {
+          "flip": false,
+          "donor_logit": 23.25,
+          "donor_prob": 0.00011494725185912102
+        },
+        "donor_recon": {
+          "flip": true,
+          "donor_logit": 31.25,
+          "donor_prob": 0.28929251432418823
+        },
+        "rec_recon": {
+          "flip": false,
+          "donor_logit": 21.75,
+          "donor_prob": 3.880428266711533e-05
+        },
+        "random_dir": {
+          "flip": false,
+          "donor_logit": 22.5,
+          "donor_prob": 7.581273530377075e-05
+        }
+      }
+    },
+    {
+      "pair": 24,
+      "recipient": "The capital of New Zealand is",
+      "donor": "The capital of Russia is",
+      "donor_token": " Moscow",
+      "base_donor_logit": 18.75,
+      "base_donor_prob": 1.180945105261344e-06,
+      "norms": {
+        "h_norm": 207.15603637695312,
+        "err_ratio_A": 0.3484047940443899,
+        "err_ratio_B": 0.3137484935416146,
+        "recon_mse": 2.5435099601745605,
+        "dh_norm": 136.3590087890625,
+        "dh_sae_norm": 114.2422866821289,
+        "de_norm": 74.6009292602539,
+        "dh_sae_ratio": 0.8378052003799221,
+        "de_ratio": 0.5470920471096676,
+        "cos_sae_dh": 0.8370727896690369,
+        "cos_err_dh": 0.5459704399108887
+      },
+      "methods": {
+        "full_residual": {
+          "flip": true,
+          "donor_logit": 30.25,
+          "donor_prob": 0.17149657011032104
+        },
+        "sae_part": {
+          "flip": true,
+          "donor_logit": 30.375,
+          "donor_prob": 0.175237238407135
+        },
+        "err_part": {
+          "flip": false,
+          "donor_logit": 19.0,
+          "donor_prob": 1.969627192011103e-06
+        },
+        "donor_recon": {
+          "flip": true,
+          "donor_logit": 30.125,
+          "donor_prob": 0.1657763123512268
+        },
+        "rec_recon": {
+          "flip": false,
+          "donor_logit": 18.125,
+          "donor_prob": 9.713344297779258e-07
+        },
+        "random_dir": {
+          "flip": false,
+          "donor_logit": 19.125,
+          "donor_prob": 2.08165238291258e-06
+        }
+      }
+    },
+    {
+      "pair": 25,
+      "recipient": "The capital of Russia is",
+      "donor": "The capital of Chile is",
+      "donor_token": " Santiago",
+      "base_donor_logit": 20.125,
+      "base_donor_prob": 7.078503131197067e-06,
+      "norms": {
+        "h_norm": 199.2230987548828,
+        "err_ratio_A": 0.3137484935416146,
+        "err_ratio_B": 0.34656355305155995,
+        "recon_mse": 1.9077117443084717,
+        "dh_norm": 129.42987060546875,
+        "dh_sae_norm": 115.97154235839844,
+        "de_norm": 70.06067657470703,
+        "dh_sae_ratio": 0.8960183751701707,
+        "de_ratio": 0.541302222176109,
+        "cos_sae_dh": 0.8425277471542358,
+        "cos_err_dh": 0.4527590274810791
+      },
+      "methods": {
+        "full_residual": {
+          "flip": true,
+          "donor_logit": 31.0,
+          "donor_prob": 0.3598089814186096
+        },
+        "sae_part": {
+          "flip": true,
+          "donor_logit": 30.375,
+          "donor_prob": 0.25200772285461426
+        },
+        "err_part": {
+          "flip": false,
+          "donor_logit": 20.5,
+          "donor_prob": 9.404202501173131e-06
+        },
+        "donor_recon": {
+          "flip": true,
+          "donor_logit": 30.625,
+          "donor_prob": 0.32557469606399536
+        },
+        "rec_recon": {
+          "flip": false,
+          "donor_logit": 20.25,
+          "donor_prob": 8.472163244732656e-06
+        },
+        "random_dir": {
+          "flip": false,
+          "donor_logit": 21.0,
+          "donor_prob": 1.875161069619935e-05
+        }
+      }
+    },
+    {
+      "pair": 26,
+      "recipient": "The capital of Chile is",
+      "donor": "The capital of Colombia is",
+      "donor_token": " Bog",
+      "base_donor_logit": 22.5,
+      "base_donor_prob": 8.826871635392308e-05,
+      "norms": {
+        "h_norm": 207.91436767578125,
+        "err_ratio_A": 0.34656355305155995,
+        "err_ratio_B": 0.3290976739197118,
+        "recon_mse": 2.535156726837158,
+        "dh_norm": 108.46234130859375,
+        "dh_sae_norm": 76.90206909179688,
+        "de_norm": 68.5970458984375,
+        "dh_sae_ratio": 0.7090209206621932,
+        "de_ratio": 0.6324503516226581,
+        "cos_sae_dh": 0.7776338458061218,
+        "cos_err_dh": 0.7093701958656311
+      },
+      "methods": {
+        "full_residual": {
+          "flip": true,
+          "donor_logit": 28.5,
+          "donor_prob": 0.12000346183776855
+        },
+        "sae_part": {
+          "flip": false,
+          "donor_logit": 28.125,
+          "donor_prob": 0.07945515215396881
+        },
+        "err_part": {
+          "flip": false,
+          "donor_logit": 25.25,
+          "donor_prob": 0.0018430576892569661
+        },
+        "donor_recon": {
+          "flip": false,
+          "donor_logit": 27.75,
+          "donor_prob": 0.09149060398340225
+        },
+        "rec_recon": {
+          "flip": false,
+          "donor_logit": 22.5,
+          "donor_prob": 0.00011598458513617516
+        },
+        "random_dir": {
+          "flip": false,
+          "donor_logit": 22.25,
+          "donor_prob": 7.899718184489757e-05
+        }
+      }
+    },
+    {
+      "pair": 27,
+      "recipient": "The capital of Colombia is",
+      "donor": "The capital of Cuba is",
+      "donor_token": " Havana",
+      "base_donor_logit": 22.125,
+      "base_donor_prob": 0.00023564620641991496,
+      "norms": {
+        "h_norm": 209.97232055664062,
+        "err_ratio_A": 0.3290976739197118,
+        "err_ratio_B": 0.32870720557169947,
+        "recon_mse": 2.331544876098633,
+        "dh_norm": 124.95631408691406,
+        "dh_sae_norm": 92.62547302246094,
+        "de_norm": 76.1343765258789,
+        "dh_sae_ratio": 0.7412628461338419,
+        "de_ratio": 0.6092879506106639,
+        "cos_sae_dh": 0.7947509288787842,
+        "cos_err_dh": 0.6743618845939636
+      },
+      "methods": {
+        "full_residual": {
+          "flip": true,
+          "donor_logit": 29.75,
+          "donor_prob": 0.20911678671836853
+        },
+        "sae_part": {
+          "flip": false,
+          "donor_logit": 28.5,
+          "donor_prob": 0.06640161573886871
+        },
+        "err_part": {
+          "flip": false,
+          "donor_logit": 23.5,
+          "donor_prob": 0.0006603995570912957
+        },
+        "donor_recon": {
+          "flip": false,
+          "donor_logit": 28.375,
+          "donor_prob": 0.08313383907079697
+        },
+        "rec_recon": {
+          "flip": false,
+          "donor_logit": 21.0,
+          "donor_prob": 0.00012520235031843185
+        },
+        "random_dir": {
+          "flip": false,
+          "donor_logit": 22.0,
+          "donor_prob": 0.00020692312682513148
+        }
+      }
+    },
+    {
+      "pair": 28,
+      "recipient": "The capital of Cuba is",
+      "donor": "The capital of Kenya is",
+      "donor_token": " Nairobi",
+      "base_donor_logit": 16.25,
+      "base_donor_prob": 4.480537825202191e-07,
+      "norms": {
+        "h_norm": 210.4226531982422,
+        "err_ratio_A": 0.32870720557169947,
+        "err_ratio_B": 0.33551020181148244,
+        "recon_mse": 2.336003303527832,
+        "dh_norm": 140.7728271484375,
+        "dh_sae_norm": 113.62207794189453,
+        "de_norm": 80.86514282226562,
+        "dh_sae_ratio": 0.8071307527416869,
+        "de_ratio": 0.5744371585078493,
+        "cos_sae_dh": 0.8186295032501221,
+        "cos_err_dh": 0.5905938148498535
+      },
+      "methods": {
+        "full_residual": {
+          "flip": true,
+          "donor_logit": 29.25,
+          "donor_prob": 0.21842075884342194
+        },
+        "sae_part": {
+          "flip": true,
+          "donor_logit": 29.25,
+          "donor_prob": 0.16317476332187653
+        },
+        "err_part": {
+          "flip": false,
+          "donor_logit": 18.25,
+          "donor_prob": 3.6341803024697583e-06
+        },
+        "donor_recon": {
+          "flip": true,
+          "donor_logit": 28.875,
+          "donor_prob": 0.1891929805278778
+        },
+        "rec_recon": {
+          "flip": false,
+          "donor_logit": 16.125,
+          "donor_prob": 6.240616130526178e-07
+        },
+        "random_dir": {
+          "flip": false,
+          "donor_logit": 15.1875,
+          "donor_prob": 3.060382027797459e-07
+        }
+      }
+    },
+    {
+      "pair": 29,
+      "recipient": "The capital of Kenya is",
+      "donor": "The capital of Pakistan is",
+      "donor_token": " Islamabad",
+      "base_donor_logit": 18.125,
+      "base_donor_prob": 2.2326717044052202e-06,
+      "norms": {
+        "h_norm": 203.01654052734375,
+        "err_ratio_A": 0.33551020181148244,
+        "err_ratio_B": 0.3477740514842016,
+        "recon_mse": 2.265397310256958,
+        "dh_norm": 119.85311889648438,
+        "dh_sae_norm": 108.63472747802734,
+        "de_norm": 67.36693572998047,
+        "dh_sae_ratio": 0.9063988361608919,
+        "de_ratio": 0.5620791210962468,
+        "cos_sae_dh": 0.8305537700653076,
+        "cos_err_dh": 0.43977266550064087
+      },
+      "methods": {
+        "full_residual": {
+          "flip": true,
+          "donor_logit": 29.0,
+          "donor_prob": 0.1681084781885147
+        },
+        "sae_part": {
+          "flip": true,
+          "donor_logit": 28.625,
+          "donor_prob": 0.11174390465021133
+        },
+        "err_part": {
+          "flip": false,
+          "donor_logit": 18.5,
+          "donor_prob": 2.7742282782128314e-06
+        },
+        "donor_recon": {
+          "flip": true,
+          "donor_logit": 28.375,
+          "donor_prob": 0.13695089519023895
+        },
+        "rec_recon": {
+          "flip": false,
+          "donor_logit": 18.125,
+          "donor_prob": 2.7614144073595526e-06
+        },
+        "random_dir": {
+          "flip": false,
+          "donor_logit": 18.5,
+          "donor_prob": 2.8852880404883763e-06
+        }
+      }
+    },
+    {
+      "pair": 30,
+      "recipient": "The capital of Pakistan is",
+      "donor": "The capital of Indonesia is",
+      "donor_token": " Jakarta",
+      "base_donor_logit": 20.75,
+      "base_donor_prob": 3.481492240098305e-05,
+      "norms": {
+        "h_norm": 202.2833709716797,
+        "err_ratio_A": 0.3477740514842016,
+        "err_ratio_B": 0.33152896779751395,
+        "recon_mse": 2.4164888858795166,
+        "dh_norm": 124.11451721191406,
+        "dh_sae_norm": 120.36800384521484,
+        "de_norm": 68.79940032958984,
+        "dh_sae_ratio": 0.9698140600240714,
+        "de_ratio": 0.5543219429530607,
+        "cos_sae_dh": 0.8420514464378357,
+        "cos_err_dh": 0.33079469203948975
+      },
+      "methods": {
+        "full_residual": {
+          "flip": true,
+          "donor_logit": 31.25,
+          "donor_prob": 0.2962423264980316
+        },
+        "sae_part": {
+          "flip": true,
+          "donor_logit": 31.0,
+          "donor_prob": 0.217722088098526
+        },
+        "err_part": {
+          "flip": false,
+          "donor_logit": 20.75,
+          "donor_prob": 3.528584056766704e-05
+        },
+        "donor_recon": {
+          "flip": true,
+          "donor_logit": 30.875,
+          "donor_prob": 0.2380615770816803
+        },
+        "rec_recon": {
+          "flip": false,
+          "donor_logit": 20.0,
+          "donor_prob": 2.240926551166922e-05
+        },
+        "random_dir": {
+          "flip": false,
+          "donor_logit": 21.25,
+          "donor_prob": 4.1117695218417794e-05
+        }
+      }
+    },
+    {
+      "pair": 31,
+      "recipient": "The capital of Indonesia is",
+      "donor": "The capital of Malaysia is",
+      "donor_token": " Kuala",
+      "base_donor_logit": 24.75,
+      "base_donor_prob": 0.0004473455192055553,
+      "norms": {
+        "h_norm": 205.8673553466797,
+        "err_ratio_A": 0.33152896779751395,
+        "err_ratio_B": 0.34861465854267176,
+        "recon_mse": 2.274510622024536,
+        "dh_norm": 109.70541381835938,
+        "dh_sae_norm": 91.5514907836914,
+        "de_norm": 69.30068969726562,
+        "dh_sae_ratio": 0.8345211744542846,
+        "de_ratio": 0.6316979926989476,
+        "cos_sae_dh": 0.7773219347000122,
+        "cos_err_dh": 0.556133508682251
+      },
+      "methods": {
+        "full_residual": {
+          "flip": true,
+          "donor_logit": 30.125,
+          "donor_prob": 0.21515999734401703
+        },
+        "sae_part": {
+          "flip": false,
+          "donor_logit": 29.75,
+          "donor_prob": 0.14806264638900757
+        },
+        "err_part": {
+          "flip": false,
+          "donor_logit": 25.125,
+          "donor_prob": 0.0006572108250111341
+        },
+        "donor_recon": {
+          "flip": true,
+          "donor_logit": 29.75,
+          "donor_prob": 0.15448467433452606
+        },
+        "rec_recon": {
+          "flip": false,
+          "donor_logit": 23.375,
+          "donor_prob": 0.0001350684033241123
+        },
+        "random_dir": {
+          "flip": false,
+          "donor_logit": 25.625,
+          "donor_prob": 0.0008597034611739218
+        }
+      }
+    },
+    {
+      "pair": 32,
+      "recipient": "The capital of Malaysia is",
+      "donor": "The capital of Philippines is",
+      "donor_token": " Manila",
+      "base_donor_logit": 23.0,
+      "base_donor_prob": 0.0001552693429403007,
+      "norms": {
+        "h_norm": 200.6884307861328,
+        "err_ratio_A": 0.34861465854267176,
+        "err_ratio_B": 0.3766813033107603,
+        "recon_mse": 2.390044689178467,
+        "dh_norm": 126.96037292480469,
+        "dh_sae_norm": 99.74309539794922,
+        "de_norm": 79.69001007080078,
+        "dh_sae_ratio": 0.7856238375813819,
+        "de_ratio": 0.627676244445174,
+        "cos_sae_dh": 0.7785069942474365,
+        "cos_err_dh": 0.6187684535980225
+      },
+      "methods": {
+        "full_residual": {
+          "flip": true,
+          "donor_logit": 30.25,
+          "donor_prob": 0.1805054098367691
+        },
+        "sae_part": {
+          "flip": false,
+          "donor_logit": 29.375,
+          "donor_prob": 0.08045786619186401
+        },
+        "err_part": {
+          "flip": false,
+          "donor_logit": 25.75,
+          "donor_prob": 0.0015007590409368277
+        },
+        "donor_recon": {
+          "flip": false,
+          "donor_logit": 29.375,
+          "donor_prob": 0.09964723885059357
+        },
+        "rec_recon": {
+          "flip": false,
+          "donor_logit": 23.125,
+          "donor_prob": 0.0001942436647368595
+        },
+        "random_dir": {
+          "flip": false,
+          "donor_logit": 23.5,
+          "donor_prob": 0.00023476267233490944
+        }
+      }
+    },
+    {
+      "pair": 33,
+      "recipient": "The capital of Philippines is",
+      "donor": "The capital of Singapore is",
+      "donor_token": " Singapore",
+      "base_donor_logit": 23.5,
+      "base_donor_prob": 0.00010085913527291268,
+      "norms": {
+        "h_norm": 207.22933959960938,
+        "err_ratio_A": 0.3766813033107603,
+        "err_ratio_B": 0.34405534246770064,
+        "recon_mse": 2.9752306938171387,
+        "dh_norm": 139.77084350585938,
+        "dh_sae_norm": 113.43976593017578,
+        "de_norm": 88.6113052368164,
+        "dh_sae_ratio": 0.8116125157777948,
+        "de_ratio": 0.6339756061721205,
+        "cos_sae_dh": 0.7742549180984497,
+        "cos_err_dh": 0.5861505270004272
+      },
+      "methods": {
+        "full_residual": {
+          "flip": false,
+          "donor_logit": 30.25,
+          "donor_prob": 0.07986811548471451
+        },
+        "sae_part": {
+          "flip": false,
+          "donor_logit": 30.0,
+          "donor_prob": 0.04975457489490509
+        },
+        "err_part": {
+          "flip": false,
+          "donor_logit": 26.125,
+          "donor_prob": 0.0012684415560215712
+        },
+        "donor_recon": {
+          "flip": false,
+          "donor_logit": 29.875,
+          "donor_prob": 0.057629816234111786
+        },
+        "rec_recon": {
+          "flip": false,
+          "donor_logit": 23.0,
+          "donor_prob": 7.418643508572131e-05
+        },
+        "random_dir": {
+          "flip": false,
+          "donor_logit": 23.75,
+          "donor_prob": 0.0001272163208341226
+        }
+      }
+    },
+    {
+      "pair": 34,
+      "recipient": "The capital of Singapore is",
+      "donor": "The capital of Hungary is",
+      "donor_token": " Budapest",
+      "base_donor_logit": 16.25,
+      "base_donor_prob": 2.390842723798414e-07,
+      "norms": {
+        "h_norm": 210.2211151123047,
+        "err_ratio_A": 0.34405534246770064,
+        "err_ratio_B": 0.3336528856611356,
+        "recon_mse": 2.5543437004089355,
+        "dh_norm": 145.69163513183594,
+        "dh_sae_norm": 125.10908508300781,
+        "de_norm": 80.88407135009766,
+        "dh_sae_ratio": 0.8587252450684358,
+        "de_ratio": 0.5551730631405526,
+        "cos_sae_dh": 0.8321589231491089,
+        "cos_err_dh": 0.5140810012817383
+      },
+      "methods": {
+        "full_residual": {
+          "flip": true,
+          "donor_logit": 30.5,
+          "donor_prob": 0.3554154634475708
+        },
+        "sae_part": {
+          "flip": true,
+          "donor_logit": 30.5,
+          "donor_prob": 0.3016963005065918
+        },
+        "err_part": {
+          "flip": false,
+          "donor_logit": 18.0,
+          "donor_prob": 1.271633095711877e-06
+        },
+        "donor_recon": {
+          "flip": true,
+          "donor_logit": 30.25,
+          "donor_prob": 0.345823734998703
+        },
+        "rec_recon": {
+          "flip": false,
+          "donor_logit": 16.0,
+          "donor_prob": 2.0594200123014161e-07
+        },
+        "random_dir": {
+          "flip": false,
+          "donor_logit": 16.375,
+          "donor_prob": 1.6912656519707525e-07
+        }
+      }
+    },
+    {
+      "pair": 35,
+      "recipient": "The capital of Hungary is",
+      "donor": "The capital of Czechia is",
+      "donor_token": " Prague",
+      "base_donor_logit": 25.0,
+      "base_donor_prob": 0.0008242218755185604,
+      "norms": {
+        "h_norm": 211.31991577148438,
+        "err_ratio_A": 0.3336528856611356,
+        "err_ratio_B": 0.4437871676515218,
+        "recon_mse": 2.427396297454834,
+        "dh_norm": 134.41661071777344,
+        "dh_sae_norm": 104.11050415039062,
+        "de_norm": 89.61538696289062,
+        "dh_sae_ratio": 0.7745360011270072,
+        "de_ratio": 0.6666987545984927,
+        "cos_sae_dh": 0.7458780407905579,
+        "cos_err_dh": 0.6334054470062256
+      },
+      "methods": {
+        "full_residual": {
+          "flip": false,
+          "donor_logit": 29.25,
+          "donor_prob": 0.08646628260612488
+        },
+        "sae_part": {
+          "flip": false,
+          "donor_logit": 28.75,
+          "donor_prob": 0.05584366247057915
+        },
+        "err_part": {
+          "flip": false,
+          "donor_logit": 24.375,
+          "donor_prob": 0.0005494510987773538
+        },
+        "donor_recon": {
+          "flip": false,
+          "donor_logit": 28.625,
+          "donor_prob": 0.06617173552513123
+        },
+        "rec_recon": {
+          "flip": false,
+          "donor_logit": 24.5,
+          "donor_prob": 0.0006178805488161743
+        },
+        "random_dir": {
+          "flip": false,
+          "donor_logit": 24.75,
+          "donor_prob": 0.0009171804995276034
+        }
+      }
+    },
+    {
+      "pair": 36,
+      "recipient": "The capital of Czechia is",
+      "donor": "The capital of Romania is",
+      "donor_token": " Buch",
+      "base_donor_logit": 19.625,
+      "base_donor_prob": 3.0041341233300045e-05,
+      "norms": {
+        "h_norm": 191.14205932617188,
+        "err_ratio_A": 0.4437871676515218,
+        "err_ratio_B": 0.33728386018506895,
+        "recon_mse": 3.5134358406066895,
+        "dh_norm": 129.15023803710938,
+        "dh_sae_norm": 104.4601821899414,
+        "de_norm": 87.8604507446289,
+        "dh_sae_ratio": 0.8088268653436438,
+        "de_ratio": 0.6802964677415682,
+        "cos_sae_dh": 0.7364974021911621,
+        "cos_err_dh": 0.5943015813827515
+      },
+      "methods": {
+        "full_residual": {
+          "flip": false,
+          "donor_logit": 26.875,
+          "donor_prob": 0.06139944866299629
+        },
+        "sae_part": {
+          "flip": false,
+          "donor_logit": 25.125,
+          "donor_prob": 0.01364754606038332
+        },
+        "err_part": {
+          "flip": false,
+          "donor_logit": 20.375,
+          "donor_prob": 6.220205978024751e-05
+        },
+        "donor_recon": {
+          "flip": false,
+          "donor_logit": 26.875,
+          "donor_prob": 0.07928751409053802
+        },
+        "rec_recon": {
+          "flip": false,
+          "donor_logit": 19.625,
+          "donor_prob": 3.9606005884706974e-05
+        },
+        "random_dir": {
+          "flip": false,
+          "donor_logit": 19.625,
+          "donor_prob": 3.271655077696778e-05
+        }
+      }
+    },
+    {
+      "pair": 37,
+      "recipient": "The capital of Romania is",
+      "donor": "The capital of Bulgaria is",
+      "donor_token": " Sofia",
+      "base_donor_logit": 22.125,
+      "base_donor_prob": 0.00030083139427006245,
+      "norms": {
+        "h_norm": 205.97776794433594,
+        "err_ratio_A": 0.33728386018506895,
+        "err_ratio_B": 0.3482488077556877,
+        "recon_mse": 2.356686592102051,
+        "dh_norm": 105.6780014038086,
+        "dh_sae_norm": 84.45551300048828,
+        "de_norm": 65.48443603515625,
+        "dh_sae_ratio": 0.799177803124537,
+        "de_ratio": 0.6196600537980613,
+        "cos_sae_dh": 0.7849984169006348,
+        "cos_err_dh": 0.6013728380203247
+      },
+      "methods": {
+        "full_residual": {
+          "flip": true,
+          "donor_logit": 29.625,
+          "donor_prob": 0.3980841636657715
+        },
+        "sae_part": {
+          "flip": false,
+          "donor_logit": 28.0,
+          "donor_prob": 0.10163795202970505
+        },
+        "err_part": {
+          "flip": false,
+          "donor_logit": 24.0,
+          "donor_prob": 0.0014169048517942429
+        },
+        "donor_recon": {
+          "flip": false,
+          "donor_logit": 27.625,
+          "donor_prob": 0.09605547785758972
+        },
+        "rec_recon": {
+          "flip": false,
+          "donor_logit": 22.5,
+          "donor_prob": 0.00045393483014777303
+        },
+        "random_dir": {
+          "flip": false,
+          "donor_logit": 23.0,
+          "donor_prob": 0.0005826217238791287
+        }
+      }
+    },
+    {
+      "pair": 38,
+      "recipient": "The capital of Bulgaria is",
+      "donor": "The capital of Croatia is",
+      "donor_token": " Zag",
+      "base_donor_logit": 21.0,
+      "base_donor_prob": 5.927285019424744e-05,
+      "norms": {
+        "h_norm": 209.51258850097656,
+        "err_ratio_A": 0.3482488077556877,
+        "err_ratio_B": 0.34758325555717906,
+        "recon_mse": 2.5993785858154297,
+        "dh_norm": 119.2163314819336,
+        "dh_sae_norm": 98.30110931396484,
+        "de_norm": 74.92559051513672,
+        "dh_sae_ratio": 0.8245607635465689,
+        "de_ratio": 0.628484282176478,
+        "cos_sae_dh": 0.7791469097137451,
+        "cos_err_dh": 0.5689020752906799
+      },
+      "methods": {
+        "full_residual": {
+          "flip": true,
+          "donor_logit": 30.75,
+          "donor_prob": 0.5651742219924927
+        },
+        "sae_part": {
+          "flip": true,
+          "donor_logit": 30.5,
+          "donor_prob": 0.4332592487335205
+        },
+        "err_part": {
+          "flip": false,
+          "donor_logit": 22.625,
+          "donor_prob": 0.00030461905407719314
+        },
+        "donor_recon": {
+          "flip": true,
+          "donor_logit": 30.75,
+          "donor_prob": 0.6144719123840332
+        },
+        "rec_recon": {
+          "flip": false,
+          "donor_logit": 20.375,
+          "donor_prob": 5.050137042417191e-05
+        },
+        "random_dir": {
+          "flip": false,
+          "donor_logit": 20.25,
+          "donor_prob": 4.933424133923836e-05
+        }
+      }
+    },
+    {
+      "pair": 39,
+      "recipient": "The capital of Croatia is",
+      "donor": "The capital of Iceland is",
+      "donor_token": " Rey",
+      "base_donor_logit": 18.25,
+      "base_donor_prob": 3.455836122157052e-06,
+      "norms": {
+        "h_norm": 205.1968536376953,
+        "err_ratio_A": 0.34758325555717906,
+        "err_ratio_B": 0.35805350767259175,
+        "recon_mse": 2.4838714599609375,
+        "dh_norm": 135.2510986328125,
+        "dh_sae_norm": 113.61027526855469,
+        "de_norm": 82.3699951171875,
+        "dh_sae_ratio": 0.8399952119944666,
+        "de_ratio": 0.6090153495966026,
+        "cos_sae_dh": 0.7944641709327698,
+        "cos_err_dh": 0.5462159514427185
+      },
+      "methods": {
+        "full_residual": {
+          "flip": true,
+          "donor_logit": 28.25,
+          "donor_prob": 0.13364847004413605
+        },
+        "sae_part": {
+          "flip": false,
+          "donor_logit": 27.75,
+          "donor_prob": 0.06746578216552734
+        },
+        "err_part": {
+          "flip": false,
+          "donor_logit": 18.75,
+          "donor_prob": 6.897837465658085e-06
+        },
+        "donor_recon": {
+          "flip": false,
+          "donor_logit": 27.25,
+          "donor_prob": 0.04259347915649414
+        },
+        "rec_recon": {
+          "flip": false,
+          "donor_logit": 17.125,
+          "donor_prob": 1.0535424053159659e-06
+        },
+        "random_dir": {
+          "flip": false,
+          "donor_logit": 20.25,
+          "donor_prob": 1.4926928997738287e-05
+        }
+      }
+    },
+    {
+      "pair": 40,
+      "recipient": "The capital of Iceland is",
+      "donor": "The capital of Iran is",
+      "donor_token": " Tehran",
+      "base_donor_logit": 15.125,
+      "base_donor_prob": 1.2534373183825664e-07,
+      "norms": {
+        "h_norm": 218.1716766357422,
+        "err_ratio_A": 0.35805350767259175,
+        "err_ratio_B": 0.31444014480593613,
+        "recon_mse": 2.9796323776245117,
+        "dh_norm": 141.5540008544922,
+        "dh_sae_norm": 122.09899139404297,
+        "de_norm": 80.29598236083984,
+        "dh_sae_ratio": 0.8625612180297999,
+        "de_ratio": 0.5672462938251958,
+        "cos_sae_dh": 0.824430525302887,
+        "cos_err_dh": 0.5092644095420837
+      },
+      "methods": {
+        "full_residual": {
+          "flip": true,
+          "donor_logit": 30.625,
+          "donor_prob": 0.27677926421165466
+        },
+        "sae_part": {
+          "flip": true,
+          "donor_logit": 30.375,
+          "donor_prob": 0.2047429084777832
+        },
+        "err_part": {
+          "flip": false,
+          "donor_logit": 15.25,
+          "donor_prob": 1.946954029108383e-07
+        },
+        "donor_recon": {
+          "flip": true,
+          "donor_logit": 30.5,
+          "donor_prob": 0.2412446141242981
+        },
+        "rec_recon": {
+          "flip": false,
+          "donor_logit": 15.375,
+          "donor_prob": 1.7394394546954572e-07
+        },
+        "random_dir": {
+          "flip": false,
+          "donor_logit": 14.3125,
+          "donor_prob": 8.2806529633217e-08
+        }
+      }
+    },
+    {
+      "pair": 41,
+      "recipient": "The capital of Iran is",
+      "donor": "The capital of Iraq is",
+      "donor_token": " Baghdad",
+      "base_donor_logit": 25.875,
+      "base_donor_prob": 0.0015751125756651163,
+      "norms": {
+        "h_norm": 204.1221923828125,
+        "err_ratio_A": 0.31444014480593613,
+        "err_ratio_B": 0.3245099532562761,
+        "recon_mse": 2.0115299224853516,
+        "dh_norm": 117.1053695678711,
+        "dh_sae_norm": 103.5948257446289,
+        "de_norm": 58.61697769165039,
+        "dh_sae_ratio": 0.8846291688152461,
+        "de_ratio": 0.5005490175894717,
+        "cos_sae_dh": 0.8659105896949768,
+        "cos_err_dh": 0.4674672484397888
+      },
+      "methods": {
+        "full_residual": {
+          "flip": true,
+          "donor_logit": 31.0,
+          "donor_prob": 0.28480011224746704
+        },
+        "sae_part": {
+          "flip": true,
+          "donor_logit": 30.625,
+          "donor_prob": 0.23343588411808014
+        },
+        "err_part": {
+          "flip": false,
+          "donor_logit": 26.375,
+          "donor_prob": 0.0023586219176650047
+        },
+        "donor_recon": {
+          "flip": true,
+          "donor_logit": 30.5,
+          "donor_prob": 0.2288626730442047
+        },
+        "rec_recon": {
+          "flip": false,
+          "donor_logit": 25.625,
+          "donor_prob": 0.0012583808274939656
+        },
+        "random_dir": {
+          "flip": false,
+          "donor_logit": 26.375,
+          "donor_prob": 0.0028093066066503525
+        }
+      }
+    },
+    {
+      "pair": 42,
+      "recipient": "The capital of Iraq is",
+      "donor": "The capital of Lebanon is",
+      "donor_token": " Beirut",
+      "base_donor_logit": 23.125,
+      "base_donor_prob": 0.00016217990196309984,
+      "norms": {
+        "h_norm": 207.76284790039062,
+        "err_ratio_A": 0.3245099532562761,
+        "err_ratio_B": 0.3514988986606583,
+        "recon_mse": 2.219534397125244,
+        "dh_norm": 123.16071319580078,
+        "dh_sae_norm": 106.19027709960938,
+        "de_norm": 70.71931457519531,
+        "dh_sae_ratio": 0.862209014093539,
+        "de_ratio": 0.5742035162037853,
+        "cos_sae_dh": 0.8198097944259644,
+        "cos_err_dh": 0.51053786277771
+      },
+      "methods": {
+        "full_residual": {
+          "flip": true,
+          "donor_logit": 30.625,
+          "donor_prob": 0.3120197355747223
+        },
+        "sae_part": {
+          "flip": false,
+          "donor_logit": 28.75,
+          "donor_prob": 0.10416319966316223
+        },
+        "err_part": {
+          "flip": false,
+          "donor_logit": 24.625,
+          "donor_prob": 0.0004946461995132267
+        },
+        "donor_recon": {
+          "flip": true,
+          "donor_logit": 29.375,
+          "donor_prob": 0.2428780049085617
+        },
+        "rec_recon": {
+          "flip": false,
+          "donor_logit": 22.5,
+          "donor_prob": 0.00010886572272283956
+        },
+        "random_dir": {
+          "flip": false,
+          "donor_logit": 23.0,
+          "donor_prob": 0.00013026458327658474
+        }
+      }
+    },
+    {
+      "pair": 43,
+      "recipient": "The capital of Lebanon is",
+      "donor": "The capital of Syria is",
+      "donor_token": " Damascus",
+      "base_donor_logit": 25.875,
+      "base_donor_prob": 0.004493700340390205,
+      "norms": {
+        "h_norm": 208.23699951171875,
+        "err_ratio_A": 0.3514988986606583,
+        "err_ratio_B": 0.3391692767910945,
+        "recon_mse": 2.615976333618164,
+        "dh_norm": 112.1703872680664,
+        "dh_sae_norm": 89.89543151855469,
+        "de_norm": 75.02389526367188,
+        "dh_sae_ratio": 0.8014185714070906,
+        "de_ratio": 0.6688386934456955,
+        "cos_sae_dh": 0.7455071210861206,
+        "cos_err_dh": 0.601844310760498
+      },
+      "methods": {
+        "full_residual": {
+          "flip": true,
+          "donor_logit": 30.375,
+          "donor_prob": 0.3062353730201721
+        },
+        "sae_part": {
+          "flip": true,
+          "donor_logit": 30.0,
+          "donor_prob": 0.17273074388504028
+        },
+        "err_part": {
+          "flip": false,
+          "donor_logit": 26.625,
+          "donor_prob": 0.016598979011178017
+        },
+        "donor_recon": {
+          "flip": true,
+          "donor_logit": 29.625,
+          "donor_prob": 0.21628186106681824
+        },
+        "rec_recon": {
+          "flip": false,
+          "donor_logit": 24.125,
+          "donor_prob": 0.002195165026932955
+        },
+        "random_dir": {
+          "flip": false,
+          "donor_logit": 26.75,
+          "donor_prob": 0.009297740645706654
+        }
+      }
+    },
+    {
+      "pair": 44,
+      "recipient": "The capital of Syria is",
+      "donor": "The capital of Afghanistan is",
+      "donor_token": " Kabul",
+      "base_donor_logit": 20.0,
+      "base_donor_prob": 7.856523552618455e-06,
+      "norms": {
+        "h_norm": 204.8195037841797,
+        "err_ratio_A": 0.3391692767910945,
+        "err_ratio_B": 0.326102496711411,
+        "recon_mse": 2.356382131576538,
+        "dh_norm": 124.87240600585938,
+        "dh_sae_norm": 104.11216735839844,
+        "de_norm": 68.60919189453125,
+        "dh_sae_ratio": 0.8337483891638346,
+        "de_ratio": 0.5494343713639294,
+        "cos_sae_dh": 0.8355388641357422,
+        "cos_err_dh": 0.5521512031555176
+      },
+      "methods": {
+        "full_residual": {
+          "flip": true,
+          "donor_logit": 29.5,
+          "donor_prob": 0.2085828185081482
+        },
+        "sae_part": {
+          "flip": false,
+          "donor_logit": 28.75,
+          "donor_prob": 0.08505722880363464
+        },
+        "err_part": {
+          "flip": false,
+          "donor_logit": 21.25,
+          "donor_prob": 3.129868855467066e-05
+        },
+        "donor_recon": {
+          "flip": true,
+          "donor_logit": 29.0,
+          "donor_prob": 0.1571275293827057
+        },
+        "rec_recon": {
+          "flip": false,
+          "donor_logit": 19.0,
+          "donor_prob": 4.6655209189339075e-06
+        },
+        "random_dir": {
+          "flip": false,
+          "donor_logit": 20.5,
+          "donor_prob": 1.2906655683764257e-05
+        }
+      }
+    },
+    {
+      "pair": 45,
+      "recipient": "The capital of Afghanistan is",
+      "donor": "The capital of Nepal is",
+      "donor_token": " Kath",
+      "base_donor_logit": 23.5,
+      "base_donor_prob": 0.0004399361496325582,
+      "norms": {
+        "h_norm": 210.0608673095703,
+        "err_ratio_A": 0.326102496711411,
+        "err_ratio_B": 0.3726214240726303,
+        "recon_mse": 2.291229724884033,
+        "dh_norm": 115.39425659179688,
+        "dh_sae_norm": 98.06965637207031,
+        "de_norm": 75.22083282470703,
+        "dh_sae_ratio": 0.8498660095275575,
+        "de_ratio": 0.6518594169794554,
+        "cos_sae_dh": 0.7632682919502258,
+        "cos_err_dh": 0.5389569997787476
+      },
+      "methods": {
+        "full_residual": {
+          "flip": true,
+          "donor_logit": 28.625,
+          "donor_prob": 0.20199273526668549
+        },
+        "sae_part": {
+          "flip": false,
+          "donor_logit": 27.875,
+          "donor_prob": 0.1485392451286316
+        },
+        "err_part": {
+          "flip": false,
+          "donor_logit": 23.0,
+          "donor_prob": 0.00020531346672214568
+        },
+        "donor_recon": {
+          "flip": false,
+          "donor_logit": 27.125,
+          "donor_prob": 0.10417087376117706
+        },
+        "rec_recon": {
+          "flip": false,
+          "donor_logit": 22.625,
+          "donor_prob": 0.0002507306926418096
+        },
+        "random_dir": {
+          "flip": false,
+          "donor_logit": 24.125,
+          "donor_prob": 0.0007293808739632368
+        }
+      }
+    },
+    {
+      "pair": 46,
+      "recipient": "The capital of Nepal is",
+      "donor": "The capital of Cambodia is",
+      "donor_token": " Ph",
+      "base_donor_logit": 22.0,
+      "base_donor_prob": 0.00016768547357060015,
+      "norms": {
+        "h_norm": 210.1673126220703,
+        "err_ratio_A": 0.3726214240726303,
+        "err_ratio_B": 0.3468487582657891,
+        "recon_mse": 2.9945809841156006,
+        "dh_norm": 128.2086639404297,
+        "dh_sae_norm": 108.46427154541016,
+        "de_norm": 78.57823181152344,
+        "dh_sae_ratio": 0.845997986499615,
+        "de_ratio": 0.6128933053076122,
+        "cos_sae_dh": 0.7920080423355103,
+        "cos_err_dh": 0.5383691787719727
+      },
+      "methods": {
+        "full_residual": {
+          "flip": true,
+          "donor_logit": 28.625,
+          "donor_prob": 0.20641247928142548
+        },
+        "sae_part": {
+          "flip": true,
+          "donor_logit": 28.875,
+          "donor_prob": 0.146873340010643
+        },
+        "err_part": {
+          "flip": false,
+          "donor_logit": 21.75,
+          "donor_prob": 0.0001475713070249185
+        },
+        "donor_recon": {
+          "flip": true,
+          "donor_logit": 28.25,
+          "donor_prob": 0.1848071664571762
+        },
+        "rec_recon": {
+          "flip": false,
+          "donor_logit": 21.25,
+          "donor_prob": 0.0001530843146611005
+        },
+        "random_dir": {
+          "flip": false,
+          "donor_logit": 22.375,
+          "donor_prob": 0.00014692090917378664
+        }
+      }
+    },
+    {
+      "pair": 47,
+      "recipient": "The capital of Cambodia is",
+      "donor": "The capital of Laos is",
+      "donor_token": " V",
+      "base_donor_logit": 21.125,
+      "base_donor_prob": 0.00040839819121174514,
+      "norms": {
+        "h_norm": 209.89442443847656,
+        "err_ratio_A": 0.3468487582657891,
+        "err_ratio_B": 0.3575246071280065,
+        "recon_mse": 2.58792781829834,
+        "dh_norm": 113.46319580078125,
+        "dh_sae_norm": 90.09761810302734,
+        "de_norm": 73.38763427734375,
+        "dh_sae_ratio": 0.7940691029117495,
+        "de_ratio": 0.6467968204085945,
+        "cos_sae_dh": 0.7632834315299988,
+        "cos_err_dh": 0.6090013980865479
+      },
+      "methods": {
+        "full_residual": {
+          "flip": true,
+          "donor_logit": 28.375,
+          "donor_prob": 0.2114141434431076
+        },
+        "sae_part": {
+          "flip": false,
+          "donor_logit": 27.875,
+          "donor_prob": 0.12293931841850281
+        },
+        "err_part": {
+          "flip": false,
+          "donor_logit": 22.25,
+          "donor_prob": 0.0009790798649191856
+        },
+        "donor_recon": {
+          "flip": false,
+          "donor_logit": 27.75,
+          "donor_prob": 0.11345385760068893
+        },
+        "rec_recon": {
+          "flip": false,
+          "donor_logit": 19.625,
+          "donor_prob": 0.00013571519230026752
+        },
+        "random_dir": {
+          "flip": false,
+          "donor_logit": 22.0,
+          "donor_prob": 0.00035049955477006733
+        }
+      }
+    },
+    {
+      "pair": 48,
+      "recipient": "The capital of Laos is",
+      "donor": "The capital of Armenia is",
+      "donor_token": " Y",
+      "base_donor_logit": 19.5,
+      "base_donor_prob": 2.526832940930035e-05,
+      "norms": {
+        "h_norm": 216.2725372314453,
+        "err_ratio_A": 0.3575246071280065,
+        "err_ratio_B": 0.3888867171861909,
+        "recon_mse": 2.919340133666992,
+        "dh_norm": 151.20420837402344,
+        "dh_sae_norm": 120.20185089111328,
+        "de_norm": 94.69495391845703,
+        "dh_sae_ratio": 0.7949636599649227,
+        "de_ratio": 0.6262719466393158,
+        "cos_sae_dh": 0.7797531485557556,
+        "cos_err_dh": 0.6069642901420593
+      },
+      "methods": {
+        "full_residual": {
+          "flip": true,
+          "donor_logit": 27.875,
+          "donor_prob": 0.14251363277435303
+        },
+        "sae_part": {
+          "flip": false,
+          "donor_logit": 27.75,
+          "donor_prob": 0.07026372104883194
+        },
+        "err_part": {
+          "flip": false,
+          "donor_logit": 19.5,
+          "donor_prob": 3.002479388669599e-05
+        },
+        "donor_recon": {
+          "flip": true,
+          "donor_logit": 27.125,
+          "donor_prob": 0.10729575902223587
+        },
+        "rec_recon": {
+          "flip": false,
+          "donor_logit": 19.625,
+          "donor_prob": 2.958158620458562e-05
+        },
+        "random_dir": {
+          "flip": false,
+          "donor_logit": 20.875,
+          "donor_prob": 8.945258741732687e-05
+        }
+      }
+    },
+    {
+      "pair": 49,
+      "recipient": "The capital of Armenia is",
+      "donor": "The capital of France is",
+      "donor_token": " Paris",
+      "base_donor_logit": 18.875,
+      "base_donor_prob": 2.544822018535342e-05,
+      "norms": {
+        "h_norm": 210.395263671875,
+        "err_ratio_A": 0.3888867171861909,
+        "err_ratio_B": 0.36728499938157066,
+        "recon_mse": 3.268798828125,
+        "dh_norm": 151.656005859375,
+        "dh_sae_norm": 131.30848693847656,
+        "de_norm": 90.52041625976562,
+        "dh_sae_ratio": 0.8658311037166124,
+        "de_ratio": 0.5968798647097515,
+        "cos_sae_dh": 0.8046591281890869,
+        "cos_err_dh": 0.5081442594528198
+      },
+      "methods": {
+        "full_residual": {
+          "flip": true,
+          "donor_logit": 31.625,
+          "donor_prob": 0.2653854787349701
+        },
+        "sae_part": {
+          "flip": true,
+          "donor_logit": 31.375,
+          "donor_prob": 0.28730982542037964
+        },
+        "err_part": {
+          "flip": false,
+          "donor_logit": 19.0,
+          "donor_prob": 1.5546091162832454e-05
+        },
+        "donor_recon": {
+          "flip": true,
+          "donor_logit": 31.25,
+          "donor_prob": 0.22714540362358093
+        },
+        "rec_recon": {
+          "flip": false,
+          "donor_logit": 17.5,
+          "donor_prob": 8.347094080818351e-06
+        },
+        "random_dir": {
+          "flip": false,
+          "donor_logit": 20.125,
+          "donor_prob": 3.3161977626150474e-05
+        }
+      }
+    }
+  ]
+}

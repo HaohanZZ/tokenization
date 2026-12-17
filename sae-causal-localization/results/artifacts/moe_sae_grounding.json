@@ -1,0 +1,1245 @@
+{
+  "meta": {
+    "model": "allenai/OLMoE-1B-7B-0924",
+    "lex": "token_to_lex_olmoe.json",
+    "sae_layer": 8,
+    "top_experts": [
+      5,
+      18,
+      11,
+      15
+    ],
+    "sae": {
+      "global": {
+        "d_sae": 16384,
+        "k": 50,
+        "steps": 1500
+      },
+      "expert": {
+        "d_sae": 8192,
+        "k": 32,
+        "steps": 800
+      },
+      "seed": 0
+    }
+  },
+  "global": {
+    "n_samples": 50000,
+    "n_semantic_tokens": 32487,
+    "n_eligible_features": 5994,
+    "mean_l0": 49.96696,
+    "dom_share_mean": 0.469664586363458,
+    "enrichment_mean": 5.8188601581975865,
+    "enrichment_shuffled_mean": 1.0067354258387096,
+    "enrichment_p90": 14.042593516209477,
+    "enrichment_shuffled_p90": 1.2636922358798817,
+    "ratio": 5.7799298692105765,
+    "top_examples": [
+      {
+        "feature": 4893,
+        "class_id": 42,
+        "dom_share": 0.44,
+        "enrichment": 259.896,
+        "top_tokens": [
+          " growth",
+          " growth",
+          " growth",
+          " growth",
+          " growth"
+        ],
+        "class": "noun.process"
+      },
+      {
+        "feature": 14785,
+        "class_id": 33,
+        "dom_share": 0.5,
+        "enrichment": 178.5,
+        "top_tokens": [
+          " technical",
+          " technical",
+          " technical",
+          " regulatory",
+          " technical"
+        ],
+        "class": "adj.pert"
+      },
+      {
+        "feature": 15936,
+        "class_id": 35,
+        "dom_share": 0.56,
+        "enrichment": 170.02542056074768,
+        "top_tokens": [
+          " creating",
+          " create",
+          " created",
+          " create",
+          " develop"
+        ],
+        "class": "verb.creation"
+      },
+      {
+        "feature": 10641,
+        "class_id": 36,
+        "dom_share": 0.7368421052631579,
+        "enrichment": 160.65630519251147,
+        "top_tokens": [
+          " food",
+          " food",
+          " food",
+          " food",
+          " food"
+        ],
+        "class": "noun.Tops"
+      },
+      {
+        "feature": 13519,
+        "class_id": 23,
+        "dom_share": 0.782608695652174,
+        "enrichment": 157.91682419659736,
+        "top_tokens": [
+          " chocolate",
+          " chocolate",
+          " chocolate",
+          " chocolate",
+          " chocolate"
+        ],
+        "class": "noun.food"
+      },
+      {
+        "feature": 10673,
+        "class_id": 34,
+        "dom_share": 0.5714285714285714,
+        "enrichment": 156.0,
+        "top_tokens": [
+          "rends",
+          "rends",
+          "rends",
+          "rends",
+          "rends"
+        ],
+        "class": "verb.contact"
+      },
+      {
+        "feature": 3663,
+        "class_id": 23,
+        "dom_share": 0.7692307692307693,
+        "enrichment": 155.21739130434784,
+        "top_tokens": [
+          " liquor",
+          " liquor",
+          " alcohol",
+          " liquor",
+          " alcohol"
+        ],
+        "class": "noun.food"
+      },
+      {
+        "feature": 624,
+        "class_id": 19,
+        "dom_share": 0.4230769230769231,
+        "enrichment": 149.39673913043478,
+        "top_tokens": [
+          " list",
+          " on",
+          " high",
+          " would",
+          " my"
+        ],
+        "class": "noun.feeling"
+      }
+    ],
+    "train": {
+      "train_mse": 0.026779163628816605,
+      "mean_l0": 49.96044921875,
+      "n_samples": 50000,
+      "d_in": 2048,
+      "d_sae": 16384,
+      "k": 50,
+      "steps": 1500
+    }
+  },
+  "experts": {
+    "5": {
+      "n_samples": 13590,
+      "n_semantic_tokens": 8513,
+      "n_eligible_features": 2985,
+      "mean_l0": 31.979396615158205,
+      "dom_share_mean": 0.3552639718654866,
+      "enrichment_mean": 2.012156791254219,
+      "enrichment_shuffled_mean": 1.027416357113587,
+      "enrichment_p90": 4.155904508224524,
+      "enrichment_shuffled_p90": 1.31692817679558,
+      "ratio": 1.9584628737147536,
+      "top_examples": [
+        {
+          "feature": 4949,
+          "class_id": 13,
+          "dom_share": 0.32432432432432434,
+          "enrichment": 53.095634095634104,
+          "top_tokens": [
+            " Brow",
+            " Brow",
+            " Brow",
+            " Brow",
+            " Brow"
+          ],
+          "class": "noun.body"
+        },
+        {
+          "feature": 2881,
+          "class_id": 10,
+          "dom_share": 0.2962962962962963,
+          "enrichment": 40.68339307048984,
+          "top_tokens": [
+            " percent",
+            " percent",
+            " percent",
+            " percent",
+            " percent"
+          ],
+          "class": "noun.relation"
+        },
+        {
+          "feature": 6444,
+          "class_id": 20,
+          "dom_share": 0.36,
+          "enrichment": 34.052,
+          "top_tokens": [
+            " Land",
+            " Land",
+            " Land",
+            " Land",
+            " Land"
+          ],
+          "class": "noun.possession"
+        },
+        {
+          "feature": 3738,
+          "class_id": 3,
+          "dom_share": 0.7333333333333333,
+          "enrichment": 31.689678510998306,
+          "top_tokens": [
+            " Motors",
+            " GM",
+            " GM",
+            " GM",
+            " GM"
+          ],
+          "class": "noun.quantity"
+        },
+        {
+          "feature": 6615,
+          "class_id": 38,
+          "dom_share": 0.3142857142857143,
+          "enrichment": 31.476638655462185,
+          "top_tokens": [
+            " Report",
+            " fault",
+            " they",
+            " been",
+            " that"
+          ],
+          "class": "verb.stative"
+        },
+        {
+          "feature": 2923,
+          "class_id": 25,
+          "dom_share": 0.66,
+          "enrichment": 30.87131868131868,
+          "top_tokens": [
+            " said",
+            " said",
+            " said",
+            " said",
+            " that"
+          ],
+          "class": "verb.communication"
+        },
+        {
+          "feature": 7419,
+          "class_id": 3,
+          "dom_share": 0.6857142857142857,
+          "enrichment": 29.631907179115302,
+          "top_tokens": [
+            " GM",
+            " GM",
+            " GM",
+            " GM",
+            " GM"
+          ],
+          "class": "noun.quantity"
+        },
+        {
+          "feature": 5713,
+          "class_id": 21,
+          "dom_share": 0.3,
+          "enrichment": 24.093396226415095,
+          "top_tokens": [
+            " changes",
+            " Changes",
+            " New",
+            " Change",
+            " New"
+          ],
+          "class": "noun.event"
+        }
+      ],
+      "train": {
+        "train_mse": 0.1261627972126007,
+        "mean_l0": 31.98486328125,
+        "n_samples": 13590,
+        "d_in": 2048,
+        "d_sae": 8192,
+        "k": 32,
+        "steps": 800
+      }
+    },
+    "18": {
+      "n_samples": 11426,
+      "n_semantic_tokens": 6357,
+      "n_eligible_features": 2488,
+      "mean_l0": 31.986784526518466,
+      "dom_share_mean": 0.77419789176475,
+      "enrichment_mean": 1.1141804380021092,
+      "enrichment_shuffled_mean": 1.0002949839624053,
+      "enrichment_p90": 1.1567529316619491,
+      "enrichment_shuffled_p90": 1.1053416902547513,
+      "ratio": 1.1138518695640927,
+      "top_examples": [
+        {
+          "feature": 2822,
+          "class_id": 15,
+          "dom_share": 0.47619047619047616,
+          "enrichment": 52.19211822660098,
+          "top_tokens": [
+            " exchanging",
+            " addition",
+            " addition",
+            " the",
+            " or"
+          ],
+          "class": "noun.artifact"
+        },
+        {
+          "feature": 5153,
+          "class_id": 25,
+          "dom_share": 0.7142857142857143,
+          "enrichment": 35.75365579302588,
+          "top_tokens": [
+            " said",
+            " said",
+            " said",
+            " said",
+            " said"
+          ],
+          "class": "verb.communication"
+        },
+        {
+          "feature": 860,
+          "class_id": 25,
+          "dom_share": 0.6666666666666666,
+          "enrichment": 33.37007874015748,
+          "top_tokens": [
+            " said",
+            " said",
+            " said",
+            " said",
+            " said"
+          ],
+          "class": "verb.communication"
+        },
+        {
+          "feature": 7539,
+          "class_id": 25,
+          "dom_share": 0.64,
+          "enrichment": 32.03527559055119,
+          "top_tokens": [
+            " said",
+            " said",
+            " said",
+            " said",
+            " said"
+          ],
+          "class": "verb.communication"
+        },
+        {
+          "feature": 7713,
+          "class_id": 25,
+          "dom_share": 0.56,
+          "enrichment": 28.03086614173229,
+          "top_tokens": [
+            " said",
+            " said",
+            " said",
+            " said",
+            " said"
+          ],
+          "class": "verb.communication"
+        },
+        {
+          "feature": 7060,
+          "class_id": 38,
+          "dom_share": 0.48,
+          "enrichment": 27.489729729729728,
+          "top_tokens": [
+            " include",
+            " include",
+            " include",
+            " including",
+            " include"
+          ],
+          "class": "verb.stative"
+        },
+        {
+          "feature": 4614,
+          "class_id": 25,
+          "dom_share": 0.5,
+          "enrichment": 25.02755905511811,
+          "top_tokens": [
+            " who",
+            " named",
+            " aims",
+            " said",
+            " its"
+          ],
+          "class": "verb.communication"
+        },
+        {
+          "feature": 6333,
+          "class_id": 25,
+          "dom_share": 0.47619047619047616,
+          "enrichment": 23.835770528683916,
+          "top_tokens": [
+            " said",
+            " said",
+            " said",
+            " said",
+            " said"
+          ],
+          "class": "verb.communication"
+        }
+      ],
+      "train": {
+        "train_mse": 0.11795269697904587,
+        "mean_l0": 31.99169921875,
+        "n_samples": 11426,
+        "d_in": 2048,
+        "d_sae": 8192,
+        "k": 32,
+        "steps": 800
+      }
+    },
+    "11": {
+      "n_samples": 9869,
+      "n_semantic_tokens": 7495,
+      "n_eligible_features": 3165,
+      "mean_l0": 31.928969500455974,
+      "dom_share_mean": 0.41175332096306966,
+      "enrichment_mean": 1.5267770616589853,
+      "enrichment_shuffled_mean": 1.007097913507936,
+      "enrichment_p90": 1.5103021277737527,
+      "enrichment_shuffled_p90": 1.2367986798679869,
+      "ratio": 1.5160165076113565,
+      "top_examples": [
+        {
+          "feature": 421,
+          "class_id": 42,
+          "dom_share": 0.35,
+          "enrichment": 104.92999999999999,
+          "top_tokens": [
+            " growth",
+            " growth",
+            " growth",
+            " growth",
+            " growth"
+          ],
+          "class": "noun.process"
+        },
+        {
+          "feature": 6191,
+          "class_id": 16,
+          "dom_share": 0.25,
+          "enrichment": 72.0673076923077,
+          "top_tokens": [
+            " margin",
+            " margin",
+            " margin",
+            " levels",
+            " growth"
+          ],
+          "class": "noun.shape"
+        },
+        {
+          "feature": 1314,
+          "class_id": 5,
+          "dom_share": 0.23076923076923078,
+          "enrichment": 43.24038461538462,
+          "top_tokens": [
+            " Mobile",
+            " Mobile",
+            " mobile",
+            " Mobile",
+            " Mobile"
+          ],
+          "class": "noun.object"
+        },
+        {
+          "feature": 337,
+          "class_id": 10,
+          "dom_share": 0.3,
+          "enrichment": 32.12142857142857,
+          "top_tokens": [
+            " percentage",
+            " percent",
+            " percent",
+            " percent",
+            " percentage"
+          ],
+          "class": "noun.relation"
+        },
+        {
+          "feature": 5692,
+          "class_id": 2,
+          "dom_share": 0.5666666666666667,
+          "enrichment": 25.897357723577237,
+          "top_tokens": [
+            " gasoline",
+            " gasoline",
+            " Gas",
+            " gasoline",
+            " all"
+          ],
+          "class": "noun.substance"
+        },
+        {
+          "feature": 7556,
+          "class_id": 2,
+          "dom_share": 0.5384615384615384,
+          "enrichment": 24.608348968105066,
+          "top_tokens": [
+            "ds",
+            "ds",
+            " ads",
+            "ds",
+            "ds"
+          ],
+          "class": "noun.substance"
+        },
+        {
+          "feature": 7215,
+          "class_id": 10,
+          "dom_share": 0.22727272727272727,
+          "enrichment": 24.33441558441558,
+          "top_tokens": [
+            " percentage",
+            " percentage",
+            " of",
+            " Rate",
+            " Revenue"
+          ],
+          "class": "noun.relation"
+        },
+        {
+          "feature": 1694,
+          "class_id": 39,
+          "dom_share": 0.20833333333333334,
+          "enrichment": 21.686921296296298,
+          "top_tokens": [
+            "id",
+            "id",
+            " paid",
+            " paid",
+            " Units"
+          ],
+          "class": "verb.possession"
+        }
+      ],
+      "train": {
+        "train_mse": 0.08477509021759033,
+        "mean_l0": 31.92578125,
+        "n_samples": 9869,
+        "d_in": 2048,
+        "d_sae": 8192,
+        "k": 32,
+        "steps": 800
+      }
+    },
+    "15": {
+      "n_samples": 9692,
+      "n_semantic_tokens": 7797,
+      "n_eligible_features": 3400,
+      "mean_l0": 31.883718530747007,
+      "dom_share_mean": 0.7190636743561294,
+      "enrichment_mean": 1.0317413248084977,
+      "enrichment_shuffled_mean": 0.9996323208789176,
+      "enrichment_p90": 1.1723774986732707,
+      "enrichment_shuffled_p90": 1.1309994693083316,
+      "ratio": 1.0321208140822702,
+      "top_examples": [
+        {
+          "feature": 6131,
+          "class_id": 9,
+          "dom_share": 0.5454545454545454,
+          "enrichment": 63.47625508819538,
+          "top_tokens": [
+            " see",
+            " see",
+            " see",
+            " of",
+            " see"
+          ],
+          "class": "noun.location"
+        },
+        {
+          "feature": 3825,
+          "class_id": 9,
+          "dom_share": 0.5,
+          "enrichment": 58.1865671641791,
+          "top_tokens": [
+            " see",
+            " see",
+            " see",
+            " to",
+            " this"
+          ],
+          "class": "noun.location"
+        },
+        {
+          "feature": 4726,
+          "class_id": 11,
+          "dom_share": 0.5116279069767442,
+          "enrichment": 16.349027830728176,
+          "top_tokens": [
+            " New",
+            " new",
+            " producing",
+            " New",
+            " new"
+          ],
+          "class": "adj.all"
+        },
+        {
+          "feature": 8170,
+          "class_id": 1,
+          "dom_share": 1.0,
+          "enrichment": 1.3792676454979655,
+          "top_tokens": [
+            " in",
+            " in",
+            " in",
+            " in",
+            " in"
+          ],
+          "class": "FUNC"
+        },
+        {
+          "feature": 7693,
+          "class_id": 1,
+          "dom_share": 1.0,
+          "enrichment": 1.3792676454979655,
+          "top_tokens": [
+            " for",
+            " in",
+            " in",
+            " in",
+            " in"
+          ],
+          "class": "FUNC"
+        },
+        {
+          "feature": 1415,
+          "class_id": 1,
+          "dom_share": 1.0,
+          "enrichment": 1.3792676454979655,
+          "top_tokens": [
+            " of",
+            " of",
+            " of",
+            " of",
+            " of"
+          ],
+          "class": "FUNC"
+        },
+        {
+          "feature": 3345,
+          "class_id": 1,
+          "dom_share": 0.9777777777777777,
+          "enrichment": 1.3486172533757885,
+          "top_tokens": [
+            " during",
+            " the",
+            " during",
+            " in",
+            " in"
+          ],
+          "class": "FUNC"
+        },
+        {
+          "feature": 7040,
+          "class_id": 1,
+          "dom_share": 0.9777777777777777,
+          "enrichment": 1.3486172533757885,
+          "top_tokens": [
+            " in",
+            " on",
+            "At",
+            " in",
+            " in"
+          ],
+          "class": "FUNC"
+        }
+      ],
+      "train": {
+        "train_mse": 0.08148765563964844,
+        "mean_l0": 31.884521484375,
+        "n_samples": 9692,
+        "d_in": 2048,
+        "d_sae": 8192,
+        "k": 32,
+        "steps": 800
+      }
+    }
+  },
+  "experts_in": {
+    "5": {
+      "n_samples": 13590,
+      "n_semantic_tokens": 8513,
+      "n_eligible_features": 2672,
+      "mean_l0": 31.982413539367183,
+      "dom_share_mean": 0.41037761549847573,
+      "enrichment_mean": 4.214811379913824,
+      "enrichment_shuffled_mean": 1.0480998194705928,
+      "enrichment_p90": 9.64882952486705,
+      "enrichment_shuffled_p90": 1.3198986914800817,
+      "ratio": 4.021383556809287,
+      "top_examples": [
+        {
+          "feature": 5887,
+          "class_id": 13,
+          "dom_share": 0.56,
+          "enrichment": 91.67846153846155,
+          "top_tokens": [
+            " Brow",
+            " Brow",
+            " Brow",
+            " Brow",
+            " Brow"
+          ],
+          "class": "noun.body"
+        },
+        {
+          "feature": 6756,
+          "class_id": 13,
+          "dom_share": 0.5238095238095238,
+          "enrichment": 85.75366300366301,
+          "top_tokens": [
+            " Brow",
+            " Top",
+            " Brow",
+            " Brow",
+            " Brow"
+          ],
+          "class": "noun.body"
+        },
+        {
+          "feature": 5230,
+          "class_id": 32,
+          "dom_share": 0.2,
+          "enrichment": 85.13000000000001,
+          "top_tokens": [
+            " concerned",
+            " goal",
+            " concerning",
+            " grateful",
+            " excited"
+          ],
+          "class": "verb.emotion"
+        },
+        {
+          "feature": 5098,
+          "class_id": 13,
+          "dom_share": 0.4666666666666667,
+          "enrichment": 76.39871794871796,
+          "top_tokens": [
+            "ors",
+            " Brow",
+            " Brow",
+            " Herm",
+            " Brow"
+          ],
+          "class": "noun.body"
+        },
+        {
+          "feature": 2785,
+          "class_id": 33,
+          "dom_share": 0.17857142857142858,
+          "enrichment": 69.09902597402598,
+          "top_tokens": [
+            " fiscal",
+            " Football",
+            " conference",
+            " meeting",
+            " football"
+          ],
+          "class": "adj.pert"
+        },
+        {
+          "feature": 6382,
+          "class_id": 38,
+          "dom_share": 0.6296296296296297,
+          "enrichment": 63.059259259259264,
+          "top_tokens": [
+            " according",
+            " according",
+            " according",
+            " according",
+            " according"
+          ],
+          "class": "verb.stative"
+        },
+        {
+          "feature": 1098,
+          "class_id": 10,
+          "dom_share": 0.4583333333333333,
+          "enrichment": 62.932123655913976,
+          "top_tokens": [
+            " percent",
+            " percent",
+            " percent",
+            " percent",
+            " Percent"
+          ],
+          "class": "noun.relation"
+        },
+        {
+          "feature": 7348,
+          "class_id": 35,
+          "dom_share": 0.26666666666666666,
+          "enrichment": 58.20854700854701,
+          "top_tokens": [
+            " published",
+            " press",
+            " printed",
+            "Published",
+            " in"
+          ],
+          "class": "verb.creation"
+        }
+      ],
+      "train": {
+        "train_mse": 0.12726694345474243,
+        "mean_l0": 31.981689453125,
+        "n_samples": 13590,
+        "d_in": 2048,
+        "d_sae": 8192,
+        "k": 32,
+        "steps": 800
+      }
+    },
+    "18": {
+      "n_samples": 11426,
+      "n_semantic_tokens": 6357,
+      "n_eligible_features": 2299,
+      "mean_l0": 31.965342201995448,
+      "dom_share_mean": 0.7766141553976869,
+      "enrichment_mean": 1.8729069914640388,
+      "enrichment_shuffled_mean": 0.9990374937303429,
+      "enrichment_p90": 1.2338697937727456,
+      "enrichment_shuffled_p90": 1.1053416902547513,
+      "ratio": 1.8747114129528035,
+      "top_examples": [
+        {
+          "feature": 8103,
+          "class_id": 29,
+          "dom_share": 0.3333333333333333,
+          "enrichment": 141.26666666666665,
+          "top_tokens": [
+            " bring",
+            " brings",
+            " brought",
+            " brought",
+            " bringing"
+          ],
+          "class": "verb.motion"
+        },
+        {
+          "feature": 7185,
+          "class_id": 6,
+          "dom_share": 0.5833333333333334,
+          "enrichment": 123.60833333333333,
+          "top_tokens": [
+            " following",
+            " following",
+            " following",
+            " following",
+            " following"
+          ],
+          "class": "noun.group"
+        },
+        {
+          "feature": 6399,
+          "class_id": 10,
+          "dom_share": 0.26666666666666666,
+          "enrichment": 99.71764705882353,
+          "top_tokens": [
+            " first",
+            " first",
+            " time",
+            " ever",
+            " eight"
+          ],
+          "class": "noun.relation"
+        },
+        {
+          "feature": 106,
+          "class_id": 37,
+          "dom_share": 0.2962962962962963,
+          "enrichment": 81.89371980676327,
+          "top_tokens": [
+            " shows",
+            " shown",
+            " illustrates",
+            " demonstrate",
+            " displaying"
+          ],
+          "class": "verb.perception"
+        },
+        {
+          "feature": 7790,
+          "class_id": 35,
+          "dom_share": 0.36,
+          "enrichment": 55.81756097560975,
+          "top_tokens": [
+            " developing",
+            " developing",
+            " develop",
+            " developing",
+            " develop"
+          ],
+          "class": "verb.creation"
+        },
+        {
+          "feature": 3564,
+          "class_id": 8,
+          "dom_share": 0.28,
+          "enrichment": 55.62375000000001,
+          "top_tokens": [
+            " recent",
+            " recent",
+            " recent",
+            " prior",
+            " frequent"
+          ],
+          "class": "noun.time"
+        },
+        {
+          "feature": 371,
+          "class_id": 3,
+          "dom_share": 0.42,
+          "enrichment": 55.623749999999994,
+          "top_tokens": [
+            " six",
+            " six",
+            " three",
+            " Thirty",
+            "three"
+          ],
+          "class": "noun.quantity"
+        },
+        {
+          "feature": 98,
+          "class_id": 39,
+          "dom_share": 0.52,
+          "enrichment": 53.31677419354839,
+          "top_tokens": [
+            " provide",
+            " providing",
+            " provide",
+            " provide",
+            " provide"
+          ],
+          "class": "verb.possession"
+        }
+      ],
+      "train": {
+        "train_mse": 0.114620141685009,
+        "mean_l0": 31.969482421875,
+        "n_samples": 11426,
+        "d_in": 2048,
+        "d_sae": 8192,
+        "k": 32,
+        "steps": 800
+      }
+    },
+    "11": {
+      "n_samples": 9869,
+      "n_semantic_tokens": 7495,
+      "n_eligible_features": 2934,
+      "mean_l0": 31.90282703414733,
+      "dom_share_mean": 0.4429206981129473,
+      "enrichment_mean": 3.3945735458178214,
+      "enrichment_shuffled_mean": 1.0078591356107598,
+      "enrichment_p90": 8.769811694226469,
+      "enrichment_shuffled_p90": 1.2367986798679869,
+      "ratio": 3.368103166282974,
+      "top_examples": [
+        {
+          "feature": 1329,
+          "class_id": 42,
+          "dom_share": 0.42,
+          "enrichment": 125.916,
+          "top_tokens": [
+            " growth",
+            " growth",
+            " growth",
+            " Growth",
+            " growth"
+          ],
+          "class": "noun.process"
+        },
+        {
+          "feature": 7764,
+          "class_id": 5,
+          "dom_share": 0.4090909090909091,
+          "enrichment": 76.65340909090911,
+          "top_tokens": [
+            " Mobile",
+            " mobile",
+            " Mobile",
+            " Mobile",
+            " mobile"
+          ],
+          "class": "noun.object"
+        },
+        {
+          "feature": 7378,
+          "class_id": 16,
+          "dom_share": 0.25,
+          "enrichment": 72.0673076923077,
+          "top_tokens": [
+            " Drop",
+            " drops",
+            " drop",
+            " drop",
+            " its"
+          ],
+          "class": "noun.shape"
+        },
+        {
+          "feature": 2524,
+          "class_id": 16,
+          "dom_share": 0.23809523809523808,
+          "enrichment": 68.63553113553112,
+          "top_tokens": [
+            "size",
+            " major",
+            "ro",
+            " near",
+            " large"
+          ],
+          "class": "noun.shape"
+        },
+        {
+          "feature": 3755,
+          "class_id": 42,
+          "dom_share": 0.22,
+          "enrichment": 65.956,
+          "top_tokens": [
+            " growth",
+            " growth",
+            " growth",
+            " growth",
+            " aggress"
+          ],
+          "class": "noun.process"
+        },
+        {
+          "feature": 6214,
+          "class_id": 14,
+          "dom_share": 0.21739130434782608,
+          "enrichment": 65.17391304347827,
+          "top_tokens": [
+            " faster",
+            " pounds",
+            " athletic",
+            " natural",
+            " weighs"
+          ],
+          "class": "noun.animal"
+        },
+        {
+          "feature": 1447,
+          "class_id": 16,
+          "dom_share": 0.20833333333333334,
+          "enrichment": 60.056089743589745,
+          "top_tokens": [
+            " margin",
+            " margin",
+            " gross",
+            " margin",
+            " gross"
+          ],
+          "class": "noun.shape"
+        },
+        {
+          "feature": 2001,
+          "class_id": 23,
+          "dom_share": 0.2857142857142857,
+          "enrichment": 57.87644787644788,
+          "top_tokens": [
+            " alcohol",
+            " alcohol",
+            " alcohol",
+            " alcohol",
+            " drinking"
+          ],
+          "class": "noun.food"
+        }
+      ],
+      "train": {
+        "train_mse": 0.090303935110569,
+        "mean_l0": 31.918701171875,
+        "n_samples": 9869,
+        "d_in": 2048,
+        "d_sae": 8192,
+        "k": 32,
+        "steps": 800
+      }
+    },
+    "15": {
+      "n_samples": 9692,
+      "n_semantic_tokens": 7797,
+      "n_eligible_features": 2724,
+      "mean_l0": 31.895996698307883,
+      "dom_share_mean": 0.7180443671864163,
+      "enrichment_mean": 1.853345635113437,
+      "enrichment_shuffled_mean": 1.0002898131926952,
+      "enrichment_p90": 1.2965115867680876,
+      "enrichment_shuffled_p90": 1.1309994693083316,
+      "ratio": 1.8528086667182821,
+      "top_examples": [
+        {
+          "feature": 1574,
+          "class_id": 10,
+          "dom_share": 0.5416666666666666,
+          "enrichment": 87.98697916666666,
+          "top_tokens": [
+            " first",
+            " first",
+            " First",
+            " Welcome",
+            " first"
+          ],
+          "class": "noun.relation"
+        },
+        {
+          "feature": 591,
+          "class_id": 10,
+          "dom_share": 0.52,
+          "enrichment": 84.4675,
+          "top_tokens": [
+            " first",
+            " first",
+            " first",
+            " first",
+            " first"
+          ],
+          "class": "noun.relation"
+        },
+        {
+          "feature": 7084,
+          "class_id": 35,
+          "dom_share": 0.35714285714285715,
+          "enrichment": 73.28007518796993,
+          "top_tokens": [
+            " develop",
+            " develop",
+            " developing",
+            " develop",
+            " developing"
+          ],
+          "class": "verb.creation"
+        },
+        {
+          "feature": 3885,
+          "class_id": 6,
+          "dom_share": 0.38095238095238093,
+          "enrichment": 69.07641196013289,
+          "top_tokens": [
+            " following",
+            " two",
+            " following",
+            " following",
+            " following"
+          ],
+          "class": "noun.group"
+        },
+        {
+          "feature": 3426,
+          "class_id": 38,
+          "dom_share": 0.64,
+          "enrichment": 67.43351351351352,
+          "top_tokens": [
+            " includes",
+            " includes",
+            " include",
+            " including",
+            " including"
+          ],
+          "class": "verb.stative"
+        },
+        {
+          "feature": 4468,
+          "class_id": 38,
+          "dom_share": 0.6363636363636364,
+          "enrichment": 67.05036855036855,
+          "top_tokens": [
+            " including",
+            " including",
+            " including",
+            " including",
+            " including"
+          ],
+          "class": "verb.stative"
+        },
+        {
+          "feature": 1949,
+          "class_id": 10,
+          "dom_share": 0.4090909090909091,
+          "enrichment": 66.45170454545455,
+          "top_tokens": [
+            " time",
+            " previously",
+            " first",
+            " decreased",
+            " previous"
+          ],
+          "class": "noun.relation"
+        },
+        {
+          "feature": 4977,
+          "class_id": 10,
+          "dom_share": 0.34,
+          "enrichment": 55.22875,
+          "top_tokens": [
+            " time",
+            " time",
+            " and",
+            " first",
+            " ever"
+          ],
+          "class": "noun.relation"
+        }
+      ],
+      "train": {
+        "train_mse": 0.09331613779067993,
+        "mean_l0": 31.8818359375,
+        "n_samples": 9692,
+        "d_in": 2048,
+        "d_sae": 8192,
+        "k": 32,
+        "steps": 800
+      }
+    }
+  }
+}
